@@ -1,0 +1,18 @@
+﻿==== 2026-12-14 14:20 ====
+git : error: cannot pull with rebase: You have unstaged changes.
+위치 C:\quantum-god\pc\run_daily.ps1:7 문자:1
++ git pull --rebase -X theirs 2>&1 | Out-File -Append -Encoding utf8 $l ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: cannot p...staged changes.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+error: Please commit or stash them.
+  종목 목록: _universe_mobile → 300종목
+  수집 1/300
+  수집 51/300
+  수집 101/300
+  수집 151/300
+  수집 201/300
+  수집 251/300
+  시세 수집 완료 300/300종목
+완료 · 자산 100,000,000 · 주문 0건 · 생존 전략 0 · 63.4초
