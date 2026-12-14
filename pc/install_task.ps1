@@ -1,6 +1,6 @@
 ﻿# 퀀텀의 신 — Windows 작업 스케줄러 등록 (PowerShell 에서 한 번 실행)
 #   평일 16:45  pc\run_daily.ps1          (장 마감 후 운용 + 결과 push)
-#   평일 20:10  pc\run_hyean.ps1 evening  (혜안 저녁 판정 — 수급 확정치)
+#   평일 20:05  pc\run_hyean.ps1 evening  (혜안 저녁 판정 — 넥스트 애프터마켓 20:00 종료 직후)
 #   평일 07:30  pc\run_hyean.ps1 morning  (혜안 아침 확인 — 밤사이 바뀐 점만 알림)
 $repo = Split-Path -Parent $PSScriptRoot
 $act  = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$repo\pc\run_daily.ps1`"" -WorkingDirectory $repo
