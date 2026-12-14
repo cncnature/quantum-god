@@ -207,6 +207,21 @@ def load_naver(top_n: int, history: int) -> Panel:
     print(f"  시세 수집 완료 {len(frames)}/{len(uni)}종목", flush=True)
     if len(frames) < 20:
         raise RuntimeError(f"시세를 받은 종목이 {len(frames)}개뿐입니다 — 네이버 시세 주소가 막혔는지 확인하세요")
+    # 실제 시장 지수 (코스피·코스닥) — 종목별 소속 시장 지수 종가를 mkt_close 로 붙인다 (일목 '시장 구름' 판정용)
+    idx = {}
+    for sym in ("KOSPI", "KOSDAQ"):
+        try:
+            ix = src.ohlcv(sym, history + 60)["close"]
+            if len(ix) > 100:
+                idx[sym] = ix
+        except Exception as e:
+            print(f"  {sym} 지수 실패: {type(e).__name__} — 시장 구름은 종목 평균으로 대신", flush=True)
+    if idx:
+        for code, df in frames.items():
+            ix = idx.get(meta[code][1])
+            if ix is not None:
+                df["mkt_close"] = ix.reindex(df.index).ffill()
+        print(f"  시장 지수: {', '.join(idx)}", flush=True)
     return _to_panel(frames, meta)
 
 

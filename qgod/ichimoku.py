@@ -87,12 +87,27 @@ def compute(p: Panel) -> dict:
     # 주봉 구름 (일봉 45·130·260, 130일 앞 그리기로 근사)
     W = lines(h, l, c, k=(45, 130, 260), shift=130)
     wk_above = c > np.maximum(W["a"], W["b"])
-    # 시장 구름 — 동일가중 지수(종가 기반)
+    # 시장 구름 — 종목이 속한 실제 지수(코스피/코스닥) 기준. 지수가 없으면 동일가중 평균으로 대신.
     idx = (1 + c.pct_change(fill_method=None).clip(-0.3, 0.3).mean(axis=1).fillna(0)).cumprod()
     ix = idx.to_frame("x")
     M = lines(ix, ix, ix)
-    mkt_above = (idx > np.maximum(M["a"]["x"], M["b"]["x"]))
-    out.update(score=score, wk_above=wk_above, mkt_above=mkt_above, rsi=r, adx=ax, pdi=pdi, mdi=mdi,
+    ew_above = (idx > np.maximum(M["a"]["x"], M["b"]["x"]))
+    mkt_above = pd.DataFrame(np.repeat(ew_above.to_numpy()[:, None], c.shape[1], 1), index=c.index, columns=c.columns)
+    mkt_name = {}
+    if p.has("mkt_close"):
+        mc = pd.DataFrame(p["mkt_close"], index=c.index, columns=c.columns).astype(float)
+        for mk in sorted(set(p.market)):
+            cols = [j for j, m in enumerate(p.market) if m == mk]
+            s = mc.iloc[:, cols].median(axis=1)                  # 같은 시장 종목은 같은 지수값
+            if s.notna().mean() < 0.5:
+                continue
+            sx = s.ffill().to_frame("x")
+            Mk = lines(sx, sx, sx)
+            ab = (sx["x"] > np.maximum(Mk["a"]["x"], Mk["b"]["x"]))
+            for j in cols:
+                mkt_above.iloc[:, j] = ab.to_numpy()
+            mkt_name[mk] = ab
+    out.update(score=score, wk_above=wk_above, mkt_above=mkt_above.astype(bool), mkt_index_above=mkt_name, rsi=r, adx=ax, pdi=pdi, mdi=mdi,
                cloud_top=top, cloud_bot=bot, thick=(top - bot) / c, dist=(c - top) / c, **L)
     return out
 

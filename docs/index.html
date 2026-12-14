@@ -645,7 +645,7 @@ function renderHyean(H){
   if(!H){$('#hy-sub').textContent='아직 혜안 데이터가 없습니다. 다음 매일 운용 때 생성됩니다.';return}
   const f=H.funnel;const steps=[['투자 가능',f.universe],['① 수급 매집',f.s1],['② 에너지 응축',f.s2],['③ 일목 구조',f.s3],['④ 오늘 점화',f.s4]];
   const mx=Math.max(1,f.universe);
-  $('#hy-sub').innerHTML=`${H.asof} 장 마감 기준 · 시장(지수) ${H.market_above_cloud?'<b class="up">구름 위</b>':'<b class="down">구름 아래 — 신호 신뢰도 낮음</b>'} · 최종 후보 <b>${H.n_final}</b>종목 · 점화 대기 <b>${H.n_watch}</b>종목${H.n_near?` · 근접 ${H.n_near}종목`:''}`;
+  $('#hy-sub').innerHTML=`${H.asof} 장 마감 기준 · ${H.market_clouds&&Object.keys(H.market_clouds).length?Object.entries(H.market_clouds).map(([k,v])=>`${k==='KOSPI'?'코스피':k==='KOSDAQ'?'코스닥':esc(k)} ${v?'<b class="up">구름 위</b>':'<b class="down">구름 아래</b>'}`).join(' · '):`시장(지수) ${H.market_above_cloud?'<b class="up">구름 위</b>':'<b class="down">구름 아래 — 신호 신뢰도 낮음</b>'}`} · 최종 후보 <b>${H.n_final}</b>종목 · 점화 대기 <b>${H.n_watch}</b>종목${H.n_near?` · 근접 ${H.n_near}종목`:''}`;
   {const bs=(H.studies||[]).slice(1).map(s=>[s.label,(s.by_hold||{})['5']]).filter(x=>x[1]&&x[1].t!=null).sort((a,b)=>b[1].t-a[1].t)[0];
    const el=document.getElementById('hy-verdict')||(()=>{const d=document.createElement('div');d.id='hy-verdict';$('#hy-sub').after(d);return d})();
    el.style.cssText='margin:10px 0 4px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.6;border:1px solid var(--line);background:var(--panel-2)';

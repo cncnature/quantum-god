@@ -123,14 +123,13 @@ def score_panel(S: dict, I: dict) -> dict[str, pd.DataFrame]:
     fire = 10 * f(S["_brk"]) + 7 * f(S["_vol"]) + 4 * f(S["_loc"]) + 4 * f(S["_ret"])
     rsi = I["rsi"]
     minus = -(5 * f(rsi >= 75) + 5 * f(rsi >= 85))                       # 단기 과열
-    mkt = pd.DataFrame(np.repeat(I["mkt_above"].to_numpy()[:, None], supply.shape[1], 1), index=supply.index,
-                       columns=supply.columns) if np.ndim(I["mkt_above"]) == 1 else I["mkt_above"]
+    mkt = I["mkt_above"]
     minus = minus - 5 * f(~mkt.astype(bool))                              # 시장 자체가 구름 아래
     total = (supply + tight + ichi + fire + minus).clip(0, 100)
     return {"supply": supply, "tight": tight, "ichi": ichi, "fire": fire, "minus": minus, "total": total}
 
 
-def card_points(P: dict, I: dict, t: int, j: int, market_above: bool) -> dict:
+def card_points(P: dict, I: dict, t: int, j: int, market_above: bool, mk: str = "") -> dict:
     parts = [{"k": k, "name": nm, "got": round(float(P[k].iloc[t, j]), 1), "max": mx} for k, nm, mx in PARTS]
     minus = []
     rsi = float(I["rsi"].iloc[t, j])
@@ -139,7 +138,8 @@ def card_points(P: dict, I: dict, t: int, j: int, market_above: bool) -> dict:
     elif rsi >= 75:
         minus.append({"why": f"RSI {rsi:.0f} 단기 과열", "pts": -5})
     if not market_above:
-        minus.append({"why": "시장(지수)이 구름 아래", "pts": -5})
+        nm = {"KOSPI": "코스피", "KOSDAQ": "코스닥"}.get(mk, "시장")
+        minus.append({"why": f"{nm} 지수가 구름 아래", "pts": -5})
     return finish_points({"parts": parts, "minus": minus})
 
 
@@ -242,7 +242,7 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
     score_t = I["score"].iloc[t]
     tot_t = P["total"].iloc[t]
     pick_rank = lambda js: sorted(js, key=lambda j: (-float(tot_t.iloc[j]), -float(p["value"][t, j])))
-    mkt_t = bool(I["mkt_above"].iloc[t])
+    mkt_row = I["mkt_above"].iloc[t].to_numpy()
 
     def bin_study(v, hd=5):
         for st in score_studies:
@@ -265,7 +265,7 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
                 "value_eok": round(float(p["value"][t, j]) / 1e8, 1),
                 "rsi": round(float(I["rsi"].iloc[t, j]), 1), "adx": round(float(I["adx"].iloc[t, j]), 1),
                 "base": st_final if kind == "final" else st_watch,
-                "pts": card_points(P, I, t, j, mkt_t),
+                "pts": card_points(P, I, t, j, bool(mkt_row[j]), p.market[j]),
                 "chart": ichimoku.chart_payload(p, I, j)}
 
     cards = [card(j, "final") for j in finals[:n_cards]] + [card(j, "watch") for j in watch[:max(0, n_cards - len(finals))]]
@@ -291,7 +291,9 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
         c["forecasts"] = {hd: forecast(bin_study(c["pts"]["total"], hd), sg, hd) for hd in FC_DAYS}
     grades = pd.Series([ichimoku.grade(float(score_t.iloc[j]), bool(I["c1"].iloc[t, j]), bool(I["c2"].iloc[t, j]),
                                        bool(I["wk_above"].iloc[t, j])) for j in range(p.N) if et[j]]).value_counts()
-    return {"asof": str(p.dates[t].date()), "market_above_cloud": bool(I["mkt_above"].iloc[t]),
+    mi = {k: bool(v.iloc[t]) for k, v in (I.get("mkt_index_above") or {}).items()}
+    return {"asof": str(p.dates[t].date()), "market_above_cloud": all(mi.values()) if mi else bool(mkt_row.mean() >= 0.5),
+            "market_clouds": mi,
             "funnel": funnel, "n_final": len(finals), "n_watch": len(watch), "n_near": n_near, "cards": cards,
             "grades": grades.to_dict(), "studies": studies, "score_studies": score_studies,
             "score_parts": [{"k": k, "name": nm, "max": mx} for k, nm, mx in PARTS], "checks": ichimoku.CHECKS,
