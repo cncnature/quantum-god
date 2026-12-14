@@ -22,6 +22,8 @@
 """
 from __future__ import annotations
 
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -33,6 +35,18 @@ from .data import Panel
 HOLDS = (1, 3, 5, 10, 20)
 BASE = "아무 종목 (기준선)"
 SPLIT = pd.Timestamp("2023-01-01")
+
+# ETF·ETN·리츠·스팩은 '수급 매집 → 응축 → 점화' 구조가 성립하지 않는다 (채권 ETF 는 늘 '응축' 상태로 보임)
+_FUND = re.compile(r"^(KODEX|TIGER|KBSTAR|RISE|ACE|SOL|HANARO|KOSEF|ARIRANG|PLUS|KIWOOM|1Q|TIMEFOLIO|WON|BNK|"
+                   r"KoAct|TRUSTON|마이다스|파워|히어로즈|에셋플러스|UNICORN|VITA|DAISHIN343|FOCUS|TREX|마이티|"
+                   r"신한|삼성|미래에셋|KB|NH|한투|하나|메리츠|대신|키움)\s.*(ETN|ETF|선물|채권|국채|통안|레버리지|인버스|액티브|TR|커버드콜|\(H\))"
+                   r"|^(KODEX|TIGER|KBSTAR|RISE|ACE|SOL|HANARO|KOSEF|ARIRANG|PLUS|KIWOOM|1Q|TIMEFOLIO|WON|BNK|KoAct|TRUSTON)\b"
+                   r"|ETN|스팩|리츠$|리츠\b|인프라$")
+
+
+def stock_mask(p: Panel) -> np.ndarray:
+    """보통 주식만 True (ETF·ETN·스팩·리츠 제외)."""
+    return np.array([not _FUND.search(str(n or "")) for n in p.names], bool)
 
 
 def stages(p: Panel, I: dict) -> dict[str, pd.DataFrame]:
@@ -80,16 +94,17 @@ def stages(p: Panel, I: dict) -> dict[str, pd.DataFrame]:
     return {"s1": s1.fillna(False).astype(bool), "s2": s2.fillna(False), "s3": s3.fillna(False), "s4": s4.fillna(False)}
 
 
-def event_study(lab: Lab, mask: np.ndarray, label: str) -> dict:
+def event_study(lab: Lab, mask: np.ndarray, label: str, E: np.ndarray | None = None) -> dict:
+    E = lab.elig if E is None else E
     """mask (T,N) 사건 → 보유기간별 초과수익 통계 (날짜 평균 기준)."""
     out = {"label": label, "events": int(mask.sum()), "days": int(mask.any(axis=1).sum()), "by_hold": {}}
     dates = lab.p.dates
     for hd in HOLDS:
         R = lab.R[hd] - lab.drag
-        B = np.where(lab.elig, lab.R[hd], np.nan)
+        B = np.where(E, lab.R[hd], np.nan)
         with np.errstate(all="ignore"):
             bench = np.nanmean(np.where(np.isfinite(B), B, np.nan), axis=1)
-        ok = mask & lab.elig & np.isfinite(R)
+        ok = mask & E & np.isfinite(R)
         if ok.sum() < 5:
             out["by_hold"][hd] = None
             continue
@@ -113,25 +128,27 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
     I = ichimoku.compute(p)
     S = stages(p, I)
     s1, s2, s3, s4 = (S[k].to_numpy() for k in ("s1", "s2", "s3", "s4"))
-    elig = lab.elig
+    stk = stock_mask(p)
+    elig = lab.elig & stk[None, :]
     L1 = s1 & elig
     L2 = L1 & s2
     L3 = L2 & s3
     L4 = L3 & s4
     blog = (I["c1"] & I["c2"] & I["c3"] & I["c4"]).to_numpy() & elig        # 블로그 체크리스트 4개
     ichi_strong = (I["score"].to_numpy() >= 8) & I["wk_above"].to_numpy() & elig
-    studies = [event_study(lab, elig, BASE),
-               event_study(lab, L1, "① 수급 매집"),
-               event_study(lab, L2, "①+② 에너지 응축"),
-               event_study(lab, L3, "①+②+③ 일목 구조 (점화 대기)"),
-               event_study(lab, L4, "①+②+③+④ 점화 = 최종 후보"),
-               event_study(lab, s4 & elig, "④ 점화 단독"),
-               event_study(lab, blog, "블로그 체크리스트 4개 충족"),
-               event_study(lab, ichi_strong, "일목 강한 상승 (8점↑·주봉 구름 위)")]
+    studies = [event_study(lab, elig, BASE, elig),
+               event_study(lab, L1, "① 수급 매집", elig),
+               event_study(lab, L2, "①+② 에너지 응축", elig),
+               event_study(lab, L3, "①+②+③ 일목 구조 (점화 대기)", elig),
+               event_study(lab, L4, "①+②+③+④ 점화 = 최종 후보", elig),
+               event_study(lab, s4 & elig, "④ 점화 단독", elig),
+               event_study(lab, blog, "블로그 체크리스트 4개 충족", elig),
+               event_study(lab, ichi_strong, "일목 강한 상승 (8점↑·주봉 구름 위)", elig)]
     t = p.T - 1
     veto = names_veto or {}
     # 오늘 판정용 투자 가능 종목 (내일 시가는 아직 없으므로 lab.elig 대신 유동성·가격만)
     et = (lab._val20[t] >= CFG.min_value_krw) & np.isfinite(p["close"][t]) if lab.elig.mean() > 0.06 else np.isfinite(p["close"][t])
+    et = et & stk
     T1 = s1[t] & et
     T2, T3 = T1 & s2[t], T1 & s2[t] & s3[t]
     T4 = T3 & s4[t]
