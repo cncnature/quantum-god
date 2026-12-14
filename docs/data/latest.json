@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-14",
- "generated": "2026-12-14 16:47",
+ "generated": "2026-12-14 07:55",
  "source": "naver",
  "mode": "paper",
  "universe": 600,
@@ -523,25 +523,40 @@
    "gene": "ext_ignition",
    "days": 110,
    "hold": 10,
-   "t": -1.23,
-   "ann": -0.29342142336912624,
-   "status": "아직 효과 불확실"
+   "side": "낮을수록",
+   "t": 0.95,
+   "ann": 0.18869384316865898,
+   "both": {
+    "높을수록": -1.24,
+    "낮을수록": 0.95
+   },
+   "status": "아직 효과 불확실 (최선: 낮을수록·10일, 확신도 0.95)"
   },
   {
    "gene": "ext_ofi",
    "days": 108,
    "hold": 10,
-   "t": -2.15,
-   "ann": -0.28039167434581486,
-   "status": "아직 효과 불확실"
+   "side": "낮을수록",
+   "t": 0.13,
+   "ann": 0.01476158102207544,
+   "both": {
+    "높을수록": -0.59,
+    "낮을수록": 0.13
+   },
+   "status": "아직 효과 불확실 (최선: 낮을수록·10일, 확신도 0.13)"
   },
   {
    "gene": "ext_strength",
    "days": 108,
    "hold": 10,
-   "t": -1.14,
-   "ann": -0.2072502419670321,
-   "status": "아직 효과 불확실"
+   "side": "낮을수록",
+   "t": 0.07,
+   "ann": 0.00937776965720295,
+   "both": {
+    "높을수록": -1.15,
+    "낮을수록": 0.07
+   },
+   "status": "아직 효과 불확실 (최선: 낮을수록·10일, 확신도 0.07)"
   },
   {
    "gene": "ext_scout",
@@ -593,16 +608,16 @@
    "n": 28
   },
   "ext_filter8": {
-   "ok": true,
-   "n": 0
+   "ok": false,
+   "err": "ConnectionError: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: "
   },
   "ext_ignition": {
-   "ok": true,
-   "n": 40
+   "ok": false,
+   "err": "ConnectionError: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: "
   },
   "ext_scout": {
-   "ok": true,
-   "n": 65
+   "ok": false,
+   "err": "ConnectionError: HTTPConnectionPool(host='localhost', port=5003): Max retries exceeded with url: "
   },
   "dart": {
    "ok": true,
@@ -674,11 +689,6 @@
    "report": "[기재정정]최대주주변경을수반하는주식담보제공계약체결              ",
    "date": "20261211",
    "ar20": -4.58
-  },
-  "054220": {
-   "report": "주권매매거래정지              (주식의 병합, 분할 등 전자등록 변경, 말소)",
-   "date": "20261211",
-   "ar20": -5.0
   }
  },
  "graveyard": [],
@@ -687,7 +697,7 @@
   "since": "2026-12-14"
  },
  "trials": {
-  "raw": 5674,
+  "raw": 5692,
   "clusters": 1682
  },
  "catalog": [
@@ -902,5 +912,5 @@
    "forward_only": true
   }
  ],
- "sec": 124.4
+ "sec": 218.2
 }
