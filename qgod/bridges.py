@@ -1,0 +1,168 @@
+"""외부 감각기관 — 사용자의 기존 시스템과 공시를 '후보 유전자'로 끌어온다.
+
+원칙: 외부 신호도 믿지 않는다. 과거 이력이 없는 신호는 '전방 전용 유전자'로 매일 기록만 하다가
+      표본이 쌓이면 전방 법정(forward court)에서 같은 기준으로 판정받는다.
+      예외는 '거부권(veto)': 사용자의 DART 백테스트에서 뚜렷이 나빴던 위험 공시는 즉시 매수 대상에서 뺀다.
+
+연결 대상
+- ai-trade-desk  docs/data/latest.json  (검증 게이트 통과 후보)
+- kr-dividend-calendar  site/data.json (배당락) · data/exports.json (수출 추세)
+- 신 시리즈 로컬 서버 :5000 8중 필터 · :5001 점화 레이더 · :5003 차트 스카우트 (서버 PC에서 실행 시)
+- OpenDART list.json (자사주 취득·임원 소유보고·위험 공시)
+"""
+from __future__ import annotations
+
+import json
+from datetime import date, datetime, timedelta
+
+import numpy as np
+import pandas as pd
+
+from .config import CFG
+
+# kr-dividend-calendar backtest_report.md (2024-12~2026-12) 기준 20일 비용차감 AR 이 뚜렷이 음수인 공시
+VETO_KEYWORDS = {
+    "최대주주변경": -4.58, "최대주주 변경": -4.58, "교환사채": -3.70, "횡령": -2.17, "배임": -2.17,
+    "감사의견": -1.57, "불성실공시": -2.0, "거래정지": -5.0,
+}
+
+
+def _get_json(url: str, timeout=12):
+    import requests
+    r = requests.get(url, timeout=timeout, headers={"User-Agent": "quantum-god/1.0"})
+    r.raise_for_status()
+    return r.json()
+
+
+def _scores_from_any(js) -> dict[str, float]:
+    """로컬 서버 응답 형식을 몰라도 {code, score} 쌍을 최대한 뽑아낸다."""
+    items = js
+    if isinstance(js, dict):
+        for k in ("items", "results", "picks", "data", "stocks", "list", "top"):
+            if isinstance(js.get(k), list):
+                items = js[k]
+                break
+    out = {}
+    if isinstance(items, list):
+        for i, it in enumerate(items):
+            if not isinstance(it, dict):
+                continue
+            code = str(it.get("code") or it.get("symbol") or it.get("ticker") or "").replace("A", "")[-6:]
+            if len(code) != 6 or not code.isdigit():
+                continue
+            sc = it.get("score", it.get("total_score", it.get("rank_score")))
+            out[code] = float(sc) if isinstance(sc, (int, float)) else float(len(items) - i)
+    return out
+
+
+def collect(codes: list[str], asof: date | None = None) -> dict:
+    """오늘의 외부 신호 스냅샷 {source: {code: score}} 과 연결 상태."""
+    asof = asof or date.today()
+    snap, status = {}, {}
+
+    def attempt(name, fn):
+        try:
+            snap[name] = fn()
+            status[name] = {"ok": True, "n": len(snap[name])}
+        except Exception as e:
+            status[name] = {"ok": False, "err": f"{type(e).__name__}: {str(e)[:80]}"}
+
+    def atd():
+        js = _get_json(CFG.atd_latest_url)
+        picks = js.get("picks") or []
+        return {str(p.get("code")): float(len(picks) - i) for i, p in enumerate(picks) if isinstance(p, dict)}
+
+    def divrun():
+        js = _get_json(CFG.divcal_url)
+        out = {}
+        for ev in js.get("events", []):
+            try:
+                ex = datetime.fromisoformat(ev["ex_date"]).date()
+            except Exception:
+                continue
+            bd = int(np.busday_count(asof, ex))
+            if 3 <= bd <= 15:
+                out[ev["code"]] = 1.0
+        return out
+
+    def exports():
+        js = _get_json(CFG.exports_url)
+        out = {}
+        for it in js.get("items", []):
+            if (it.get("yoy") or 0) > 20 and (it.get("streak_up") or 0) >= 3:
+                for c in (it.get("stocks") or {}):
+                    out[c] = max(out.get(c, 0), float(it["yoy"]))
+        return out
+
+    attempt("ext_atd", atd)
+    attempt("ext_divrun", divrun)
+    attempt("ext_export", exports)
+    for name, url in (("ext_filter8", CFG.filter8_url), ("ext_ignition", CFG.ignition_url),
+                      ("ext_scout", CFG.scout_url)):
+        attempt(name, lambda u=url: _scores_from_any(_get_json(u, timeout=8)))
+    if CFG.dart_key:
+        attempt("dart", lambda: dart_events(asof))
+    return {"date": asof.isoformat(), "snap": snap, "status": status}
+
+
+def dart_events(asof: date) -> dict:
+    """최근 30일 공시 → 이벤트 유전자(자사주·내부자) + 거부권 목록."""
+    import requests
+    bgn = (asof - timedelta(days=30)).strftime("%Y%m%d")
+    out = {"ext_buyback": {}, "ext_insider": {}, "veto": {}}
+    for page in range(1, 11):
+        r = requests.get("https://opendart.fss.or.kr/api/list.json", timeout=15, params={
+            "crtfc_key": CFG.dart_key, "bgn_de": bgn, "end_de": asof.strftime("%Y%m%d"),
+            "page_no": page, "page_count": 100})
+        js = r.json()
+        for it in js.get("list", []):
+            code, nm, d = it.get("stock_code") or "", it.get("report_nm", ""), it.get("rcept_dt", "")
+            if not code:
+                continue
+            age = (asof - datetime.strptime(d, "%Y%m%d").date()).days
+            if "자기주식취득결정" in nm.replace(" ", "") and age <= 28:
+                out["ext_buyback"][code] = 1.0
+            if "임원ㆍ주요주주특정증권등소유상황보고서" in nm and age <= 28:
+                out["ext_insider"][code] = 1.0
+            for kw, ar in VETO_KEYWORDS.items():
+                if kw in nm and age <= 20:
+                    out["veto"][code] = {"report": nm, "date": d, "ar20": ar}
+        if page >= int(js.get("total_page", 1)):
+            break
+    return out
+
+
+def log_snapshot(snap: dict):
+    """전방 전용 유전자 기록 — state/forward/YYYY-MM-DD.json"""
+    d = CFG.state_dir / "forward"
+    d.mkdir(parents=True, exist_ok=True)
+    keep = {k: v for k, v in snap["snap"].items() if k.startswith("ext_")}
+    if "dart" in snap["snap"]:
+        keep.update({k: v for k, v in snap["snap"]["dart"].items() if k.startswith("ext_")})
+    (d / f"{snap['date']}.json").write_text(json.dumps(keep, ensure_ascii=False))
+
+
+def forward_arrays(dates: pd.DatetimeIndex, codes: list[str]) -> dict[str, np.ndarray]:
+    """기록된 스냅샷을 (T, N) 배열로. 기록 전 날짜는 NaN, 기록이 있는 날 신호 없는 종목은 0."""
+    d = CFG.state_dir / "forward"
+    if not d.exists():
+        return {}
+    idx = {str(x.date()): i for i, x in enumerate(dates)}
+    col = {c: j for j, c in enumerate(codes)}
+    arrs: dict[str, np.ndarray] = {}
+    for f in sorted(d.glob("*.json")):
+        i = idx.get(f.stem)
+        if i is None:
+            continue
+        js = json.loads(f.read_text())
+        for name, m in js.items():
+            a = arrs.setdefault(name, np.full((len(dates), len(codes)), np.nan, np.float32))
+            a[i] = 0.0
+            for c, v in m.items():
+                if c in col:
+                    a[i, col[c]] = float(v)
+    return arrs
+
+
+def veto_codes(snap: dict) -> dict:
+    return (snap.get("snap", {}).get("dart") or {}).get("veto", {})

@@ -1,0 +1,33 @@
+name: evolve
+# 매주 토요일 09:07 KST — 진화 → 법정 → 금고 → 투기장 편입
+on:
+  schedule: [{cron: "7 0 * * 6"}]
+  workflow_dispatch:
+    inputs:
+      gens: {description: "세대 수", default: "25"}
+      pop: {description: "개체 수", default: "64"}
+concurrency: {group: state, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - uses: actions/cache@v4
+        with: {path: data/cache, key: "px-${{ github.run_id }}", restore-keys: "px-"}
+      - run: pip install -r requirements.txt
+      - name: run_evolve
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          QG_TOP_N: ${{ vars.QG_TOP_N }}
+        run: python run_evolve.py --gens ${{ github.event.inputs.gens || 25 }} --pop ${{ github.event.inputs.pop || 64 }}
+      - name: commit
+        run: |
+          git config user.name "quantum-god-bot"; git config user.email "bot@users.noreply.github.com"
+          git add state docs/data
+          git diff --cached --quiet || git commit -m "evolve $(date +%F)"
+          git pull --rebase -X ours && git push

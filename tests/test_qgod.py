@@ -1,0 +1,84 @@
+"""핵심 성질 시험: 미래정보 없음 · 무신호 시장에선 아무것도 승격 안 됨 · 심어 둔 신호는 찾음 · 실전 잠금."""
+import os
+
+import numpy as np
+import pytest
+
+os.environ.setdefault("QG_DATA", "synthetic")
+
+from qgod import backtest, data, evolve, features, regime, stats  # noqa: E402
+from qgod.genome import Genome  # noqa: E402
+
+
+def build(effect, n_days=1600, seed=11):
+    p = data.load_synthetic(effect=effect, n_days=n_days, seed=seed)
+    F = features.compute(p)
+    R = features.rank_all(F)
+    lab = backtest.Lab(p, R, regime.classify(p))
+    return p, F, R, lab
+
+
+def test_no_lookahead():
+    p, F, _, _ = build(0.0, n_days=600)
+    t = 400
+    q = p.upto(t + 1)
+    G = features.compute(q)
+    for k in F:
+        a, b = F[k][t], G[k][t]
+        m = np.isfinite(a) & np.isfinite(b)
+        assert np.allclose(a[m], b[m], atol=1e-4), k
+
+
+def test_daily_engine_matches_period_engine():
+    _, _, _, lab = build(0.0004, n_days=1400)
+    g = Genome((("frgn_hold", 1, 1),), 0.2, 10)
+    per = np.mean([lab.evaluate(g, 840, 1190, o)["ex"].mean() for o in range(10)]) / 10
+    day = lab.daily(g, 840, 1190)["ex"].mean()
+    assert abs(per - day) < 2e-4
+
+
+def run_court(effect, n_days, seed=11):
+    _, _, R, lab = build(effect, n_days, seed)
+    led, vs = {}, {}
+    ev = evolve.Evolver(lab, list(R), led, [], [], seed=3)
+    c = ev.run(10, 32, log=lambda *a: None)
+    return evolve.court(lab, c, led, vs, evolve.pbo_pool(ev)) if c else {"rows": []}
+
+
+def test_null_market_promotes_nothing():
+    res = run_court(0.0, 1800)
+    assert not any(r["promote"] for r in res["rows"])
+
+
+@pytest.mark.slow
+def test_planted_signal_is_found():
+    res = run_court(0.0004, 2600)
+    winners = [r for r in res["rows"] if r["promote"]]
+    assert winners, "심어 둔 신호를 찾지 못함"
+    assert all(any(g[0] == "frgn_hold" for g in r["genome"]["genes"]) for r in winners)
+
+
+def test_dsr_baseline_rises_with_trials():
+    assert stats.expected_max_sr(1000, 0.5) > stats.expected_max_sr(10, 0.5)
+
+
+def test_pbo_on_noise_is_high():
+    rng = np.random.default_rng(0)
+    M = rng.normal(0, 1, (64, 20))
+    assert stats.pbo_cscv(M)["pbo"] > 0.3
+
+
+def test_live_lock(monkeypatch, tmp_path):
+    monkeypatch.setenv("KIS_APP_KEY", "x")
+    monkeypatch.setenv("KIS_APP_SECRET", "x")
+    monkeypatch.setenv("KIS_ACCOUNT", "12345678")
+    from qgod.broker import kis
+    from qgod.config import CFG
+    monkeypatch.setattr(CFG, "state_dir", tmp_path)
+    monkeypatch.setattr(CFG, "live_confirm", "")
+    b = kis.KISBroker("live")
+    with pytest.raises(PermissionError):
+        b.order("005930", 1, "buy")
+    monkeypatch.setattr(CFG, "live_confirm", kis.LIVE_PHRASE)
+    with pytest.raises(PermissionError):           # 잠금 ③ 파일 없음
+        b.order("005930", 1, "buy")
