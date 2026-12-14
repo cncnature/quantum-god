@@ -49,7 +49,7 @@ class Config:
     exports_url: str = field(default_factory=lambda: _env(
         "QG_EXPORTS_URL", "https://raw.githubusercontent.com/cncnature/kr-dividend-calendar/main/data/exports.json"))
     # 신 시리즈 로컬 서버(서버 PC에서 실행할 때만). 응답은 [{code, score}] 또는 {items|results|picks:[...]} 형태를 자동 인식
-    filter8_url: str = field(default_factory=lambda: _env("QG_FILTER8_URL", "http://localhost:5000/api/scalp/intraday?lite=1"))
+    filter8_url: str = field(default_factory=lambda: _env("QG_FILTER8_URL", "http://localhost:5000/api/scalp/intraday"))
     ignition_url: str = field(default_factory=lambda: _env("QG_IGNITION_URL", "http://localhost:5001/api/apex_scan"))
     scout_url: str = field(default_factory=lambda: _env("QG_SCOUT_URL", "http://localhost:5003/api/scan"))
     local_timeout: int = field(default_factory=lambda: _env("QG_LOCAL_TIMEOUT", 120, int))   # 8중 필터 응답 대기(초)
