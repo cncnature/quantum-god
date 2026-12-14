@@ -16,3 +16,28 @@ error: Please commit or stash them.
   수집 251/300
   시세 수집 완료 300/300종목
 완료 · 자산 100,000,000 · 주문 0건 · 생존 전략 0 · 63.4초
+[main 93b1477] pc-daily 2026-12-14
+ 3 files changed, 69 insertions(+), 15 deletions(-)
+ create mode 100644 state/pc_daily.log
+git : error: cannot pull with rebase: You have unstaged changes.
+위치 C:\quantum-god\pc\run_daily.ps1:11 문자:1
++ git pull --rebase -X ours 2>&1 | Out-File -Append -Encoding utf8 $log
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: cannot p...staged changes.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+error: Please commit or stash them.
+git : To https://github.com/cncnature/quantum-god
+위치 C:\quantum-god\pc\run_daily.ps1:12 문자:1
++ git push 2>&1 | Out-File -Append -Encoding utf8 $log
++ ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...ure/quantum-god:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/cncnature/quantum-god'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
