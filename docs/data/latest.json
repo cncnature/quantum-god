@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-14",
- "generated": "2026-12-14 14:21",
+ "generated": "2026-12-14 14:28",
  "source": "naver",
  "mode": "paper",
  "universe": 300,
@@ -862,5 +862,5 @@
    "forward_only": true
   }
  ],
- "sec": 63.4
+ "sec": 82.5
 }
