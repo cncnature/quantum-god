@@ -35,23 +35,66 @@ def _get_json(url: str, timeout=12):
 
 
 def _scores_from_any(js) -> dict[str, float]:
-    """로컬 서버 응답 형식을 몰라도 {code, score} 쌍을 최대한 뽑아낸다."""
-    items = js
-    if isinstance(js, dict):
-        for k in ("items", "results", "picks", "data", "stocks", "list", "top"):
-            if isinstance(js.get(k), list):
-                items = js[k]
-                break
+    """로컬 서버 응답 형식을 몰라도 {종목코드: 점수} 를 뽑아낸다.
+    응답 안을 끝까지 뒤져 '6자리 종목코드가 든 dict 목록' 중 가장 긴 것을 고르고,
+    점수는 score·점수·prob·rank 계열 숫자 필드 → 없으면 목록 순서(위일수록 높음)."""
+    import re as _re
+    code_re = _re.compile(r"^A?(\d{6})$")
+    score_keys = ("score", "total_score", "final_score", "ignition", "apex", "prob", "probability", "점수", "rank_score", "strength")
+
+    def code_of(d):
+        for k in ("code", "symbol", "ticker", "stock_code", "종목코드", "shcode", "isin"):
+            v = d.get(k)
+            if isinstance(v, (str, int)) and code_re.match(str(v).zfill(6) if isinstance(v, int) else str(v)):
+                return code_re.match(str(v).zfill(6) if isinstance(v, int) else str(v)).group(1)
+        for v in d.values():
+            if isinstance(v, str) and code_re.match(v):
+                return code_re.match(v).group(1)
+        return None
+
+    lists = []
+
+    def walk(x, depth=0):
+        if depth > 6:
+            return
+        if isinstance(x, list):
+            if x and all(isinstance(i, dict) for i in x[:20]):
+                hits = sum(code_of(i) is not None for i in x[:50])
+                if hits:
+                    lists.append((hits, x))
+            for i in x[:200]:
+                walk(i, depth + 1)
+        elif isinstance(x, dict):
+            # {"005930": {...}, ...} 형태
+            keyed = [k for k in x if isinstance(k, str) and code_re.match(k)]
+            if len(keyed) >= 3:
+                lists.append((len(keyed), [dict(v, code=k) if isinstance(v, dict) else {"code": k, "score": v} for k, v in x.items() if k in keyed]))
+            for v in x.values():
+                walk(v, depth + 1)
+
+    walk(js)
+    if not lists:
+        return {}
+    items = max(lists, key=lambda t: (t[0], len(t[1])))[1]
     out = {}
-    if isinstance(items, list):
-        for i, it in enumerate(items):
-            if not isinstance(it, dict):
-                continue
-            code = str(it.get("code") or it.get("symbol") or it.get("ticker") or "").replace("A", "")[-6:]
-            if len(code) != 6 or not code.isdigit():
-                continue
-            sc = it.get("score", it.get("total_score", it.get("rank_score")))
-            out[code] = float(sc) if isinstance(sc, (int, float)) else float(len(items) - i)
+    for i, it in enumerate(items):
+        c = code_of(it)
+        if not c:
+            continue
+        sc = None
+        for k in score_keys:
+            for kk, v in it.items():
+                if kk.lower() == k and isinstance(v, (int, float)) and not isinstance(v, bool):
+                    sc = float(v)
+                    break
+            if sc is not None:
+                break
+        if sc is None:
+            for kk, v in it.items():
+                if any(t in kk.lower() for t in ("score", "점수", "prob")) and isinstance(v, (int, float)):
+                    sc = float(v)
+                    break
+        out[c] = sc if sc is not None else float(len(items) - i)
     return out
 
 
