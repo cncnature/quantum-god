@@ -3,6 +3,6 @@
 $repo = Split-Path -Parent $PSScriptRoot
 $act  = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$repo\pc\run_daily.ps1`"" -WorkingDirectory $repo
 $trg  = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday,Tuesday,Wednesday,Thursday,Friday -At 16:45
-$set  = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -ExecutionTimeLimit (New-TimeSpan -Hours 1)
+$set  = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -ExecutionTimeLimit (New-TimeSpan -Hours 3)
 Register-ScheduledTask -TaskName "QuantumGod-Daily" -Action $act -Trigger $trg -Settings $set -Force | Out-Null
 Write-Host "등록 완료: 평일 16:45 QuantumGod-Daily. 지금 시험하려면:  Start-ScheduledTask -TaskName QuantumGod-Daily"

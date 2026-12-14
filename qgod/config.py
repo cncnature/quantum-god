@@ -36,8 +36,8 @@ def _env(name, default, cast=str):
 class Config:
     # ── 데이터 ───────────────────────────────────────────────
     data_source: str = field(default_factory=lambda: _env("QG_DATA", "naver"))       # naver | synthetic | csv
-    top_n: int = field(default_factory=lambda: _env("QG_TOP_N", 150, int))           # 코스피·코스닥 각각 시총 상위
-    history_days: int = field(default_factory=lambda: _env("QG_HISTORY", 1500, int))
+    top_n: int = field(default_factory=lambda: _env("QG_TOP_N", 300, int))           # 코스피·코스닥 각각 시총 상위 (합계 600)
+    history_days: int = field(default_factory=lambda: _env("QG_HISTORY", 3000, int))   # 약 12년
     syn_effect: float = field(default_factory=lambda: _env("QG_SYN_EFFECT", 0.00015, float))  # 가상시장에 심을 신호 세기(0=무신호)
     syn_seed: int = field(default_factory=lambda: _env("QG_SYN_SEED", 11, int))
 
