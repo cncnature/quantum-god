@@ -52,6 +52,7 @@ class Config:
     filter8_url: str = field(default_factory=lambda: _env("QG_FILTER8_URL", "http://localhost:5000/api/scalp/intraday?lite=1"))
     ignition_url: str = field(default_factory=lambda: _env("QG_IGNITION_URL", "http://localhost:5001/api/apex_scan"))
     scout_url: str = field(default_factory=lambda: _env("QG_SCOUT_URL", "http://localhost:5003/api/scan"))
+    local_timeout: int = field(default_factory=lambda: _env("QG_LOCAL_TIMEOUT", 120, int))   # 8중 필터 응답 대기(초)
     dart_key: str = field(default_factory=lambda: _env("DART_API_KEY", ""))
 
     # ── 시간 3분할 (탐색 → 법정 → 금고) ─────────────────────────

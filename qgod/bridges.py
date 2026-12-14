@@ -140,9 +140,10 @@ def collect(codes: list[str], asof: date | None = None) -> dict:
     attempt("ext_atd", atd)
     attempt("ext_divrun", divrun)
     attempt("ext_export", exports)
-    for name, url in (("ext_filter8", CFG.filter8_url), ("ext_ignition", CFG.ignition_url),
-                      ("ext_scout", CFG.scout_url)):
-        attempt(name, lambda u=url: _scores_from_any(_get_json(u, timeout=8)))
+    # 8중 필터는 종목 수백 개를 계산해서 응답에 수십 초 걸린다 → 넉넉히 기다림 (QG_LOCAL_TIMEOUT 초)
+    for name, url, tmo in (("ext_filter8", CFG.filter8_url, CFG.local_timeout), ("ext_ignition", CFG.ignition_url, 30),
+                           ("ext_scout", CFG.scout_url, 30)):
+        attempt(name, lambda u=url, t=tmo: _scores_from_any(_get_json(u, timeout=t)))
     if CFG.dart_key:
         attempt("dart", lambda: dart_events(asof))
     return {"date": asof.isoformat(), "snap": snap, "status": status}
