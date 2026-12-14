@@ -72,6 +72,32 @@ def evolve_once(panel, gens, pop, seed, send=True, log=print):
     res = evolve.court(lab, cands, arena.ledger, arena.vault, evolve.pbo_pool(ev), pre_vault=pre_vault)
     admitted = arena.admit(res, last, corr_fn=lambda g, others: evolve.return_corr(lab, g, others))
     for r in res["rows"]:
+        r["track"] = "전체 기간"
+
+    # ② 수급 트랙 — 외국인·기관 자료는 2023-06 부터라 전체 기간 학습에서 빠진다. 자료가 있는 기간만으로 한 번 더.
+    short = [k for k in ("frgn_hold", "frgn_chg", "flow_5d", "frgn_streak") if k in R and k not in feats]
+    hist2 = None
+    if short:
+        cov = np.isfinite(R[short[0]]).mean(axis=1)
+        start = int(np.argmax(cov > 0.5)) if (cov > 0.5).any() else None
+        if start is not None and p.T - start >= 500:
+            log(f"② 수급 트랙 — {p.dates[start].date()} 이후 {p.T - start}일")
+            p2, F2, R2, L2, lab2, feats2 = pipeline.build(p.tail(p.T - start + 260))
+            feats2 = sorted(set(feats2) | {k for k in short if k in R2})
+            ev2 = evolve.Evolver(lab2, feats2, arena.ledger, arena.dead_genomes(), arena.alive_genomes(), seed=seed + 1)
+            c2 = ev2.run(gens, pop, log=log)
+            alive = arena.alive_genomes()
+            res2 = evolve.court(lab2, c2, arena.ledger, arena.vault, evolve.pbo_pool(ev2), pre_vault=pre_vault)
+            admitted += arena.admit(res2, last, corr_fn=lambda g, others: evolve.return_corr(lab2, g, others))
+            for r in res2["rows"]:
+                r["track"] = "수급 기간"
+            res["rows"] += res2["rows"]
+            res["windows_flow"] = res2["windows"]
+            res["pbo_flow"] = res2["pbo"].get("pbo")
+            hist2 = ev2.history
+            ev.cache.update(ev2.cache)
+            ev.gmap.update(ev2.gmap)
+    for r in res["rows"]:
         mark = "🏛️ 채택" if r["gid"] in admitted else ("✅ 통과" if r["promote"] else "❌")
         log(f"   {mark} {r['label'][:60]}  확신도 {r['court_t']}  운 보정 {r['dsr']:.0%}  {'; '.join(r['reasons'])}")
     log(f"   PBO {res['pbo'].get('pbo')}  유효시도 {res['n_eff_trials']}  금고열람 {res['vault_peeks']}/{res['vault_budget']}")
@@ -85,7 +111,7 @@ def evolve_once(panel, gens, pop, seed, send=True, log=print):
     arena.save()
     dump_json({"run": run, "history": ev.history, "court": {k: v for k, v in res.items() if k != "pbo"} | {
         "pbo": {"pbo": res["pbo"].get("pbo"), "n": res["pbo"].get("n"), "logits": res["pbo"].get("logits", [])[:70]}},
-        "usage": usage.most_common(), "atlas": gene_atlas(lab, feats, evolve.windows(lab.T)),
+        "usage": usage.most_common(), "atlas": gene_atlas(lab, feats, evolve.windows(lab.T)), "history_flow": hist2,
         "runs": arena.s["runs"], "source": CFG.data_source}, CFG.docs_data / "evolution.json")
     log(f"완료 {time.time() - t0:.0f}초")
     if send:
