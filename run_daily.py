@@ -8,7 +8,7 @@ from datetime import date
 
 import numpy as np
 
-from qgod import allocator, bridges, evolve, features, notify, pipeline, regime
+from qgod import allocator, bridges, evolve, features, hyean, notify, pipeline, regime
 from qgod.arena import STATUS_KO, Arena
 from qgod.config import CFG
 from qgod.data import dump_json
@@ -88,6 +88,12 @@ def daily(panel=None, send=True, quiet=False):
         "sec": round(time.time() - t0, 1),
     }
     dump_json(out, CFG.docs_data / "latest.json")
+    try:                                                     # 혜안: 차트 판정 종목 카드 + 실측 확률
+        H = hyean.run(p, lab, veto)
+        dump_json(H, CFG.docs_data / "hyean.json")
+    except Exception as e:
+        H = None
+        print("혜안 실패:", type(e).__name__, e)
     if not quiet:
         print(f"완료 · 자산 {equity:,.0f} · 주문 {len(orders)}건 · 생존 전략 {len(alive)} · {out['sec']}초")
     if send:
@@ -99,6 +105,15 @@ def daily(panel=None, send=True, quiet=False):
         lines += [f"⚠️ {n}" for n in risk_notes]
         if not alive:
             lines.append("검증을 통과한 전략이 없어 현금으로 대기 중")
+        if H:
+            f = H["funnel"]
+            lines.append(f"\n🔭 혜안 {f['universe']}→수급 {f['s1']}→응축 {f['s2']}→일목 {f['s3']}→점화 {f['s4']}")
+            for c in H["cards"][:5]:
+                b = c.get("base") or {}
+                tag = "🔥점화" if c["kind"] == "final" else "⏳대기"
+                lines.append(f"{tag} {c['name']} 일목 {int(c['score'] or 0)}/9 {c['grade']}"
+                             + (f" · 과거 5일 뒤 시장보다 오른 비율 {b['win']:.0%}" if b else ""))
+            lines.append("(참고 추천 — 자동매매는 검증 통과 전략만)")
         notify.send("\n".join(lines))
     return out
 

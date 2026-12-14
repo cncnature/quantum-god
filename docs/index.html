@@ -123,6 +123,37 @@ td .f{font-size:13px;padding:0 6px}td:first-child{white-space:nowrap}
 .prog{width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent)}
 dl.gloss{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0;font-size:14px}
 dl.gloss dt{font-weight:700}dl.gloss dd{margin:0;color:var(--ink-2)}
+/* 혜안 카드 */
+.fun{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end}
+.fun .bar{border-radius:10px 10px 4px 4px;background:var(--line);position:relative;min-height:6px}
+.fun .bar.on{background:var(--ink)}
+.fun .lab{font-size:13px;color:var(--ink-2);margin-top:6px;text-align:center}
+.fun .val{font-size:22px;font-weight:800;text-align:center;letter-spacing:-.03em}
+.hcard{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.hcard .hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 22px 6px}
+.hcard .nm{font-size:28px;font-weight:800;letter-spacing:-.04em}
+.hcard .cd{color:var(--ink-3);font-size:14px}
+.ribbon{font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px}
+.ribbon.final{background:var(--up);color:#fff}.ribbon.watch{background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line)}
+.gr{font-size:14px;font-weight:800;padding:4px 12px;border-radius:8px}
+.gr-강한{background:rgba(10,172,35,.14);color:#08801b}.gr-상승{background:rgba(214,59,59,.1);color:var(--up)}
+.gr-횡보{background:var(--panel-2);color:var(--ink-2)}.gr-하락{background:var(--down-bg);color:var(--down)}
+.hbody{display:grid;grid-template-columns:1fr 300px;gap:0}
+.hchart{padding:6px 10px 10px 18px;min-width:0}
+.hside{border-left:1px solid var(--line-2);padding:14px 18px;background:var(--panel-2)}
+.ck{display:flex;gap:9px;align-items:flex-start;padding:5px 0;font-size:13.5px}
+.ck i{flex:0 0 18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;color:#fff;margin-top:1px}
+.ck i.y{background:var(--good)}.ck i.n{background:var(--ink-3);opacity:.55}
+.ck small{display:block;color:var(--ink-3);font-size:12px}
+.stg{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap}
+.stg span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--line-2);color:var(--ink-3)}
+.stg span.on{background:var(--ink);color:var(--panel)}
+.hfoot{display:grid;grid-template-columns:1.3fr 1fr;gap:0;border-top:1px solid var(--line-2)}
+.why{padding:14px 22px;font-size:14.5px;line-height:1.75}
+.why b{font-weight:700}
+.why .ttl,.past .ttl{font-size:13px;font-weight:800;color:var(--ink-2);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.past{padding:14px 22px;border-left:1px solid var(--line-2)}
+@media(max-width:1000px){.hbody,.hfoot{grid-template-columns:1fr}.hside,.past{border-left:0;border-top:1px solid var(--line-2)}.fun{grid-template-columns:repeat(5,1fr)}}
 footer{margin-top:28px;font-size:12.5px;color:var(--ink-3);line-height:1.7}
 .hidden{display:none}
 @media(max-width:1000px){.col{display:grid;gap:16px;min-width:0}
@@ -140,6 +171,7 @@ footer{margin-top:28px;font-size:12.5px;color:var(--ink-3);line-height:1.7}
   </div>
   <nav role="tablist">
     <button role="tab" aria-selected="true" data-tab="today">오늘 판단</button>
+    <button role="tab" aria-selected="false" data-tab="hyean">혜안 · 차트 판정</button>
     <button role="tab" aria-selected="false" data-tab="strat">전략</button>
     <button role="tab" aria-selected="false" data-tab="proof">검증 과정</button>
     <button role="tab" aria-selected="false" data-tab="link">연결 상태</button>
@@ -180,6 +212,20 @@ footer{margin-top:28px;font-size:12.5px;color:var(--ink-3);line-height:1.7}
       </div>
       </div>
     </div>
+  </section>
+
+  <!-- 혜안 -->
+  <section data-pane="hyean" class="hidden">
+    <div class="panel" style="margin-top:16px">
+      <h2>오늘의 깔때기 <span class="tip" tabindex="0" data-tip="① 외국인·기관이 사 모으는 종목 → ② 가격 폭이 좁아져 힘이 응축된 종목 → ③ 일목균형표 구조가 상승형인 종목 → ④ 오늘 거래량을 실어 고점을 돌파(점화)한 종목 순서로 좁힙니다.">i</span></h2>
+      <p class="sub" id="hy-sub"></p>
+      <div id="hy-funnel"></div>
+    </div>
+    <div class="row c11">
+      <div class="panel"><h2>단계별 과거 실측 <span class="tip" tabindex="0" data-tip="600종목 × 12년에서 같은 조건이 나온 모든 날, 다음 날 시가에 사서 5일 뒤 팔았을 때 시장보다 더 오른 비율. 50%가 동전 던지기 수준입니다.">i</span></h2><p class="sub">조건을 더할수록 정말 나아지는지 — 5일 보유, 비용 뺀 뒤 시장 대비</p><div id="hy-study"></div></div>
+      <div class="panel"><h2>읽는 법</h2><div id="hy-guide" style="font-size:14px;color:var(--ink-2);line-height:1.75"></div></div>
+    </div>
+    <div id="hy-cards"></div>
   </section>
 
   <!-- 전략 -->
@@ -294,12 +340,13 @@ document.addEventListener('mouseout',e=>{const r=e.target.closest&&e.target.clos
 function spark(vals,color,w=200,h=34){if(!vals||vals.length<2)return '';const mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;const pts=vals.map((v,i)=>`${(i*(w-2)/(vals.length-1)+1).toFixed(1)},${(h-3-(v-mn)/r*(h-6)).toFixed(1)}`).join(' ');return `<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`}
 
 async function load(){
-  try{const [a,b]=await Promise.all([fetch('data/latest.json',{cache:'no-store'}),fetch('data/evolution.json',{cache:'no-store'})]);if(!a.ok)throw 0;return{L:await a.json(),E:b.ok?await b.json():null}}
-  catch(e){const d=JSON.parse(document.getElementById('demo-data').textContent||'null');return d?{L:d.latest,E:d.evolution,demo:true}:{L:null,E:null}}
+  try{const [a,b,c]=await Promise.all(['latest','evolution','hyean'].map(k=>fetch(`data/${k}.json`,{cache:'no-store'})));if(!a.ok)throw 0;return{L:await a.json(),E:b.ok?await b.json():null,H:c.ok?await c.json():null}}
+  catch(e){const d=JSON.parse(document.getElementById('demo-data').textContent||'null');return d?{L:d.latest,E:d.evolution,H:d.hyean||null,demo:true}:{L:null,E:null}}
 }
 
 function render(D){
   window.__D=D;chartSeq=0;const {L,E}=D;
+  try{renderHyean(D.H)}catch(err){console.error(err)}
   if(!L){$('#v-head').textContent='아직 데이터가 없습니다';$('#v-sub').textContent='GitHub Actions 에서 evolve → daily 를 한 번 실행하면 여기에 결과가 나타납니다.';return}
   (L.catalog||[]).forEach(c=>KO[c.key]=c.ko||c.key);
   const alive=L.strategies.filter(s=>s.status!=='retired');
@@ -439,6 +486,110 @@ function render(D){
     <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px">${Object.values(MOOD).map(([n,c])=>`<span><i class="dot" style="display:inline-block;background:${c};margin-right:6px;vertical-align:-1px"></i>${n}</span>`).join('')}</div>
     <div style="margin-top:10px;font-size:14px">오늘: <b style="color:${mood[1]}">${mood[0]}</b></div>`;
 }
+
+/* ───────── 혜안: 차트 판정 카드 ───────── */
+const CK_TXT={c1:['구름 위','가격이 구름대 위 — 상승 추세 구간'],c2:['전환선 > 기준선','단기 흐름이 중기 흐름보다 강함'],c3:['앞쪽 구름 양운','26일 앞 구름이 상승형으로 열림'],c4:['후행스팬 위','오늘 종가가 26일 전보다 높음'],c5:['아래 구름 지지','두꺼운 구름이 아래에서 받쳐 줌'],c6:['RSI 50 이상','매수 힘이 매도 힘보다 우세'],c7:['추세 강도(ADX)','추세가 살아 있고 상승 쪽이 우세'],c8:['거래량 증가','최근 5일 거래량이 평소의 1.2배 이상'],c9:['진짜 돌파','구름 위 3일 연속 유지 — 가짜 돌파 아님']};
+const STG=[['s1','수급 매집'],['s2','에너지 응축'],['s3','일목 구조'],['s4','오늘 점화']];
+const fmtP=v=>v==null||!isFinite(v)?'—':Math.round(v).toLocaleString('ko-KR');
+
+function candleChart(ch,{w=780,h=330,fire=false}={}){
+  const n=ch.c.length,fut=(ch.fa||[]).length,tot=n+fut;
+  const vals=[...ch.h,...ch.l,...ch.a,...ch.b,...(ch.fa||[]),...(ch.fb||[]),...ch.ten,...ch.kij].filter(v=>v!=null&&isFinite(v));
+  let mn=Math.min(...vals),mx=Math.max(...vals);const pd=(mx-mn)*.06;mn-=pd;mx+=pd;
+  const padL=6,padR=70,top=14,priceH=h-96,volTop=priceH+20,volH=50;
+  const cw=(w-padL-padR)/tot,X=i=>padL+cw*(i+.5),Y=v=>top+(priceH-top)*(1-(v-mn)/(mx-mn));
+  const up=css('--up'),dn=css('--down'),grid=css('--line-2'),lab=css('--ink-3'),ink=css('--ink');
+  let g='';
+  for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;g+=`<line x1="${padL}" x2="${w-padR}" y1="${Y(v)}" y2="${Y(v)}" stroke="${grid}"/><text x="${w-padR+6}" y="${Y(v)+4}" fill="${lab}" font-size="11">${fmtP(v)}</text>`}
+  // 구름 (오늘 구름 + 앞쪽 구름)
+  const A=[...ch.a,...(ch.fa||[])],B=[...ch.b,...(ch.fb||[])];
+  for(let i=1;i<tot;i++){if(A[i]==null||B[i]==null||A[i-1]==null||B[i-1]==null)continue;
+    const bull=A[i]>=B[i];g+=`<polygon points="${X(i-1)},${Y(A[i-1])} ${X(i)},${Y(A[i])} ${X(i)},${Y(B[i])} ${X(i-1)},${Y(B[i-1])}" fill="${bull?'#3fae5a':'#e8838a'}" opacity="${i>=n?.32:.2}"/>`}
+  const path=(arr,off=0)=>arr.map((v,i)=>v==null?null:`${X(i+off).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean).join(' ');
+  g+=`<polyline points="${path(A)}" fill="none" stroke="#3fae5a" stroke-width="1" opacity=".7"/><polyline points="${path(B)}" fill="none" stroke="#e0a03a" stroke-width="1" opacity=".8"/>`;
+  if(fut){g+=`<line x1="${X(n-.5)}" x2="${X(n-.5)}" y1="${top}" y2="${priceH}" stroke="${lab}" stroke-dasharray="3 4"/><text x="${X(n+fut/2)}" y="${top+12}" fill="${lab}" font-size="11.5" text-anchor="middle">앞쪽 구름 (26일)</text>`}
+  // 20일 고점선
+  const hi20=Math.max(...ch.h.slice(-21,-1).filter(v=>v!=null));
+  if(isFinite(hi20))g+=`<line x1="${X(n-21)}" x2="${X(n-1)}" y1="${Y(hi20)}" y2="${Y(hi20)}" stroke="${ink}" stroke-dasharray="5 4" opacity=".55"/><text x="${X(n-21)}" y="${Y(hi20)-5}" fill="${lab}" font-size="11">직전 20일 고점 ${fmtP(hi20)}</text>`;
+  // 봉
+  const vmax=Math.max(...ch.v.filter(v=>v!=null))||1;
+  const vavg=[];for(let i=0;i<n;i++){const s=ch.v.slice(Math.max(0,i-19),i+1).filter(v=>v!=null);vavg.push(s.reduce((a,b)=>a+b,0)/Math.max(1,s.length))}
+  for(let i=0;i<n;i++){const o=ch.o[i],c=ch.c[i],hh=ch.h[i],ll=ch.l[i];if(c==null)continue;const col=c>=o?up:dn;const bw=Math.max(1.5,cw*.62);
+    g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(hh)}" y2="${Y(ll)}" stroke="${col}" stroke-width="1"/><rect x="${X(i)-bw/2}" y="${Math.min(Y(o),Y(c))}" width="${bw}" height="${Math.max(1,Math.abs(Y(o)-Y(c)))}" fill="${col}"/>`;
+    const vh=(ch.v[i]||0)/vmax*volH;g+=`<rect x="${X(i)-bw/2}" y="${volTop+volH-vh}" width="${bw}" height="${vh}" fill="${col}" opacity=".45"/>`;
+    g+=`<rect x="${X(i)-cw/2}" y="${top}" width="${cw}" height="${volTop+volH-top}" fill="transparent" data-tip="<b>${ch.d[i]}</b><br>시 ${fmtP(o)} · 고 ${fmtP(hh)}<br>저 ${fmtP(ll)} · 종 ${fmtP(c)}<br>전환 ${fmtP(ch.ten[i])} · 기준 ${fmtP(ch.kij[i])}<br>거래량 ${fmtP(ch.v[i])} (20일 평균의 ${(ch.v[i]/vavg[i]).toFixed(1)}배)${ch.rsi[i]!=null?`<br>RSI ${ch.rsi[i]} · ADX ${ch.adx[i]}`:''}"/>`}
+  g+=`<polyline points="${vavg.map((v,i)=>`${X(i).toFixed(1)},${(volTop+volH-v/vmax*volH).toFixed(1)}`).join(' ')}" fill="none" stroke="${ink}" stroke-width="1" opacity=".5"/><text x="${padL}" y="${volTop-4}" fill="${lab}" font-size="11">거래량 (선 = 20일 평균)</text>`;
+  // 전환·기준선 + 끝 라벨
+  g+=`<polyline points="${path(ch.ten)}" fill="none" stroke="#e5383b" stroke-width="1.8"/><polyline points="${path(ch.kij)}" fill="none" stroke="#2a62c9" stroke-width="1.8"/>`;
+  const lastv=(arr)=>{for(let i=arr.length-1;i>=0;i--)if(arr[i]!=null)return arr[i];return null};
+  const tags=[[lastv(ch.ten),'전환선','#e5383b'],[lastv(ch.kij),'기준선','#2a62c9'],[lastv(ch.c),'현재가',ink]].filter(t=>t[0]!=null).sort((a,b)=>b[0]-a[0]);
+  let ly=-99;tags.forEach(([v,t,c])=>{let y=Y(v);if(y-ly<15)y=ly+15;ly=y;g+=`<rect x="${X(n-1)+8}" y="${y-9}" width="46" height="17" rx="4" fill="${c}"/><text x="${X(n-1)+31}" y="${y+4}" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">${t}</text>`});
+  // 점화 표시
+  if(fire){const x=X(n-1),y=Y(ch.c[n-1]);g+=`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${css('--accent')}" stroke-width="2.5"/><text x="${x-18}" y="${y-20}" fill="${css('--accent')}" font-size="12.5" font-weight="800" text-anchor="end">오늘 점화 ▶</text>`}
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(ch.d.at(-1))} 기준 일목균형표 차트">${g}<text x="${padL}" y="${h-6}" fill="${lab}" font-size="11">${ch.d[0]}</text><text x="${X(n-1)}" y="${h-6}" fill="${lab}" font-size="11" text-anchor="middle">${ch.d[n-1]}</text></svg>`;
+}
+
+function gauges(c){
+  const ch=c.chart,n=ch.c.length,last=ch.c[n-1],top=Math.max(ch.a[n-1]??-1e18,ch.b[n-1]??-1e18);
+  const v20=ch.v.slice(-21,-1).filter(x=>x!=null),va=v20.reduce((a,b)=>a+b,0)/Math.max(1,v20.length),vr=ch.v[n-1]/va;
+  const hi20=Math.max(...ch.h.slice(-21,-1).filter(v=>v!=null));
+  const G=[
+    ['구름 위 거리',top>0?(last/top-1):null,v=>pct(v,1),v=>Math.max(0,Math.min(1,(v+0.1)/0.3)),v=>v>0,'0% 아래면 구름 안·아래'],
+    ['RSI',c.rsi,v=>v.toFixed(0),v=>v/100,v=>v>=50&&v<75,'50↑ 매수 우위 · 75↑ 과열'],
+    ['ADX 추세 강도',c.adx,v=>v.toFixed(0),v=>Math.min(1,v/50),v=>v>=20,'20↑ 추세 있음 · 25↑ 강함'],
+    ['오늘 거래량',isFinite(vr)?vr:null,v=>v.toFixed(1)+'배',v=>Math.min(1,v/3),v=>v>=1.5,'1.5배↑ 점화 조건'],
+    ['20일 고점 대비',isFinite(hi20)?last/hi20-1:null,v=>pct(v,1),v=>Math.max(0,Math.min(1,(v+0.1)/0.15)),v=>v>0,'+면 오늘 고점 돌파']];
+  return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 4px 2px">${G.map(([l,v,f,s,good,tip])=>v==null?'':`<div data-tip="${esc(l)}: ${esc(tip)}" style="background:var(--panel-2);border:1px solid var(--line-2);border-radius:10px;padding:8px 10px"><div style="font-size:12px;color:var(--ink-3)">${l}</div><div class="num" style="font-size:18px;font-weight:800;color:${good(v)?'var(--up)':'var(--ink)'}">${f(v)}</div><svg viewBox="0 0 100 6" width="100%" height="6" preserveAspectRatio="none"><rect width="100" height="6" rx="3" fill="${css('--line')}"/><rect width="${s(v)*100}" height="6" rx="3" fill="${good(v)?css('--up'):css('--ink-3')}"/></svg></div>`).join('')}</div>`;
+}
+
+function whyText(c){
+  const k=c.checks,ch=c.chart,n=ch.c.length,v20=ch.v.slice(-21,-1).filter(x=>x!=null),va=v20.reduce((a,b)=>a+b,0)/Math.max(1,v20.length),vr=ch.v[n-1]/va;
+  const s=[];
+  if(c.stages.s1)s.push('<b>수급</b>: 외국인·기관이 최근 사 모으는 흐름이 확인됩니다.');
+  if(c.stages.s2)s.push('<b>응축</b>: 가격 폭이 좁아진 채 60일 고점 근처에서 버티고 있어, 힘이 모인 상태입니다.');
+  const ok=Object.values(k).filter(Boolean).length;
+  s.push(`<b>일목</b>: 9개 중 ${ok}개 충족${k.c1&&k.c2?' — 구름 위에서 전환선이 기준선 위에 있는 정배열':''}${k.c3?', 앞쪽 구름도 상승형':''}${c.wk_above?', 주봉으로도 구름 위':''}.`);
+  if(c.kind==='final')s.push(`<b>점화</b>: 오늘 직전 20일 고점을 넘었고 거래량이 평소의 <b>${vr.toFixed(1)}배</b>, 상승률 ${pct(c.chg,1)}로 당일 고가권에서 마감했습니다.`);
+  else s.push('<b>대기</b>: 아직 거래량을 실은 고점 돌파(점화)가 나오지 않았습니다. 돌파가 나오는 날이 진입 후보일입니다.');
+  const miss=Object.entries(k).filter(([,v])=>!v).map(([kk])=>CK_TXT[kk][0]);
+  if(miss.length)s.push(`<span style="color:var(--ink-3)">부족한 점: ${miss.join(', ')}.</span>`);
+  if(c.rsi>=75)s.push('<span style="color:var(--crit)">RSI가 75 이상으로 단기 과열 — 다음 날 크게 갭 상승하면 추격하지 마세요.</span>');
+  return s.join('<br>');
+}
+
+function pastBars(b){
+  if(!b)return '<div class="empty">아직 같은 셋업 표본이 부족합니다.</div>';
+  return `<div style="display:flex;align-items:baseline;gap:10px"><span style="font-size:30px;font-weight:800;letter-spacing:-.04em" class="num">${Math.round(b.win*100)}%</span><span style="font-size:13px;color:var(--ink-2)">5일 뒤 시장보다 오른 비율<br>과거 ${b.n_events.toLocaleString('ko-KR')}번 · 평균 <b class="${ud(b.mean)}">${pct(b.mean,2)}</b></span></div>
+   <svg viewBox="0 0 200 14" width="100%" height="14" preserveAspectRatio="none" style="margin-top:8px"><rect width="200" height="10" y="2" rx="5" fill="${css('--line')}"/><rect width="${b.win*200}" height="10" y="2" rx="5" fill="${b.win>=.5?css('--up'):css('--down')}"/><line x1="100" x2="100" y1="0" y2="14" stroke="${css('--ink')}" stroke-width="1.5"/></svg>
+   <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3)"><span>0%</span><span>50% = 동전 던지기</span><span>100%</span></div>
+   <div style="font-size:12.5px;color:var(--ink-3);margin-top:6px">확신도 ${b.t??'—'} · 설계 기간 ${b.split?.설계?.t??'—'} / 확인 기간 ${b.split?.확인?.t??'—'} ${b.t==null?'':b.t<=-2?'— <b style="color:var(--down)">시장보다 뚜렷이 약했음</b>':b.t<2?'— <b style="color:var(--ink-2)">우연과 구분 어려움</b>':'— <b style="color:var(--up)">시장보다 뚜렷이 강했음</b>'}</div>`;
+}
+
+function renderHyean(H){
+  if(!H){$('#hy-sub').textContent='아직 혜안 데이터가 없습니다. 다음 매일 운용 때 생성됩니다.';return}
+  const f=H.funnel;const steps=[['투자 가능',f.universe],['① 수급 매집',f.s1],['② 에너지 응축',f.s2],['③ 일목 구조',f.s3],['④ 오늘 점화',f.s4]];
+  const mx=Math.max(1,f.universe);
+  $('#hy-sub').innerHTML=`${H.asof} 장 마감 기준 · 시장(지수) ${H.market_above_cloud?'<b class="up">구름 위</b>':'<b class="down">구름 아래 — 신호 신뢰도 낮음</b>'} · 최종 후보 <b>${H.n_final}</b>종목 · 점화 대기 <b>${H.n_watch}</b>종목`;
+  $('#hy-funnel').innerHTML=`<div class="fun" style="height:150px">${steps.map(([l,v],i)=>`<div><div class="val num">${v}</div><div class="bar ${i===4&&v?'on':''}" style="height:${Math.max(6,Math.sqrt(v/mx)*100)}px;${i===4&&v?'background:var(--up)':''}"></div><div class="lab">${l}</div></div>`).join('')}</div>`;
+  const st=(H.studies||[]).map(s=>({l:s.label,b:s.by_hold?.['5']||s.by_hold?.[5]})).filter(s=>s.b);
+  $('#hy-study').innerHTML=`<table><tr><th>조건</th><th style="width:38%">시장보다 오른 비율</th><th class="r">평균</th><th class="r">확신도</th><th class="r">표본</th></tr>${st.map(s=>`<tr><td style="font-size:13px">${esc(s.l)}</td><td><svg viewBox="0 0 100 12" width="100%" height="12" preserveAspectRatio="none"><rect width="100" height="12" rx="3" fill="${css('--line-2')}"/><rect width="${s.b.win*100}" height="12" rx="3" fill="${s.b.win>=.5?css('--up'):css('--down')}" opacity=".85"/><line x1="50" x2="50" y1="0" y2="12" stroke="${css('--ink')}"/></svg><div class="num" style="font-size:12px;text-align:right">${Math.round(s.b.win*100)}%</div></td><td class="r num ${ud(s.b.mean)}">${pct(s.b.mean,2)}</td><td class="r num">${s.b.t??'—'}</td><td class="r num dim">${s.b.n_events.toLocaleString('ko-KR')}</td></tr>`).join('')}</table>`;
+  $('#hy-guide').innerHTML=`<b style="color:var(--ink)">🔥 점화</b>는 오늘 네 단계를 모두 통과한 종목, <b style="color:var(--ink)">⏳ 대기</b>는 셋업은 갖췄지만 돌파 전인 종목입니다.<br>
+   왼쪽 표의 <b style="color:var(--ink)">시장보다 오른 비율</b>이 50%를 뚜렷이 넘고 확신도가 2 이상이어야 의미가 있습니다. 숫자가 그렇지 않으면 그 조건은 아직 근거가 없다는 뜻입니다.<br>
+   이 목록은 <b style="color:var(--ink)">참고 추천</b>입니다. 자동매매는 검증을 통과한 전략이 고른 종목만 삽니다.<br>
+   ${H.flow_from?`수급(외국인·기관) 자료는 ${H.flow_from}부터라, 그 이전 기간의 ① 단계는 가격·거래량 기반 매집 지표로 대신 계산했습니다.`:''}`;
+  const cards=H.cards||[];
+  $('#hy-cards').innerHTML=cards.length?cards.map(c=>{const gk=(c.grade||'').split(/[ ·]/)[0];
+    return `<article class="hcard"><div class="hd"><span class="ribbon ${c.kind}">${c.kind==='final'?'🔥 오늘 점화':'⏳ 점화 대기'}</span><span class="nm">${esc(c.name)}</span><span class="cd">${c.code}</span><span class="gr gr-${gk}">${esc(c.grade)}</span>
+      <span style="margin-left:auto;text-align:right"><span class="num" style="font-size:24px;font-weight:800">${fmtP(c.close)}</span> <span class="num ${ud(c.chg)}" style="font-weight:700">${pct(c.chg,2)}</span><br><span style="font-size:12.5px;color:var(--ink-3)">거래대금 ${c.value_eok}억 · RSI ${c.rsi} · ADX ${c.adx}</span></span></div>
+      <div class="hbody"><div class="hchart">${candleChart(c.chart,{fire:c.kind==='final'})}<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-3);padding:0 4px"><span><i style="display:inline-block;width:14px;height:3px;background:#e5383b;vertical-align:middle;margin-right:5px"></i>전환선(9)</span><span><i style="display:inline-block;width:14px;height:3px;background:#2a62c9;vertical-align:middle;margin-right:5px"></i>기준선(26)</span><span><i style="display:inline-block;width:12px;height:10px;background:#3fae5a;opacity:.5;vertical-align:middle;margin-right:5px"></i>양운</span><span><i style="display:inline-block;width:12px;height:10px;background:#e8838a;opacity:.5;vertical-align:middle;margin-right:5px"></i>음운</span><span>봉에 마우스를 올리면 그날 수치</span></div>${gauges(c)}</div>
+      <aside class="hside"><div style="font-size:13px;font-weight:800;color:var(--ink-2)">혜안 4단계</div><div class="stg">${STG.map(([k,l])=>`<span class="${c.stages[k]?'on':''}">${c.stages[k]?'✓':'·'} ${l}</span>`).join('')}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:13px;font-weight:800;color:var(--ink-2)">일목 체크리스트</span><span class="num" style="font-weight:800;font-size:18px">${c.score??'—'}<span style="font-size:12px;color:var(--ink-3)">/9</span></span></div>
+        ${Object.keys(CK_TXT).map(kk=>`<div class="ck"><i class="${c.checks[kk]?'y':'n'}">${c.checks[kk]?'✓':'✕'}</i><div>${CK_TXT[kk][0]}<small>${CK_TXT[kk][1]}</small></div></div>`).join('')}
+        <div class="ck"><i class="${c.wk_above?'y':'n'}">${c.wk_above?'✓':'✕'}</i><div>주봉 구름 위<small>큰 흐름(주봉)도 상승 구간</small></div></div></aside></div>
+      <div class="hfoot"><div class="why"><div class="ttl">💡 판정 이유</div>${whyText(c)}</div><div class="past"><div class="ttl">📊 과거 같은 셋업 실측 ${TIP('600종목 × 12년에서 이 종목과 같은 단계까지 통과했던 모든 날을 모아, 다음 날 시가에 사서 5일 뒤 팔았을 때의 결과. 이 종목 하나의 과거가 아니라 같은 셋업 전체의 통계입니다.')}</div>${pastBars(c.base)}</div></div></article>`}).join('')
+    :`<div class="panel" style="margin-top:16px"><div class="empty">오늘은 ③ 일목 구조까지 통과한 종목이 없습니다. 조건이 맞지 않는 날엔 억지로 고르지 않습니다.</div></div>`;
+}
+
 load().then(render);
 </script>
 </body>

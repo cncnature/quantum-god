@@ -1,0 +1,168 @@
+"""혜안(慧眼) — '곧 오를 타이밍' 종목을 4단계 깔때기로 좁히고, 같은 셋업의 과거 실측 성과를 함께 보여 준다.
+
+  600종목 ─① 수급 매집─▶ ─② 에너지 응축─▶ ─③ 일목 구조─▶ ─④ 점화(오늘)─▶  최종 후보
+                                                          └ ①②③ 만 충족 = '점화 대기' 관찰 목록
+
+문턱값은 결과를 보고 고르지 않았다 (교과서·기존 검증 기준으로 사전 고정):
+ ① 수급 매집 (자료 있는 항목 중 2개 이상, 수급 자료 없으면 d 만)
+    a 외국인+기관 5일·20일 순매수 모두 플러스        (Grinblatt & Keloharju 2000)
+    b 외국인 보유율 20일 증가                         (Choe·Kho·Stulz 1999; ai-trade-desk 통과)
+    c 외국인 3일 이상 연속 순매수                      (ai-trade-desk streak_test t 3.66)
+    d 조용한 매집: OBV 20일 상승 & 20일 수익 ±8% 이내 (Granville 1963)
+ ② 에너지 응축: (볼린저 폭이 최근 120일 하위 25% 를 5일 안에 기록 또는 ATR10/ATR60 ≤ 0.8)
+               그리고 종가가 60일 고점의 93% 이상 (고점 아래에서 눌려 있음)
+ ③ 일목 구조: 일목 점수 ≥ 6 이고 구름 위
+ ④ 점화: 종가 > 직전 20일 최고가, 거래량 ≥ 20일 평균 × 1.5, 종가가 당일 범위 상단 40% 안,
+         당일 상승률 +2% ~ +15% (상한가 추격 제외)
+
+실측(사건 연구): 셋업이 나온 날 다음 날 시가 매수 → 1·3·5·10·20일 뒤 종가 매도, 비용 차감,
+같은 기간 투자 가능 전 종목 평균(비용 없음) 대비 초과수익. 같은 날 여러 종목은 하루 평균으로 묶어
+날짜 단위 t 값을 계산 (같은 날 사건끼리 독립이 아니므로).
+설계 기간(~2022) 과 확인 기간(2023~) 을 나눠 보고한다.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from . import ichimoku, stats
+from .backtest import Lab
+from .config import CFG
+from .data import Panel
+
+HOLDS = (1, 3, 5, 10, 20)
+BASE = "아무 종목 (기준선)"
+SPLIT = pd.Timestamp("2023-01-01")
+
+
+def stages(p: Panel, I: dict) -> dict[str, pd.DataFrame]:
+    df = lambda k: pd.DataFrame(p[k], index=p.dates)
+    c, h, l, v = df("close"), df("high"), df("low"), df("volume")
+    r = c.pct_change(fill_method=None)
+    # ① 수급 매집
+    obv = (np.sign(r.fillna(0)) * v).cumsum()
+    d = (obv > obv.shift(20)) & ((c / c.shift(20) - 1).abs() <= 0.08)
+    votes, avail = d.astype(float), pd.DataFrame(1.0, index=c.index, columns=c.columns)
+    if p.has("frgn_net") and p.has("inst_net"):
+        fn, inn = df("frgn_net"), df("inst_net")
+        tot = fn + inn
+        a = (tot.rolling(5).sum() > 0) & (tot.rolling(20).sum() > 0)
+        pos = (fn.to_numpy() > 0).astype(np.int16)
+        stk = np.zeros_like(pos)
+        for t in range(1, len(pos)):
+            stk[t] = (stk[t - 1] + 1) * pos[t]
+        cc = pd.DataFrame(stk >= 3, index=c.index, columns=c.columns)
+        has = tot.notna()
+        votes = votes + (a & has).astype(float) + (cc & has).astype(float)
+        avail = avail + 2 * has.astype(float)
+        if p.has("frgn_hold"):
+            fh = df("frgn_hold")
+            b = (fh - fh.shift(20)) > 0
+            votes = votes + (b & fh.notna()).astype(float)
+            avail = avail + fh.notna().astype(float)
+    s1 = np.where(avail > 1, votes >= 2, d)
+    s1 = pd.DataFrame(s1, index=c.index, columns=c.columns)
+    # ② 에너지 응축
+    ma, sd = c.rolling(20).mean(), c.rolling(20).std()
+    bbw = (4 * sd / ma)
+    low_bbw = bbw <= bbw.rolling(120, min_periods=60).quantile(0.25)
+    squeeze = low_bbw.rolling(5, min_periods=1).max().astype(bool)
+    tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()]).groupby(level=0).max()
+    contr = tr.rolling(10).mean() / tr.rolling(60).mean() <= 0.8
+    near_high = c >= h.rolling(60, min_periods=40).max() * 0.93
+    s2 = (squeeze | contr) & near_high
+    # ③ 일목 구조
+    s3 = (I["score"] >= 6) & I["c1"]
+    # ④ 점화 (오늘)
+    prev_hi = h.shift(1).rolling(20, min_periods=15).max()
+    rng = (h - l).replace(0, np.nan)
+    s4 = (c > prev_hi) & (v >= v.rolling(20).mean() * 1.5) & ((c - l) / rng >= 0.6) & (r >= 0.02) & (r <= 0.15)
+    return {"s1": s1.fillna(False).astype(bool), "s2": s2.fillna(False), "s3": s3.fillna(False), "s4": s4.fillna(False)}
+
+
+def event_study(lab: Lab, mask: np.ndarray, label: str) -> dict:
+    """mask (T,N) 사건 → 보유기간별 초과수익 통계 (날짜 평균 기준)."""
+    out = {"label": label, "events": int(mask.sum()), "days": int(mask.any(axis=1).sum()), "by_hold": {}}
+    dates = lab.p.dates
+    for hd in HOLDS:
+        R = lab.R[hd] - lab.drag
+        B = np.where(lab.elig, lab.R[hd], np.nan)
+        with np.errstate(all="ignore"):
+            bench = np.nanmean(np.where(np.isfinite(B), B, np.nan), axis=1)
+        ok = mask & lab.elig & np.isfinite(R)
+        if ok.sum() < 5:
+            out["by_hold"][hd] = None
+            continue
+        ex = R - bench[:, None]
+        rows = np.flatnonzero(ok.any(axis=1))
+        daily = np.array([np.nanmean(ex[t][ok[t]]) for t in rows])
+        win = float((ex[ok] > 0).mean())
+        # 겹치는 보유기간 → Newey-West 로 자기상관 보정
+        t_all = stats.tstat_nw(daily, hd) if len(daily) >= 10 and label != BASE else None
+        per = {}
+        for nm, sel in (("설계", dates[rows] < SPLIT), ("확인", dates[rows] >= SPLIT)):
+            dd = daily[sel]
+            per[nm] = {"n_days": int(sel.sum()), "mean": float(dd.mean()) if len(dd) else None,
+                       "t": round(stats.tstat_nw(dd, hd), 2) if len(dd) >= 10 else None}
+        out["by_hold"][hd] = {"mean": float(daily.mean()), "median": float(np.median(ex[ok])), "win": round(win, 3),
+                              "t": round(t_all, 2) if t_all is not None else None, "n_events": int(ok.sum()), "n_days": int(len(rows)), "split": per}
+    return out
+
+
+def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -> dict:
+    I = ichimoku.compute(p)
+    S = stages(p, I)
+    s1, s2, s3, s4 = (S[k].to_numpy() for k in ("s1", "s2", "s3", "s4"))
+    elig = lab.elig
+    L1 = s1 & elig
+    L2 = L1 & s2
+    L3 = L2 & s3
+    L4 = L3 & s4
+    blog = (I["c1"] & I["c2"] & I["c3"] & I["c4"]).to_numpy() & elig        # 블로그 체크리스트 4개
+    ichi_strong = (I["score"].to_numpy() >= 8) & I["wk_above"].to_numpy() & elig
+    studies = [event_study(lab, elig, BASE),
+               event_study(lab, L1, "① 수급 매집"),
+               event_study(lab, L2, "①+② 에너지 응축"),
+               event_study(lab, L3, "①+②+③ 일목 구조 (점화 대기)"),
+               event_study(lab, L4, "①+②+③+④ 점화 = 최종 후보"),
+               event_study(lab, s4 & elig, "④ 점화 단독"),
+               event_study(lab, blog, "블로그 체크리스트 4개 충족"),
+               event_study(lab, ichi_strong, "일목 강한 상승 (8점↑·주봉 구름 위)")]
+    t = p.T - 1
+    veto = names_veto or {}
+    # 오늘 판정용 투자 가능 종목 (내일 시가는 아직 없으므로 lab.elig 대신 유동성·가격만)
+    et = (lab._val20[t] >= CFG.min_value_krw) & np.isfinite(p["close"][t]) if lab.elig.mean() > 0.06 else np.isfinite(p["close"][t])
+    T1 = s1[t] & et
+    T2, T3 = T1 & s2[t], T1 & s2[t] & s3[t]
+    T4 = T3 & s4[t]
+    L3, L4 = L3.copy(), L4.copy()
+    L3[t], L4[t] = T3, T4
+    funnel = {"universe": int(et.sum()), "s1": int(T1.sum()), "s2": int(T2.sum()), "s3": int(T3.sum()), "s4": int(T4.sum())}
+    score_t = I["score"].iloc[t]
+    pick_rank = lambda js: sorted(js, key=lambda j: (-(score_t.iloc[j] if np.isfinite(score_t.iloc[j]) else -1),
+                                                     -float(p["value"][t, j])))
+    finals = pick_rank([j for j in np.flatnonzero(L4[t]) if p.codes[j] not in veto])
+    watch = pick_rank([j for j in np.flatnonzero(L3[t] & ~L4[t]) if p.codes[j] not in veto])
+    st_final = studies[4]["by_hold"].get(5) or studies[3]["by_hold"].get(5)
+    st_watch = studies[3]["by_hold"].get(5)
+
+    def card(j, kind):
+        chk = {k: bool(I[k].iloc[t, j]) for k, _ in ichimoku.CHECKS}
+        sc = float(score_t.iloc[j]) if np.isfinite(score_t.iloc[j]) else None
+        stg = {k: bool(S[k].iloc[t, j]) for k in ("s1", "s2", "s3", "s4")}
+        return {"code": p.codes[j], "name": p.names[j], "kind": kind, "score": sc,
+                "grade": ichimoku.grade(sc if sc is not None else float("nan"), chk["c1"], chk["c2"], bool(I["wk_above"].iloc[t, j])),
+                "checks": chk, "wk_above": bool(I["wk_above"].iloc[t, j]), "stages": stg,
+                "close": float(p["close"][t, j]), "chg": float(p["close"][t, j] / p["close"][t - 1, j] - 1),
+                "value_eok": round(float(p["value"][t, j]) / 1e8, 1),
+                "rsi": round(float(I["rsi"].iloc[t, j]), 1), "adx": round(float(I["adx"].iloc[t, j]), 1),
+                "base": st_final if kind == "final" else st_watch,
+                "chart": ichimoku.chart_payload(p, I, j)}
+
+    cards = [card(j, "final") for j in finals[:n_cards]] + [card(j, "watch") for j in watch[:max(0, n_cards - len(finals))]]
+    grades = pd.Series([ichimoku.grade(float(score_t.iloc[j]), bool(I["c1"].iloc[t, j]), bool(I["c2"].iloc[t, j]),
+                                       bool(I["wk_above"].iloc[t, j])) for j in range(p.N) if et[j]]).value_counts()
+    return {"asof": str(p.dates[t].date()), "market_above_cloud": bool(I["mkt_above"].iloc[t]),
+            "funnel": funnel, "n_final": len(finals), "n_watch": len(watch), "cards": cards,
+            "grades": grades.to_dict(), "studies": studies, "checks": ichimoku.CHECKS,
+            "flow_from": str(p.dates[int(np.argmax(np.isfinite(p["frgn_net"]).any(axis=1)))].date()) if p.has("frgn_net") else None}

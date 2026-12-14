@@ -82,3 +82,16 @@ def test_live_lock(monkeypatch, tmp_path):
     monkeypatch.setattr(CFG, "live_confirm", kis.LIVE_PHRASE)
     with pytest.raises(PermissionError):           # 잠금 ③ 파일 없음
         b.order("005930", 1, "buy")
+
+
+def test_hyean_no_lookahead():
+    """일목·혜안 판정이 미래 데이터에 영향받지 않는지: t일까지만 준 결과와 전체 결과의 t행이 같아야 한다."""
+    from qgod import hyean, ichimoku
+    p = data.load_synthetic(effect=0.0, n_days=700, seed=3)
+    t = 500
+    I_full, I_cut = ichimoku.compute(p), ichimoku.compute(p.upto(t + 1))
+    S_full, S_cut = hyean.stages(p, I_full), hyean.stages(p.upto(t + 1), I_cut)
+    for k in ("c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "wk_above"):
+        assert (I_full[k].iloc[t].to_numpy() == I_cut[k].iloc[t].to_numpy()).all(), k
+    for k in S_full:
+        assert (S_full[k].iloc[t].to_numpy() == S_cut[k].iloc[t].to_numpy()).all(), k

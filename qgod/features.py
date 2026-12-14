@@ -31,6 +31,12 @@ CATALOG: dict[str, tuple[str, str]] = {
     "frgn_chg":   ("외국인 보유율 20일 변화", "Choe, Kho & Stulz (1999)"),
     "flow_5d":    ("외국인+기관 5일 순매수 / 20일 평균거래량", "Grinblatt & Keloharju (2000) JFE"),
     "frgn_streak": ("외국인 연속 순매수 일수", "ai-trade-desk streak_test: 5일·1일 보유 t 3.66"),
+    "ichi_score": ("일목 판정 점수 (9개 체크 합)", "Hosoda(1969) 일목균형표 + 블로그 체크리스트; Deng et al. (2021) IJFE"),
+    "ichi_cloud": ("구름 상단 대비 종가 거리", "일목균형표 구름대"),
+    "ichi_tk": ("전환선/기준선 − 1", "일목균형표 전환·기준선"),
+    "ichi_future": ("앞쪽 구름 선행1/선행2 − 1 (양운 정도)", "일목균형표 선행스팬"),
+    "ichi_week": ("주봉 구름 위 여부", "다중 시간대 확인"),
+    "hyean": ("혜안 깔때기 통과 단계 수 (수급·응축·일목·점화)", "본 시스템 혜안 엔진"),
     # 외부 연동(실시간만 존재 — '전방 전용 유전자', forward.py 에서 표본을 쌓은 뒤 법정에 오른다)
     "ext_atd":     ("AI Trade Desk 오늘 후보 여부", "cncnature/ai-trade-desk"),
     "ext_filter8": ("단타의 신 8중 필터 점수", "신 시리즈 :5000"),
@@ -56,6 +62,8 @@ KO: dict[str, str] = {
     "ext_atd": "AI 트레이드 데스크 추천", "ext_filter8": "8중 필터 점수", "ext_ignition": "점화 레이더 점수",
     "ext_scout": "차트 스카우트 점수", "ext_export": "수출 호조 업종", "ext_divrun": "배당락 직전",
     "ext_insider": "임원·대주주 매수 공시", "ext_buyback": "자사주 매입 공시",
+    "ichi_score": "일목 판정 점수", "ichi_cloud": "구름 위 거리", "ichi_tk": "전환선 우위", "ichi_future": "앞쪽 양운",
+    "ichi_week": "주봉 구름 위", "hyean": "혜안 단계 수",
     "ext_godshand": "신의 손 점수", "ext_ofi": "장중 주문흐름", "ext_strength": "장중 체결강도",
 }
 
@@ -100,6 +108,18 @@ def compute(p: Panel) -> dict[str, np.ndarray]:
         for t in range(1, len(pos)):
             stk[t] = (stk[t - 1] + 1) * pos[t]
         out["frgn_streak"] = pd.DataFrame(stk, index=p.dates).where(fn.notna())
+    try:                                    # 일목·혜안 기준 (진화 후보)
+        from . import hyean, ichimoku
+        I = ichimoku.compute(p)
+        out["ichi_score"] = I["score"]
+        out["ichi_cloud"] = I["dist"]
+        out["ichi_tk"] = I["tenkan"] / I["kijun"] - 1
+        out["ichi_future"] = I["a_raw"] / I["b_raw"] - 1
+        out["ichi_week"] = I["wk_above"].astype(float).where(I["score"].notna())
+        S = hyean.stages(p, I)
+        out["hyean"] = sum(S[k].astype(float) for k in S).where(I["score"].notna())
+    except Exception as e:                  # 일목 계산 실패해도 나머지는 돌아가야 한다
+        print("  일목 특징 실패:", type(e).__name__, e)
     res = {}
     for k, d in out.items():
         a = np.array(d.to_numpy(dtype=np.float32), copy=True)
