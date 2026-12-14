@@ -139,7 +139,15 @@ def log_snapshot(snap: dict):
     keep = {k: v for k, v in snap["snap"].items() if k.startswith("ext_")}
     if "dart" in snap["snap"]:
         keep.update({k: v for k, v in snap["snap"]["dart"].items() if k.startswith("ext_")})
-    (d / f"{snap['date']}.json").write_text(json.dumps(keep, ensure_ascii=False))
+    f = d / f"{snap['date']}.json"
+    if f.exists():                      # 같은 날 서버 PC·GitHub 가 둘 다 돌면 합친다 (한쪽만 받은 신호를 지우지 않음)
+        try:
+            old = json.loads(f.read_text())
+            old.update({k: v for k, v in keep.items() if v})
+            keep = old
+        except Exception:
+            pass
+    f.write_text(json.dumps(keep, ensure_ascii=False))
 
 
 def forward_arrays(dates: pd.DatetimeIndex, codes: list[str]) -> dict[str, np.ndarray]:

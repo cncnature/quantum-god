@@ -1,7 +1,8 @@
 name: daily
-# 평일 16:41 KST(07:41 UTC) — 장 마감 후 운용. GitHub 예약은 지연될 수 있어 서버 PC에서 workflow_dispatch 로 깨워도 된다.
+# 평일 18:41 KST(09:41 UTC) — 예비 실행. 주 실행은 서버 PC(16:45, pc/run_daily.ps1)가 맡고,
+# PC 가 꺼져 있던 날만 이 실행이 대신 채운다 (같은 날 두 번 돌아도 결과는 같다).
 on:
-  schedule: [{cron: "41 7 * * 1-5"}]
+  schedule: [{cron: "41 9 * * 1-5"}]
   workflow_dispatch:
 concurrency: {group: state, cancel-in-progress: false}
 permissions: {contents: write}
