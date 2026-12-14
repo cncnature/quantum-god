@@ -31,7 +31,7 @@ def daily(panel=None, send=True, quiet=False):
 
     snap = {"date": last, "snap": {}, "status": {}}
     if CFG.data_source != "synthetic":
-        snap = bridges.collect(p.codes)
+        snap = bridges.collect(p.codes, names=p.names)
         bridges.log_snapshot(snap)
     veto = bridges.veto_codes(snap)
 

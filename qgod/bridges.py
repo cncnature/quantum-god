@@ -34,7 +34,7 @@ def _get_json(url: str, timeout=12):
     return r.json()
 
 
-def _scores_from_any(js) -> dict[str, float]:
+def _scores_from_any(js, name2code: dict | None = None) -> dict[str, float]:
     """로컬 서버 응답 형식을 몰라도 {종목코드: 점수} 를 뽑아낸다.
     응답 안을 끝까지 뒤져 '6자리 종목코드가 든 dict 목록' 중 가장 긴 것을 고르고,
     점수는 score·점수·prob·rank 계열 숫자 필드 → 없으면 목록 순서(위일수록 높음)."""
@@ -50,6 +50,11 @@ def _scores_from_any(js) -> dict[str, float]:
         for v in d.values():
             if isinstance(v, str) and code_re.match(v):
                 return code_re.match(v).group(1)
+        if name2code:                      # 종목코드 없이 이름만 주는 응답 (예: 단타의 신 8중 필터)
+            for k in ("name", "stock_name", "종목명", "nm"):
+                v = d.get(k)
+                if isinstance(v, str) and v.strip() in name2code:
+                    return name2code[v.strip()]
         return None
 
     lists = []
@@ -98,10 +103,11 @@ def _scores_from_any(js) -> dict[str, float]:
     return out
 
 
-def collect(codes: list[str], asof: date | None = None) -> dict:
+def collect(codes: list[str], asof: date | None = None, names: list[str] | None = None) -> dict:
     """오늘의 외부 신호 스냅샷 {source: {code: score}} 과 연결 상태."""
     asof = asof or date.today()
     snap, status = {}, {}
+    name2code = dict(zip(names, codes)) if names else {}
 
     def attempt(name, fn):
         try:
@@ -143,7 +149,7 @@ def collect(codes: list[str], asof: date | None = None) -> dict:
     # 8중 필터는 종목 수백 개를 계산해서 응답에 수십 초 걸린다 → 넉넉히 기다림 (QG_LOCAL_TIMEOUT 초)
     for name, url, tmo in (("ext_filter8", CFG.filter8_url, CFG.local_timeout), ("ext_ignition", CFG.ignition_url, 30),
                            ("ext_scout", CFG.scout_url, 30)):
-        attempt(name, lambda u=url, t=tmo: _scores_from_any(_get_json(u, timeout=t)))
+        attempt(name, lambda u=url, t=tmo: _scores_from_any(_get_json(u, timeout=t), name2code))
     if CFG.dart_key:
         attempt("dart", lambda: dart_events(asof))
     return {"date": asof.isoformat(), "snap": snap, "status": status}
