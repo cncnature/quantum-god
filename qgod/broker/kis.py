@@ -37,7 +37,7 @@ class KISBroker:
 
     def _token(self) -> str:
         if self.token_path.exists():
-            t = json.loads(self.token_path.read_text())
+            t = json.loads(self.token_path.read_text(encoding="utf-8"))
             if datetime.fromisoformat(t["exp"]) > datetime.now() + timedelta(minutes=10):
                 return t["access_token"]
         r = requests.post(f"{self.base}/oauth2/tokenP", timeout=10,
@@ -45,7 +45,7 @@ class KISBroker:
         r.raise_for_status()
         j = r.json()
         exp = datetime.now() + timedelta(seconds=int(j.get("expires_in", 86400)))
-        self.token_path.write_text(json.dumps({"access_token": j["access_token"], "exp": exp.isoformat()}))
+        self.token_path.write_text(json.dumps({"access_token": j["access_token"], "exp": exp.isoformat()}), encoding="utf-8")
         return j["access_token"]
 
     def _h(self, tr_id):

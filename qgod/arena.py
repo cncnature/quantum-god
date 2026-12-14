@@ -28,13 +28,13 @@ class Arena:
     def __init__(self, path=None):
         self.path = path or (CFG.state_dir / "arena.json")
         if self.path.exists():
-            self.s = json.loads(self.path.read_text())
+            self.s = json.loads(self.path.read_text(encoding="utf-8"))
         else:
             self.s = {"strategies": {}, "graveyard": [], "ledger": {}, "vault": {"peeks": 0}, "runs": []}
 
     def save(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self.s, ensure_ascii=False, indent=1, default=float))
+        self.path.write_text(json.dumps(self.s, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
 
     # ── 조회 ────────────────────────────────────────────────
     @property

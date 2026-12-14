@@ -7,8 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-blob = {"latest": json.loads((ROOT / "docs/data/latest.json").read_text()),
-        "evolution": json.loads((ROOT / "docs/data/evolution.json").read_text())}
+blob = {"latest": json.loads((ROOT / "docs/data/latest.json").read_text(encoding="utf-8")),
+        "evolution": json.loads((ROOT / "docs/data/evolution.json").read_text(encoding="utf-8"))}
 txt = json.dumps(blob, ensure_ascii=False).replace("</", "<\\/")
 out = re.sub(r'<script id="demo-data" type="application/json">.*?</script>',
              lambda m: f'<script id="demo-data" type="application/json">{txt}</script>', html, flags=re.S)

@@ -279,4 +279,4 @@ def load_panel_npz(path) -> Panel:
 
 def dump_json(obj, path):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1, default=float))
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1, default=float), encoding="utf-8")

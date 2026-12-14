@@ -21,12 +21,12 @@ class PaperBook:
     def __init__(self, path=None):
         self.path = path or (CFG.state_dir / "book.json")
         if self.path.exists():
-            self.b = json.loads(self.path.read_text())
+            self.b = json.loads(self.path.read_text(encoding="utf-8"))
         else:
             self.b = {"cash": CFG.equity, "pos": {}, "pending": [], "equity": [], "fills": [], "peak": CFG.equity}
 
     def save(self):
-        self.path.write_text(json.dumps(self.b, ensure_ascii=False, indent=1, default=float))
+        self.path.write_text(json.dumps(self.b, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
 
     def _px(self, p: Panel, code: str, field: str, t: int) -> float:
         i = p.codes.index(code) if code in p.codes else -1
@@ -102,7 +102,7 @@ class PaperBook:
             notes.append("비상 정지 중 — state/kill.json 을 지우면 다시 운용")
             return 0.0, notes
         if dd <= -CFG.dd_flat:
-            kill.write_text(json.dumps({"reason": f"낙폭 {dd:.1%}", "date": eq[-1][0] if eq else ""}))
+            kill.write_text(json.dumps({"reason": f"낙폭 {dd:.1%}", "date": eq[-1][0] if eq else ""}), encoding="utf-8")
             notes.append(f"고점 대비 {dd:.1%} 하락 → 비상 정지, 전부 현금화")
             return 0.0, notes
         if dd <= -CFG.dd_half:

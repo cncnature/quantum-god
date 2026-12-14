@@ -19,7 +19,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
-    latest = json.loads((CFG.docs_data / "latest.json").read_text())
+    latest = json.loads((CFG.docs_data / "latest.json").read_text(encoding="utf-8"))
     if latest.get("risk", {}).get("kill"):
         print("킬 스위치 작동 중 — 주문하지 않음")
         return

@@ -185,12 +185,12 @@ def log_snapshot(snap: dict):
     f = d / f"{snap['date']}.json"
     if f.exists():                      # 같은 날 서버 PC·GitHub 가 둘 다 돌면 합친다 (한쪽만 받은 신호를 지우지 않음)
         try:
-            old = json.loads(f.read_text())
+            old = json.loads(f.read_text(encoding="utf-8"))
             old.update({k: v for k, v in keep.items() if v})
             keep = old
         except Exception:
             pass
-    f.write_text(json.dumps(keep, ensure_ascii=False))
+    f.write_text(json.dumps(keep, ensure_ascii=False), encoding="utf-8")
 
 
 def forward_arrays(dates: pd.DatetimeIndex, codes: list[str]) -> dict[str, np.ndarray]:
@@ -205,7 +205,7 @@ def forward_arrays(dates: pd.DatetimeIndex, codes: list[str]) -> dict[str, np.nd
         i = idx.get(f.stem)
         if i is None:
             continue
-        js = json.loads(f.read_text())
+        js = json.loads(f.read_text(encoding="utf-8"))
         for name, m in js.items():
             a = arrs.setdefault(name, np.full((len(dates), len(codes)), np.nan, np.float32))
             a[i] = 0.0
