@@ -177,9 +177,21 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
                 "chart": ichimoku.chart_payload(p, I, j)}
 
     cards = [card(j, "final") for j in finals[:n_cards]] + [card(j, "watch") for j in watch[:max(0, n_cards - len(finals))]]
+    # 셋업 완성 종목이 적은 날: 4단계 중 2개 이상 + 구름 위인 '근접' 종목으로 채운다 (과거 실측 비교 대상은 아님)
+    n_near = 0
+    if len(cards) < 6:
+        taken = {c["code"] for c in cards}
+        cnt = sum(S[k].iloc[t].to_numpy().astype(int) for k in ("s1", "s2", "s3", "s4"))
+        near = [j for j in np.flatnonzero(et & (cnt >= 2) & I["c1"].iloc[t].to_numpy())
+                if p.codes[j] not in veto and p.codes[j] not in taken]
+        near = sorted(near, key=lambda j: (-cnt[j], -(score_t.iloc[j] if np.isfinite(score_t.iloc[j]) else -1),
+                                           -float(p["value"][t, j])))[:6 - len(cards)]
+        n_near = len(near)
+        for j in near:
+            cc = card(j, "near"); cc["base"] = None; cards.append(cc)
     grades = pd.Series([ichimoku.grade(float(score_t.iloc[j]), bool(I["c1"].iloc[t, j]), bool(I["c2"].iloc[t, j]),
                                        bool(I["wk_above"].iloc[t, j])) for j in range(p.N) if et[j]]).value_counts()
     return {"asof": str(p.dates[t].date()), "market_above_cloud": bool(I["mkt_above"].iloc[t]),
-            "funnel": funnel, "n_final": len(finals), "n_watch": len(watch), "cards": cards,
+            "funnel": funnel, "n_final": len(finals), "n_watch": len(watch), "n_near": n_near, "cards": cards,
             "grades": grades.to_dict(), "studies": studies, "checks": ichimoku.CHECKS,
             "flow_from": str(p.dates[int(np.argmax(np.isfinite(p["frgn_net"]).any(axis=1)))].date()) if p.has("frgn_net") else None}
