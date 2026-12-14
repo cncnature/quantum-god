@@ -105,15 +105,8 @@ def daily(panel=None, send=True, quiet=False):
         lines += [f"⚠️ {n}" for n in risk_notes]
         if not alive:
             lines.append("검증을 통과한 전략이 없어 현금으로 대기 중")
-        if H:
-            f = H["funnel"]
-            lines.append(f"\n🔭 혜안 {f['universe']}→수급 {f['s1']}→응축 {f['s2']}→일목 {f['s3']}→점화 {f['s4']}")
-            for c in H["cards"][:5]:
-                b = c.get("base") or {}
-                tag = "🔥점화" if c["kind"] == "final" else "⏳대기"
-                lines.append(f"{tag} {c['name']} 일목 {int(c['score'] or 0)}/9 {c['grade']}"
-                             + (f" · 과거 5일 뒤 시장보다 오른 비율 {b['win']:.0%}" if b else ""))
-            lines.append("(참고 추천 — 자동매매는 검증 통과 전략만)")
+        if H:                                              # 혜안 상세 알림은 run_hyean.py (20:05·07:30) 가 따로 보낸다
+            lines.append(f"🔭 혜안 카드 {len(H['cards'])}개 (상세는 20:05 저녁 판정에서)")
         notify.send("\n".join(lines))
     return out
 

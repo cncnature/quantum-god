@@ -1,0 +1,98 @@
+"""혜안 차트 판정만 따로 돌린다 (서버 PC 작업 스케줄러가 하루 두 번 실행).
+
+  python run_hyean.py --mode evening   # 평일 20:05 — 수급 확정치로 내일 볼 종목 판정 (본 판정)
+  python run_hyean.py --mode morning   # 평일 07:30 — 밤사이 바뀐 것만 다시 확인 (공시 거부권·수급 늦은 갱신)
+
+아침 판정은 같은 종가 자료를 쓰므로 대부분 저녁과 같다. 그래서 아침 알림은 '바뀐 점'만 보낸다.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from datetime import date
+
+from qgod import bridges, hyean, notify, pipeline
+from qgod.config import CFG
+from qgod.data import dump_json
+
+TAG = {"final": "🔥점화", "watch": "⏳대기", "near": "👀근접"}
+
+
+def _load_prev() -> dict | None:
+    try:
+        return json.loads((CFG.docs_data / "hyean.json").read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def _veto() -> dict:
+    """오늘 날짜까지의 공시로 거부권 목록 (저녁·밤 공시까지 포함)."""
+    if CFG.data_source == "synthetic" or not CFG.dart_key:
+        return {}
+    try:
+        return bridges.dart_events(date.today()).get("veto", {})
+    except Exception as e:
+        print("공시 확인 실패:", type(e).__name__, e)
+        return {}
+
+
+def run(mode: str = "evening", send: bool = True) -> dict:
+    CFG.ensure_dirs()
+    t0 = time.time()
+    prev = _load_prev()
+    p, F, R, labels, lab, feats = pipeline.build(None)
+    veto = _veto()
+    H = hyean.run(p, lab, veto)
+    H["mode"], H["run_at"] = mode, time.strftime("%Y-%m-%d %H:%M")
+    H["veto_today"] = {c: v for c, v in veto.items() if c in set(p.codes)}
+    dump_json(H, CFG.docs_data / "hyean.json")
+    f = H["funnel"]
+    print(f"혜안 {mode} · {H['asof']} · {f} · 카드 {len(H['cards'])} · {time.time() - t0:.0f}초")
+
+    if not send:
+        return H
+    if mode == "morning":
+        lines = [f"☀️ 혜안 아침 확인 ({H['asof']} 종가 기준)"]
+        old = {c["code"]: c for c in (prev or {}).get("cards", [])} if prev and prev.get("asof") == H["asof"] else None
+        new = {c["code"]: c for c in H["cards"]}
+        if old is None:
+            lines.append("어제 저녁 판정이 없어 전체를 보냅니다.")
+            lines += [f"{TAG[c['kind']]} {c['name']} 일목 {int(c['score'] or 0)}/9 {c['grade']}" for c in H["cards"][:6]]
+        else:
+            add = [c for k, c in new.items() if k not in old]
+            gone = [c for k, c in old.items() if k not in new]
+            moved = [c for k, c in new.items() if k in old and old[k]["kind"] != c["kind"]]
+            for c in add:
+                lines.append(f"➕ 새로 들어옴: {TAG[c['kind']]} {c['name']}")
+            for c in gone:
+                why = veto.get(c["code"], {}).get("report")
+                lines.append(f"➖ 빠짐: {c['name']}" + (f" (위험 공시: {why})" if why else ""))
+            for c in moved:
+                lines.append(f"🔁 {c['name']}: {TAG[old[c['code']]['kind']]} → {TAG[c['kind']]}")
+            if not (add or gone or moved):
+                lines.append(f"어젯밤 판정과 같습니다 · 카드 {len(new)}개 · 밤사이 위험 공시 없음")
+    else:
+        lines = [f"🔭 혜안 저녁 판정 ({H['asof']} · 수급 확정치)",
+                 f"{f['universe']}종목 → 수급 {f['s1']} → 응축 {f['s2']} → 일목 {f['s3']} → 점화 {f['s4']}"]
+        for c in H["cards"][:6]:
+            b = c.get("base") or {}
+            lines.append(f"{TAG[c['kind']]} {c['name']} 일목 {int(c['score'] or 0)}/9 {c['grade']}"
+                         + (f" · 과거 5일 뒤 시장보다 오른 비율 {b['win']:.0%}" if b else ""))
+        if not H["cards"]:
+            lines.append("오늘은 조건에 맞는 종목이 없습니다.")
+    lines.append("(차트 판정 참고용 — 자동매매는 검증 통과 전략만 삽니다)")
+    notify.send("\n".join(lines))
+    return H
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["evening", "morning"], default="evening")
+    ap.add_argument("--no-notify", action="store_true")
+    a = ap.parse_args()
+    run(a.mode, not a.no_notify)
+
+
+if __name__ == "__main__":
+    main()
