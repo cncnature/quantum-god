@@ -49,6 +49,19 @@ def _attach_nxt(H: dict, prev: dict | None, mode: str):
         c["nxt"] = got.get(c["code"])
         c["venue"] = None if c["code"] not in ven else ("pre" if ven[c["code"]] else "main")
     H["nxt_n"] = sum(1 for c in H["cards"] if c.get("nxt"))
+    for c in H["cards"]:                                   # 넥스트 장후 감점 → 총점·등급 다시 계산
+        x = c.get("nxt") or {}
+        pt = c.get("pts")
+        if not pt:
+            continue
+        pt["minus"] = [m for m in pt["minus"] if not m.get("nxt")]
+        if x.get("warn") == "down":
+            pt["minus"].append({"why": f"넥스트 장후 {x['chg']:+.1%} 밀림", "pts": -5, "nxt": True})
+        elif x.get("warn") == "hot":
+            pt["minus"].append({"why": f"넥스트 장후 {x['chg']:+.1%} 급등 (추격 위험)", "pts": -3, "nxt": True})
+        base = pt.get("base")
+        hyean.finish_points(pt)
+        pt["base"] = base
 
 
 def _nxt_txt(c: dict) -> str:
@@ -82,7 +95,7 @@ def run(mode: str = "evening", send: bool = True) -> dict:
         new = {c["code"]: c for c in H["cards"]}
         if old is None:
             lines.append("어제 저녁 판정이 없어 전체를 보냅니다.")
-            lines += [f"{TAG[c['kind']]} {c['name']} 일목 {int(c['score'] or 0)}/9 {c['grade']}" for c in H["cards"][:6]]
+            lines += [f"{TAG[c['kind']]} {c['name']} {(c.get('pts') or {}).get('total', '-')}점" + _nxt_txt(c) for c in H["cards"][:6]]
         else:
             add = [c for k, c in new.items() if k not in old]
             gone = [c for k, c in old.items() if k not in new]
@@ -101,7 +114,8 @@ def run(mode: str = "evening", send: bool = True) -> dict:
                  f"{f['universe']}종목 → 수급 {f['s1']} → 응축 {f['s2']} → 일목 {f['s3']} → 점화 {f['s4']}"]
         for c in H["cards"][:6]:
             b = c.get("base") or {}
-            lines.append(f"{TAG[c['kind']]} {c['name']} 일목 {int(c['score'] or 0)}/9 {c['grade']}"
+            pt = c.get("pts") or {}
+            lines.append(f"{TAG[c['kind']]} {c['name']} {pt.get('total', '-')}점({pt.get('grade', '-')}) 일목 {int(c['score'] or 0)}/9"
                          + (f" · 과거 5일 뒤 시장보다 오른 비율 {b['win']:.0%}" if b else "") + _nxt_txt(c))
         if not H["cards"]:
             lines.append("오늘은 조건에 맞는 종목이 없습니다.")

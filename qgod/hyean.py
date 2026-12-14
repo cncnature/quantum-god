@@ -91,7 +91,62 @@ def stages(p: Panel, I: dict) -> dict[str, pd.DataFrame]:
     prev_hi = h.shift(1).rolling(20, min_periods=15).max()
     rng = (h - l).replace(0, np.nan)
     s4 = (c > prev_hi) & (v >= v.rolling(20).mean() * 1.5) & ((c - l) / rng >= 0.6) & (r >= 0.02) & (r <= 0.15)
-    return {"s1": s1.fillna(False).astype(bool), "s2": s2.fillna(False), "s3": s3.fillna(False), "s4": s4.fillna(False)}
+    ret_ok = (r >= 0.02) & (r <= 0.15)
+    return {"s1": s1.fillna(False).astype(bool), "s2": s2.fillna(False), "s3": s3.fillna(False), "s4": s4.fillna(False),
+            # 점수용 세부 조건
+            "_votes": votes.where(avail > 1, d.astype(float)), "_avail": avail.where(avail > 1, 1.0),
+            "_tight": (squeeze | contr).fillna(False), "_nearhi": near_high.fillna(False),
+            "_brk": (c > prev_hi).fillna(False), "_vol": (v >= v.rolling(20).mean() * 1.5).fillna(False),
+            "_loc": ((c - l) / rng >= 0.6).fillna(False), "_ret": ret_ok.fillna(False)}
+
+
+# ── 판정 점수 (100점) ───────────────────────────────────────────────────────────
+# 배점은 결과를 보고 맞춘 값이 아니라 4단계 구조를 그대로 옮긴 설계값이다 (확률이 아님).
+# 점수대별 과거 실측은 run() 의 score_studies 로 함께 보고한다.
+PARTS = (("supply", "수급 매집", 25), ("tight", "에너지 응축", 20), ("ichi", "일목 구조", 30), ("fire", "점화", 25))
+GRADES = ((85, "S", "매우 강함"), (70, "A", "강함"), (55, "B", "보통"), (40, "C", "약함"), (0, "D", "미흡"))
+
+
+def grade_of(total: float) -> tuple[str, str]:
+    for lo, g, w in GRADES:
+        if total >= lo:
+            return g, w
+    return "D", "미흡"
+
+
+def score_panel(S: dict, I: dict) -> dict[str, pd.DataFrame]:
+    f = lambda x: x.astype(float)
+    supply = 25 * (S["_votes"] / S["_avail"]).clip(0, 1)
+    tight = 10 * f(S["_tight"]) + 10 * f(S["_nearhi"])
+    ichi = 25 * (I["score"].fillna(0) / 9) + 5 * f(I["wk_above"])
+    fire = 10 * f(S["_brk"]) + 7 * f(S["_vol"]) + 4 * f(S["_loc"]) + 4 * f(S["_ret"])
+    rsi = I["rsi"]
+    minus = -(5 * f(rsi >= 75) + 5 * f(rsi >= 85))                       # 단기 과열
+    mkt = pd.DataFrame(np.repeat(I["mkt_above"].to_numpy()[:, None], supply.shape[1], 1), index=supply.index,
+                       columns=supply.columns) if np.ndim(I["mkt_above"]) == 1 else I["mkt_above"]
+    minus = minus - 5 * f(~mkt.astype(bool))                              # 시장 자체가 구름 아래
+    total = (supply + tight + ichi + fire + minus).clip(0, 100)
+    return {"supply": supply, "tight": tight, "ichi": ichi, "fire": fire, "minus": minus, "total": total}
+
+
+def card_points(P: dict, I: dict, t: int, j: int, market_above: bool) -> dict:
+    parts = [{"k": k, "name": nm, "got": round(float(P[k].iloc[t, j]), 1), "max": mx} for k, nm, mx in PARTS]
+    minus = []
+    rsi = float(I["rsi"].iloc[t, j])
+    if rsi >= 85:
+        minus.append({"why": f"RSI {rsi:.0f} 극단 과열", "pts": -10})
+    elif rsi >= 75:
+        minus.append({"why": f"RSI {rsi:.0f} 단기 과열", "pts": -5})
+    if not market_above:
+        minus.append({"why": "시장(지수)이 구름 아래", "pts": -5})
+    return finish_points({"parts": parts, "minus": minus})
+
+
+def finish_points(pt: dict) -> dict:
+    total = sum(p["got"] for p in pt["parts"]) + sum(m["pts"] for m in pt["minus"])
+    pt["total"] = int(round(max(0, min(100, total))))
+    pt["grade"], pt["word"] = grade_of(pt["total"])
+    return pt
 
 
 def event_study(lab: Lab, mask: np.ndarray, label: str, E: np.ndarray | None = None) -> dict:
@@ -127,6 +182,7 @@ def event_study(lab: Lab, mask: np.ndarray, label: str, E: np.ndarray | None = N
 def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -> dict:
     I = ichimoku.compute(p)
     S = stages(p, I)
+    P = score_panel(S, I)
     s1, s2, s3, s4 = (S[k].to_numpy() for k in ("s1", "s2", "s3", "s4"))
     stk = stock_mask(p)
     elig = lab.elig & stk[None, :]
@@ -144,6 +200,14 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
                event_study(lab, s4 & elig, "④ 점화 단독", elig),
                event_study(lab, blog, "블로그 체크리스트 4개 충족", elig),
                event_study(lab, ichi_strong, "일목 강한 상승 (8점↑·주봉 구름 위)", elig)]
+    tot = P["total"].to_numpy()
+    BINS = [(85, 101), (70, 85), (55, 70), (40, 55), (0, 40)]
+    score_studies = []
+    for lo, hi in BINS:
+        g, w = grade_of(lo)
+        st = event_study(lab, (tot >= lo) & (tot < hi) & elig, f"{g} {w} ({lo}~{min(hi - 1, 100)}점)", elig)
+        st.update({"lo": lo, "hi": hi, "grade": g})
+        score_studies.append(st)
     t = p.T - 1
     veto = names_veto or {}
     # 오늘 판정용 투자 가능 종목 (내일 시가는 아직 없으므로 lab.elig 대신 유동성·가격만)
@@ -156,8 +220,15 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
     L3[t], L4[t] = T3, T4
     funnel = {"universe": int(et.sum()), "s1": int(T1.sum()), "s2": int(T2.sum()), "s3": int(T3.sum()), "s4": int(T4.sum())}
     score_t = I["score"].iloc[t]
-    pick_rank = lambda js: sorted(js, key=lambda j: (-(score_t.iloc[j] if np.isfinite(score_t.iloc[j]) else -1),
-                                                     -float(p["value"][t, j])))
+    tot_t = P["total"].iloc[t]
+    pick_rank = lambda js: sorted(js, key=lambda j: (-float(tot_t.iloc[j]), -float(p["value"][t, j])))
+    mkt_t = bool(I["mkt_above"].iloc[t])
+
+    def bin_study(v):
+        for st in score_studies:
+            if st["lo"] <= v < st["hi"]:
+                return st["by_hold"].get(5)
+        return None
     finals = pick_rank([j for j in np.flatnonzero(L4[t]) if p.codes[j] not in veto])
     watch = pick_rank([j for j in np.flatnonzero(L3[t] & ~L4[t]) if p.codes[j] not in veto])
     st_final = studies[4]["by_hold"].get(5) or studies[3]["by_hold"].get(5)
@@ -174,6 +245,7 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
                 "value_eok": round(float(p["value"][t, j]) / 1e8, 1),
                 "rsi": round(float(I["rsi"].iloc[t, j]), 1), "adx": round(float(I["adx"].iloc[t, j]), 1),
                 "base": st_final if kind == "final" else st_watch,
+                "pts": card_points(P, I, t, j, mkt_t),
                 "chart": ichimoku.chart_payload(p, I, j)}
 
     cards = [card(j, "final") for j in finals[:n_cards]] + [card(j, "watch") for j in watch[:max(0, n_cards - len(finals))]]
@@ -184,14 +256,16 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
         cnt = sum(S[k].iloc[t].to_numpy().astype(int) for k in ("s1", "s2", "s3", "s4"))
         near = [j for j in np.flatnonzero(et & (cnt >= 2) & I["c1"].iloc[t].to_numpy())
                 if p.codes[j] not in veto and p.codes[j] not in taken]
-        near = sorted(near, key=lambda j: (-cnt[j], -(score_t.iloc[j] if np.isfinite(score_t.iloc[j]) else -1),
-                                           -float(p["value"][t, j])))[:6 - len(cards)]
+        near = pick_rank(near)[:6 - len(cards)]
         n_near = len(near)
         for j in near:
             cc = card(j, "near"); cc["base"] = None; cards.append(cc)
+    for c in cards:
+        c["pts"]["base"] = bin_study(c["pts"]["total"])
     grades = pd.Series([ichimoku.grade(float(score_t.iloc[j]), bool(I["c1"].iloc[t, j]), bool(I["c2"].iloc[t, j]),
                                        bool(I["wk_above"].iloc[t, j])) for j in range(p.N) if et[j]]).value_counts()
     return {"asof": str(p.dates[t].date()), "market_above_cloud": bool(I["mkt_above"].iloc[t]),
             "funnel": funnel, "n_final": len(finals), "n_watch": len(watch), "n_near": n_near, "cards": cards,
-            "grades": grades.to_dict(), "studies": studies, "checks": ichimoku.CHECKS,
+            "grades": grades.to_dict(), "studies": studies, "score_studies": score_studies,
+            "score_parts": [{"k": k, "name": nm, "max": mx} for k, nm, mx in PARTS], "checks": ichimoku.CHECKS,
             "flow_from": str(p.dates[int(np.argmax(np.isfinite(p["frgn_net"]).any(axis=1)))].date()) if p.has("frgn_net") else None}
