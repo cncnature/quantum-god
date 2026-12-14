@@ -3,7 +3,9 @@
 # 충돌이 나면 이 PC 의 결과(state, docs/data)를 우선한다.
 Set-Location -Path (Split-Path -Parent $PSScriptRoot)
 New-Item -ItemType Directory -Force -Path logs | Out-Null
-$log = "logs\pc_daily.log"          # 기록은 저장소 밖(.gitignore)에 — 쓰는 도중 Git 이 막히지 않게
+$log = "logs\pc_daily.log"
+$env:PYTHONUTF8 = "1"                                   # 파이썬 출력도 UTF-8 (한글·기호 저장 오류 방지)
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8          # 기록은 저장소 밖(.gitignore)에 — 쓰는 도중 Git 이 막히지 않게
 
 function Run($cmd) {                 # PowerShell 이 Git 의 안내 메시지를 빨간 오류로 표시하지 않도록 cmd 로 실행
     "> $cmd" | Out-File -Append -Encoding utf8 $log
