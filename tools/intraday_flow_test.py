@@ -1,0 +1,167 @@
+"""장중 체결강도·주문흐름 진입 vs 시가 진입 — 혜안 후보의 '장중 2~3% 매매' 검증 (서버 PC 에서 실행).
+
+  python tools\\intraday_flow_test.py            # 결과: 화면 + state\\intraday_flow_test.json
+  (DB 위치가 다르면 .env 에 QG_MICRO_DB=경로)
+
+데이터: C:\\kr-stock-server\\micro_features.db  features 표 (읽기 전용으로 연다)
+  obs_time(유닉스 초) · obs_date · code · price_at_obs · strength(체결강도) · ofi(주문흐름 불균형) · vol_z(거래량 이상치)
+
+질문: 전날 혜안 후보였던 종목을 다음 날 장중에
+  R0 시가 진입        첫 관측가(≈시가)에 매수
+  R1 체결강도 진입    09:05~14:00 중 '체결강도 ≥ 120 이고 직전보다 상승 + 주문흐름 > 0 + 첫 관측가 위' 첫 순간 매수
+  R2 R1 + 거래량 급증 위 조건 + vol_z ≥ 1
+  → 목표 +a% 익절 / -b% 손절 / 15:15 이후 첫 관측에서 청산, 왕복 비용 차감.
+비교군: 같은 날 DB 에 있는 모든 종목 (혜안과 무관) — 장중 규칙 자체의 효과를 분리해서 본다.
+
+한계 (결과와 함께 출력):
+  · 관측은 몇 분 간격 표본이라 그 사이의 고가·저가는 모른다 → 목표·손절 '닿음'을 놓칠 수 있다 (양쪽 똑같이).
+  · 같은 관측가에 체결된다고 가정 (실제는 호가 차이만큼 불리) → 비용 0.35% 에 슬리피지 포함.
+  · 기간이 2026-07 이후 약 5개월이라 결론은 잠정적. 날짜 단위로 묶은 확신도(t)로 판단.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sqlite3
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from qgod import hyean, ichimoku, pipeline, stats  # noqa: E402
+from qgod.config import CFG  # noqa: E402
+
+DB = os.environ.get("QG_MICRO_DB", r"C:\kr-stock-server\micro_features.db")
+T_START, T_ENTRY_END, T_EXIT = 9 * 3600 + 5 * 60, 14 * 3600, 15 * 3600 + 15 * 60     # 한국 시각, 하루 중 초
+BRACKETS = ((0.02, 0.015), (0.02, 0.02), (0.03, 0.02))
+
+
+def kst_sec(t: pd.Series) -> pd.Series:
+    return ((t.astype(float) + 9 * 3600) % 86400).astype(int)
+
+
+def signal_sets(p, lab) -> dict[str, dict[str, set]]:
+    """날짜별(거래일 d) 전날 장 마감 기준 혜안 후보 종목 집합."""
+    I = ichimoku.compute(p)
+    S = hyean.stages(p, I)
+    P = hyean.score_panel(S, I)
+    stk = hyean.stock_mask(p)
+    tot = P["total"].to_numpy()
+    cnt = sum(S[k].to_numpy().astype(int) for k in ("s1", "s2", "s3", "s4"))
+    L3 = (S["s1"] & S["s2"] & S["s3"]).to_numpy()
+    above = I["c1"].to_numpy()
+    groups = {"혜안 A등급 이상(70점↑)": tot >= 70, "혜안 대기·점화(①②③)": L3, "혜안 근접(2단계↑·구름 위)": (cnt >= 2) & above}
+    out = {g: {} for g in groups}
+    for i in range(len(p.dates) - 1):
+        d = str(p.dates[i + 1].date())                        # i 일 판정 → i+1 일 장중 매매
+        for g, m in groups.items():
+            js = np.flatnonzero(m[i] & stk)
+            if len(js):
+                out[g][d] = {p.codes[j] for j in js}
+    return out
+
+
+def simulate(path: pd.DataFrame, rule: str, tg: float, st: float, cost: float):
+    """한 종목·하루 관측 경로 → (진입 여부, 순수익, 결과)."""
+    s = path["sec"].to_numpy()
+    px = path["price_at_obs"].to_numpy(float)
+    ok = np.isfinite(px) & (px > 0)
+    s, px = s[ok], px[ok]
+    if len(px) < 3:
+        return None
+    first = px[0]
+    if rule == "R0":
+        k = 0
+    else:
+        stg = path["strength"].to_numpy(float)[ok]
+        ofi = path["ofi"].to_numpy(float)[ok]
+        vz = path["vol_z"].to_numpy(float)[ok]
+        rising = np.r_[False, stg[1:] > stg[:-1]]
+        cond = (s >= T_START) & (s <= T_ENTRY_END) & (stg >= 120) & rising & (ofi > 0) & (px > first)
+        if rule == "R2":
+            cond &= vz >= 1
+        hit = np.flatnonzero(cond)
+        if not len(hit):
+            return None
+        k = int(hit[0])
+    entry = px[k]
+    after = px[k + 1:]
+    sa = s[k + 1:]
+    r = after / entry - 1
+    for x, t_ in zip(r, sa):
+        if x >= tg:
+            return tg - cost, "목표"
+        if x <= -st:
+            return -st - cost, "손절"
+        if t_ >= T_EXIT:
+            return x - cost, "시간"
+    return (r[-1] - cost, "시간") if len(r) else None
+
+
+def summarize(rows: list[tuple[str, float, str]]) -> dict:
+    if not rows:
+        return {"n": 0}
+    df = pd.DataFrame(rows, columns=["d", "ret", "how"])
+    daily = df.groupby("d")["ret"].mean().to_numpy()
+    t = stats.tstat_nw(daily, 1) if len(daily) >= 10 else None
+    return {"n": int(len(df)), "days": int(len(daily)), "mean": float(df["ret"].mean()), "day_mean": float(daily.mean()),
+            "win": round(float((df["ret"] > 0).mean()), 3), "t": round(t, 2) if t is not None else None,
+            "목표": round(float((df["how"] == "목표").mean()), 3), "손절": round(float((df["how"] == "손절").mean()), 3),
+            "시간": round(float((df["how"] == "시간").mean()), 3)}
+
+
+def main():
+    if not os.path.exists(DB):
+        sys.exit(f"DB 없음: {DB}  (.env 에 QG_MICRO_DB=경로)")
+    p, F, R, labels, lab, feats = pipeline.build(None)
+    cost = float(lab.drag)
+    sigs = signal_sets(p, lab)
+    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    dates = [r[0] for r in con.execute("select distinct obs_date from features order by obs_date")]
+    print(f"장중 관측 {dates[0]} ~ {dates[-1]} · {len(dates)}일 · 왕복 비용 {cost:.2%}")
+    res: dict[str, dict[str, list]] = {}
+    cover = {g: 0 for g in sigs}
+    for n, d in enumerate(dates, 1):
+        df = pd.read_sql_query("select obs_time, code, price_at_obs, strength, ofi, vol_z from features "
+                               "where obs_date = ? order by code, obs_time", con, params=(d,))
+        if df.empty:
+            continue
+        df["code"] = df["code"].astype(str).str.zfill(6)
+        df["sec"] = kst_sec(df["obs_time"])
+        df = df[(df["sec"] >= 9 * 3600) & (df["sec"] <= 15 * 3600 + 20 * 60)]
+        by = dict(tuple(df.groupby("code")))
+        groups = {"비교군: 같은 날 DB 전체 종목": set(by)}
+        for g in sigs:
+            cs = sigs[g].get(d, set()) & set(by)
+            cover[g] += len(cs)
+            groups[g] = cs
+        for g, cs in groups.items():
+            for code in cs:
+                path = by[code]
+                for rule in ("R0", "R1", "R2"):
+                    for tg, st in BRACKETS:
+                        out = simulate(path, rule, tg, st, cost)
+                        if out:
+                            res.setdefault(g, {}).setdefault(f"{rule} +{tg:.0%}/-{st:.1%}", []).append((d, *out))
+        if n % 20 == 0:
+            print(f"  {n}/{len(dates)}일 처리")
+    report = {"db": DB, "period": [dates[0], dates[-1]], "days": len(dates), "cost": cost, "coverage": cover,
+              "rules": {"R0": "시가(첫 관측) 진입", "R1": "체결강도≥120 상승 + 주문흐름>0 + 시가 위 (09:05~14:00 첫 순간)",
+                        "R2": "R1 + 거래량 급증(vol_z≥1)"},
+              "results": {g: {k: summarize(v) for k, v in sorted(rr.items())} for g, rr in res.items()}}
+    out = CFG.state_dir / "intraday_flow_test.json"
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("\n결과 (평균 순수익 · 승률 · 확신도 t · 목표/손절/시간청산 비율 · 거래 수)")
+    for g, rr in report["results"].items():
+        print(f"\n[{g}]  표본 종목·일 {cover.get(g, '-')}")
+        for k, v in rr.items():
+            if v.get("n"):
+                print(f"  {k:<16} {v['mean']:+.2%}  승률 {v['win']:.0%}  t {v['t']}  "
+                      f"목표 {v['목표']:.0%}/손절 {v['손절']:.0%}/시간 {v['시간']:.0%}  n={v['n']} ({v['days']}일)")
+    print(f"\n저장: {out}\n※ 관측 간격 사이의 고가·저가는 모름 · 확신도 2 이상이어야 의미 있음 · 기간 약 5개월이라 잠정 결론")
+
+
+if __name__ == "__main__":
+    main()
