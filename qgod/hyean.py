@@ -32,7 +32,8 @@ from .backtest import Lab
 from .config import CFG
 from .data import Panel
 
-HOLDS = (1, 3, 5, 10, 20)
+HOLDS = (1, 2, 3, 4, 5, 10, 20)
+FC_DAYS = (1, 2, 3, 4, 5)          # 카드의 1~5일 예상
 BASE = "아무 종목 (기준선)"
 SPLIT = pd.Timestamp("2023-01-01")
 
@@ -167,6 +168,7 @@ def event_study(lab: Lab, mask: np.ndarray, label: str, E: np.ndarray | None = N
     out = {"label": label, "events": int(mask.sum()), "days": int(mask.any(axis=1).sum()), "by_hold": {}}
     dates = lab.p.dates
     for hd in HOLDS:
+        lab.ensure_hold(hd)
         R = lab.R[hd] - lab.drag
         B = np.where(E, lab.R[hd], np.nan)
         with np.errstate(all="ignore"):
@@ -242,10 +244,10 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
     pick_rank = lambda js: sorted(js, key=lambda j: (-float(tot_t.iloc[j]), -float(p["value"][t, j])))
     mkt_t = bool(I["mkt_above"].iloc[t])
 
-    def bin_study(v):
+    def bin_study(v, hd=5):
         for st in score_studies:
             if st["lo"] <= v < st["hi"]:
-                return st["by_hold"].get(5)
+                return st["by_hold"].get(hd)
         return None
     finals = pick_rank([j for j in np.flatnonzero(L4[t]) if p.codes[j] not in veto])
     watch = pick_rank([j for j in np.flatnonzero(L3[t] & ~L4[t]) if p.codes[j] not in veto])
@@ -284,7 +286,9 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
     idx = {cd: j for j, cd in enumerate(p.codes)}
     for c in cards:
         c["pts"]["base"] = bin_study(c["pts"]["total"])
-        c["forecast"] = forecast(c["pts"]["base"], float(sig[idx[c["code"]]]))
+        sg = float(sig[idx[c["code"]]])
+        c["forecast"] = forecast(c["pts"]["base"], sg)
+        c["forecasts"] = {hd: forecast(bin_study(c["pts"]["total"], hd), sg, hd) for hd in FC_DAYS}
     grades = pd.Series([ichimoku.grade(float(score_t.iloc[j]), bool(I["c1"].iloc[t, j]), bool(I["c2"].iloc[t, j]),
                                        bool(I["wk_above"].iloc[t, j])) for j in range(p.N) if et[j]]).value_counts()
     return {"asof": str(p.dates[t].date()), "market_above_cloud": bool(I["mkt_above"].iloc[t]),

@@ -51,6 +51,20 @@ class Lab:
                 self.R[hd] = (ex / self.entry - 1).astype(np.float32)
                 self.H[hd] = (hmax / self.entry - 1).astype(np.float32)
 
+    def ensure_hold(self, hd: int):
+        """전략 진화용 HOLDS 밖의 보유기간(혜안 1~5일 예상 등)을 필요할 때 계산."""
+        if hd in self.R:
+            return
+        c, h = self.c64, self.h64
+        ex = np.full_like(c, np.nan)
+        ex[: self.T - hd] = c[hd:]
+        hmax = np.full_like(c, np.nan)
+        hh = pd.DataFrame(h).rolling(hd, min_periods=hd).max().to_numpy()
+        hmax[: self.T - hd] = hh[hd:]
+        with np.errstate(invalid="ignore", divide="ignore"):
+            self.R[hd] = (ex / self.entry - 1).astype(np.float32)
+            self.H[hd] = (hmax / self.entry - 1).astype(np.float32)
+
     # ── 점수 ────────────────────────────────────────────────
     def score_rows(self, g: Genome, rows: np.ndarray) -> np.ndarray:
         s = np.zeros((len(rows), self.N), np.float32)
