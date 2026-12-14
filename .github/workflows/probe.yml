@@ -9,4 +9,4 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -q -r requirements.txt
-      - run: python tools/intraday_range.py
+      - run: PYTHONPATH=. python tools/intraday_range.py

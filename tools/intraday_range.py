@@ -14,7 +14,7 @@ p, F, R, labels, lab, feats = pipeline.build(None)
 I = ichimoku.compute(p); S = hyean.stages(p, I); P = hyean.score_panel(S, I)
 o, h, l, c = (p[k] for k in ("open", "high", "low", "close"))
 stk = hyean.stock_mask(p); E = lab.elig & stk[None, :]
-cost = 2 * lab.drag if np.isscalar(lab.drag) else float(np.nanmean(lab.drag)) * 2
+cost = float(lab.drag)                                  # 왕복 비용 (수수료·세금·슬리피지)
 O, Hh, Ll, C = o[1:], h[1:], l[1:], c[1:]
 with np.errstate(all="ignore"):
     up, dn, cl = Hh / O - 1, Ll / O - 1, C / O - 1
