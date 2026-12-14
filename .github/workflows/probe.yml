@@ -1,0 +1,31 @@
+name: probe-nxt
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'P'
+          import json, urllib.request
+          H={"User-Agent":"Mozilla/5.0"}
+          def g(u):
+              return json.loads(urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=10).read())
+          def flat(d,p=""):
+              o={}
+              if isinstance(d,dict):
+                  for k,v in d.items(): o.update(flat(v,p+"."+k))
+              elif isinstance(d,list):
+                  for i,v in enumerate(d[:3]): o.update(flat(v,p+f"[{i}]"))
+              else: o[p]=d
+              return o
+          codes={"005930":"삼성전자(NXT)","035720":"카카오(3Q 제외)","494120":"큐리오시스","003490":"대한항공"}
+          for u in ["https://m.stock.naver.com/api/stock/{c}/basic","https://polling.finance.naver.com/api/realtime/domestic/stock/{c}","https://m.stock.naver.com/api/stock/{c}/integration"]:
+              F={c:flat(g(u.format(c=c))) for c in codes}
+              keys=sorted(set().union(*F.values()))
+              print("=====",u)
+              for k in keys:
+                  vals=[str(F[c].get(k,"∅"))[:30] for c in codes]
+                  kl=k.lower()
+                  if len(set(vals))>1 and not any(x in kl for x in ["price","value","volume","ratio","traded","time","name","code","url","amount","high","low","open","per","eps","pbr","bps","rank","itemcode","reuters","market","cap","dividend","foreign"]) or any(x in kl for x in ["nxt","nextrade","ats","session","exchange","venue","over"]):
+                      print(k, vals)
+          P
