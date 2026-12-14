@@ -92,18 +92,55 @@ class NaverSource:
                 time.sleep(1.5 * (i + 1))
 
     def universe(self, top_n):
+        """시총 상위 종목. 모바일 API → PC 페이지 → ai-trade-desk 가 저장한 목록 순으로 시도 (해외 서버에서 막히는 경우 대비)."""
+        for fn in (self._universe_mobile, self._universe_pc, self._universe_atd):
+            try:
+                out = fn(top_n)
+                print(f"  종목 목록: {fn.__name__} → {len(out)}종목", flush=True)
+                if len(out) >= min(top_n, 20):
+                    return out
+            except Exception as e:
+                print(f"  종목 목록: {fn.__name__} 실패 {type(e).__name__}: {str(e)[:120]}", flush=True)
+        raise RuntimeError("종목 목록을 어느 경로로도 받지 못했습니다 (네이버 차단 또는 네트워크 문제)")
+
+    def _universe_mobile(self, top_n):
+        out = []
+        for mkt in ("KOSPI", "KOSDAQ"):
+            got, page = [], 1
+            while len(got) < top_n and page <= 10:
+                j = json.loads(self._get(f"https://m.stock.naver.com/api/stocks/marketValue/{mkt}",
+                                         {"page": page, "pageSize": 100}))
+                rows = j.get("stocks", [])
+                if not rows:
+                    break
+                for r in rows:
+                    code, name = r.get("itemCode", ""), r.get("stockName", "")
+                    if re.fullmatch(r"\d{6}", code) and "스팩" not in name and "ETN" not in name:
+                        got.append((code, name, mkt))
+                page += 1
+            out += got[:top_n]
+        return out
+
+    def _universe_pc(self, top_n):
         out = []
         for mkt, sosok in (("KOSPI", 0), ("KOSDAQ", 1)):
-            got = []
-            for page in range(1, top_n // 50 + 2):
+            got, page = [], 1
+            while len(got) < top_n and page <= 40:
                 html = self._get("https://finance.naver.com/sise/sise_market_sum.naver",
                                  {"sosok": sosok, "page": page}, enc="euc-kr")
-                for code, name in re.findall(r'/item/main\.naver\?code=(\d{6})"[^>]*class="tltle">([^<]+)<', html):
-                    if code not in [g[0] for g in got]:
-                        got.append((code, name.strip()))
-                if len(got) >= top_n:
+                rows = re.findall(r'/item/main\.naver\?code=(\d{6})"[^>]*class="tltle"[^>]*>([^<]+)</a>', html)
+                if not rows:
                     break
-            out += [(c, n, mkt) for c, n in got[:top_n]]
+                got += [(c, n.strip(), mkt) for c, n in rows if "스팩" not in n and "ETN" not in n]
+                page += 1
+            out += got[:top_n]
+        return out
+
+    def _universe_atd(self, top_n):
+        js = json.loads(self._get("https://raw.githubusercontent.com/cncnature/ai-trade-desk/main/state/universe.json"))
+        out = []
+        for mkt in ("KOSPI", "KOSDAQ"):
+            out += [(d["code"], d["name"], d["market"]) for d in js if d.get("market") == mkt][:top_n]
         return out
 
     def ohlcv(self, code, count):
@@ -167,6 +204,9 @@ def load_naver(top_n: int, history: int) -> Panel:
         frames[code], meta[code] = df, (name, mkt)
         if i % 50 == 0:
             print(f"  수집 {i + 1}/{len(uni)}", flush=True)
+    print(f"  시세 수집 완료 {len(frames)}/{len(uni)}종목", flush=True)
+    if len(frames) < 20:
+        raise RuntimeError(f"시세를 받은 종목이 {len(frames)}개뿐입니다 — 네이버 시세 주소가 막혔는지 확인하세요")
     return _to_panel(frames, meta)
 
 
