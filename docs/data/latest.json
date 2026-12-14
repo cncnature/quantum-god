@@ -1,12 +1,12 @@
 {
  "asof": "2026-12-14",
- "generated": "2026-12-14 14:28",
+ "generated": "2026-12-14 15:30",
  "source": "naver",
  "mode": "paper",
- "universe": 300,
+ "universe": 600,
  "regime": {
-  "now": "bull_calm",
-  "ko": "잔잔한 상승장",
+  "now": "bull_vol",
+  "ko": "출렁이는 상승장",
   "recent": [
    [
     "2026-06-22",
@@ -14,15 +14,15 @@
    ],
    [
     "2026-06-23",
-    "bull_vol"
+    "bear_vol"
    ],
    [
     "2026-06-24",
-    "bull_vol"
+    "bear_vol"
    ],
    [
     "2026-06-25",
-    "bull_vol"
+    "bear_vol"
    ],
    [
     "2026-06-26",
@@ -30,11 +30,11 @@
    ],
    [
     "2026-06-29",
-    "bull_vol"
+    "bear_vol"
    ],
    [
     "2026-06-30",
-    "bull_vol"
+    "bear_vol"
    ],
    [
     "2026-07-01",
@@ -210,7 +210,7 @@
    ],
    [
     "2026-09-02",
-    "bear_calm"
+    "bear_vol"
    ],
    [
     "2026-09-03",
@@ -274,7 +274,7 @@
    ],
    [
     "2026-09-28",
-    "bear_calm"
+    "bull_calm"
    ],
    [
     "2026-09-29",
@@ -282,7 +282,7 @@
    ],
    [
     "2026-09-30",
-    "bear_calm"
+    "bull_calm"
    ],
    [
     "2026-10-01",
@@ -470,11 +470,11 @@
    ],
    [
     "2026-12-08",
-    "bear_vol"
+    "bull_vol"
    ],
    [
     "2026-12-09",
-    "bear_vol"
+    "bull_vol"
    ],
    [
     "2026-12-10",
@@ -486,7 +486,7 @@
    ],
    [
     "2026-12-14",
-    "bull_calm"
+    "bull_vol"
    ]
   ]
  },
@@ -520,6 +520,40 @@
  "events": [],
  "forward_genes": [
   {
+   "gene": "ext_ignition",
+   "days": 110,
+   "hold": 10,
+   "t": -1.24,
+   "ann": -0.29499408334676513,
+   "status": "아직 효과 불확실"
+  },
+  {
+   "gene": "ext_ofi",
+   "days": 108,
+   "hold": 10,
+   "t": -2.16,
+   "ann": -0.2822383915855514,
+   "status": "아직 효과 불확실"
+  },
+  {
+   "gene": "ext_strength",
+   "days": 108,
+   "hold": 10,
+   "t": -1.14,
+   "ann": -0.20728477846755916,
+   "status": "아직 효과 불확실"
+  },
+  {
+   "gene": "ext_scout",
+   "days": 49,
+   "status": "기록 중 (49/60일)"
+  },
+  {
+   "gene": "ext_godshand",
+   "days": 48,
+   "status": "기록 중 (48/60일)"
+  },
+  {
    "gene": "ext_atd",
    "days": 1,
    "status": "기록 중 (1/60일)"
@@ -541,16 +575,6 @@
   },
   {
    "gene": "ext_insider",
-   "days": 1,
-   "status": "기록 중 (1/60일)"
-  },
-  {
-   "gene": "ext_ignition",
-   "days": 1,
-   "status": "기록 중 (1/60일)"
-  },
-  {
-   "gene": "ext_scout",
    "days": 1,
    "status": "기록 중 (1/60일)"
   }
@@ -586,6 +610,16 @@
   }
  },
  "veto": {
+  "178320": {
+   "report": "[기재정정]최대주주변경을수반하는주식담보제공계약체결              ",
+   "date": "20261214",
+   "ar20": -4.58
+  },
+  "123860": {
+   "report": "[기재정정]최대주주변경을수반하는주식담보제공계약체결              ",
+   "date": "20261214",
+   "ar20": -4.58
+  },
   "020000": {
    "report": "최대주주변경              ",
    "date": "20261214",
@@ -668,8 +702,8 @@
   "since": "2026-12-14"
  },
  "trials": {
-  "raw": 3508,
-  "clusters": 1180
+  "raw": 5665,
+  "clusters": 1682
  },
  "catalog": [
   {
@@ -860,7 +894,28 @@
    "desc": "자사주 취득 결정(발행주식 1%↑) 후 20일",
    "ref": "kr-dividend-calendar: 20일 AR +2.15%",
    "forward_only": true
+  },
+  {
+   "key": "ext_godshand",
+   "ko": "신의 손 점수",
+   "desc": "단타의 신 '신의 손' 종합 점수",
+   "ref": "신 시리즈 godshand_log.db",
+   "forward_only": true
+  },
+  {
+   "key": "ext_ofi",
+   "ko": "장중 주문흐름",
+   "desc": "장중 주문흐름 불균형(OFI) 일평균",
+   "ref": "Cont, Kukanov & Stoikov (2014) J. Financial Econometrics",
+   "forward_only": true
+  },
+  {
+   "key": "ext_strength",
+   "ko": "장중 체결강도",
+   "desc": "장중 체결강도 일평균",
+   "ref": "단타의 신 micro_features.db",
+   "forward_only": true
   }
  ],
- "sec": 82.5
+ "sec": 135.1
 }
