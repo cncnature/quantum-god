@@ -3,6 +3,7 @@ python run_daily.py [--no-notify]"""
 from __future__ import annotations
 
 import argparse
+import json
 import time
 from datetime import date
 
@@ -90,7 +91,15 @@ def daily(panel=None, send=True, quiet=False):
     dump_json(out, CFG.docs_data / "latest.json")
     try:                                                     # 혜안: 차트 판정 종목 카드 + 실측 확률
         H = hyean.run(p, lab, veto)
-        dump_json(H, CFG.docs_data / "hyean.json")
+        # 서버 PC 의 혜안 전용 실행(넥스트 시세·프/본 포함)이 같은 날짜로 이미 썼으면 덮어쓰지 않는다
+        try:
+            old = json.loads((CFG.docs_data / "hyean.json").read_text(encoding="utf-8"))
+        except Exception:
+            old = {}
+        if old.get("mode") and old.get("asof") >= H["asof"]:
+            print("혜안: 서버 PC 판정이 이미 있어 덮어쓰지 않음")
+        else:
+            dump_json(H, CFG.docs_data / "hyean.json")
     except Exception as e:
         H = None
         print("혜안 실패:", type(e).__name__, e)
