@@ -95,3 +95,15 @@ def test_hyean_no_lookahead():
         assert (I_full[k].iloc[t].to_numpy() == I_cut[k].iloc[t].to_numpy()).all(), k
     for k in S_full:
         assert (S_full[k].iloc[t].to_numpy() == S_cut[k].iloc[t].to_numpy()).all(), k
+
+
+def test_nxt_parse():
+    from qgod import nxt
+    js = {"datas": [
+        {"itemCode": "A", "closePriceRaw": "10000", "overMarketPriceInfo": {"overPrice": "9,600", "localTradedAt": "2026-12-14T19:59:00"}},
+        {"itemCode": "B", "closePriceRaw": "10000", "overMarketPriceInfo": {"overPrice": "10,600", "localTradedAt": "2026-12-14T19:59:00"}},
+        {"itemCode": "C", "closePriceRaw": "10000", "overMarketPriceInfo": {"overPrice": "9,000", "localTradedAt": "2026-12-11T19:59:00"}},
+        {"itemCode": "D", "closePriceRaw": "10000"}]}
+    r = nxt.parse(js, "2026-12-14")
+    assert r["A"]["warn"] == "down" and abs(r["A"]["chg"] + 0.04) < 1e-9
+    assert r["B"]["warn"] == "hot" and "C" not in r and "D" not in r

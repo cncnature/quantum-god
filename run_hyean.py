@@ -12,7 +12,7 @@ import json
 import time
 from datetime import date
 
-from qgod import bridges, hyean, notify, pipeline
+from qgod import bridges, hyean, notify, nxt, pipeline
 from qgod.config import CFG
 from qgod.data import dump_json
 
@@ -37,6 +37,27 @@ def _veto() -> dict:
         return {}
 
 
+def _attach_nxt(H: dict, prev: dict | None, mode: str):
+    """카드마다 넥스트 장후 시세. 아침에는 장후 거래가 끝났으므로 어젯밤 값을 이어 쓴다."""
+    got = {}
+    if CFG.data_source != "synthetic":
+        if mode == "evening":
+            got = nxt.fetch([c["code"] for c in H["cards"]], H["asof"])
+        elif prev and prev.get("asof") == H["asof"]:
+            got = {c["code"]: c["nxt"] for c in prev.get("cards", []) if c.get("nxt")}
+    for c in H["cards"]:
+        c["nxt"] = got.get(c["code"])
+    H["nxt_n"] = sum(1 for c in H["cards"] if c.get("nxt"))
+
+
+def _nxt_txt(c: dict) -> str:
+    x = c.get("nxt")
+    if not x:
+        return ""
+    mark = " ⚠️밀림" if x["warn"] == "down" else " ⚠️갭 추격 주의" if x["warn"] == "hot" else ""
+    return f" · 넥스트 {x['chg']:+.1%}{mark}"
+
+
 def run(mode: str = "evening", send: bool = True) -> dict:
     CFG.ensure_dirs()
     t0 = time.time()
@@ -46,6 +67,7 @@ def run(mode: str = "evening", send: bool = True) -> dict:
     H = hyean.run(p, lab, veto)
     H["mode"], H["run_at"] = mode, time.strftime("%Y-%m-%d %H:%M")
     H["veto_today"] = {c: v for c, v in veto.items() if c in set(p.codes)}
+    _attach_nxt(H, prev, mode)
     dump_json(H, CFG.docs_data / "hyean.json")
     f = H["funnel"]
     print(f"혜안 {mode} · {H['asof']} · {f} · 카드 {len(H['cards'])} · {time.time() - t0:.0f}초")
@@ -78,7 +100,7 @@ def run(mode: str = "evening", send: bool = True) -> dict:
         for c in H["cards"][:6]:
             b = c.get("base") or {}
             lines.append(f"{TAG[c['kind']]} {c['name']} 일목 {int(c['score'] or 0)}/9 {c['grade']}"
-                         + (f" · 과거 5일 뒤 시장보다 오른 비율 {b['win']:.0%}" if b else ""))
+                         + (f" · 과거 5일 뒤 시장보다 오른 비율 {b['win']:.0%}" if b else "") + _nxt_txt(c))
         if not H["cards"]:
             lines.append("오늘은 조건에 맞는 종목이 없습니다.")
     lines.append("(차트 판정 참고용 — 자동매매는 검증 통과 전략만 삽니다)")
