@@ -40,6 +40,9 @@ CATALOG: dict[str, tuple[str, str]] = {
     "ext_divrun":  ("배당락 3~15거래일 전 (배당월 프리미엄)", "Hartzmark & Solomon (2013) JFE"),
     "ext_insider": ("최대주주·임원 장내매수 공시 후 20일", "kr-dividend-calendar: 5억 이상 20일 AR +4.1%"),
     "ext_buyback": ("자사주 취득 결정(발행주식 1%↑) 후 20일", "kr-dividend-calendar: 20일 AR +2.15%"),
+    "ext_godshand": ("단타의 신 '신의 손' 종합 점수", "신 시리즈 godshand_log.db"),
+    "ext_ofi": ("장중 주문흐름 불균형(OFI) 일평균", "Cont, Kukanov & Stoikov (2014) J. Financial Econometrics"),
+    "ext_strength": ("장중 체결강도 일평균", "단타의 신 micro_features.db"),
 }
 FORWARD_ONLY = [k for k in CATALOG if k.startswith("ext_")]
 
@@ -53,6 +56,7 @@ KO: dict[str, str] = {
     "ext_atd": "AI 트레이드 데스크 추천", "ext_filter8": "8중 필터 점수", "ext_ignition": "점화 레이더 점수",
     "ext_scout": "차트 스카우트 점수", "ext_export": "수출 호조 업종", "ext_divrun": "배당락 직전",
     "ext_insider": "임원·대주주 매수 공시", "ext_buyback": "자사주 매입 공시",
+    "ext_godshand": "신의 손 점수", "ext_ofi": "장중 주문흐름", "ext_strength": "장중 체결강도",
 }
 
 

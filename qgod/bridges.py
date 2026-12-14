@@ -193,7 +193,9 @@ def log_snapshot(snap: dict):
     if f.exists():                      # 같은 날 서버 PC·GitHub 가 둘 다 돌면 합친다 (한쪽만 받은 신호를 지우지 않음)
         try:
             old = json.loads(f.read_text(encoding="utf-8"))
-            old.update({k: v for k, v in keep.items() if v})
+            for k, v in keep.items():          # 이미 기록된 신호(서버 DB 원본 등)는 지우지도 덮어쓰지도 않음
+                if v and not old.get(k):
+                    old[k] = v
             keep = old
         except Exception:
             pass

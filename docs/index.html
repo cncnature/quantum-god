@@ -428,7 +428,7 @@ function render(D){
   ].map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('');
 
   /* 연결 */
-  const NM={ext_atd:['AI 트레이드 데스크','검증 통과 후보 종목'],ext_divrun:['배당 캘린더','배당락 3~15거래일 전 종목'],ext_export:['수출 동향','수출이 크게 늘고 있는 업종'],ext_filter8:['단타의 신 8중 필터','서버 PC 5000번'],ext_ignition:['점화 레이더','서버 PC 5001번'],ext_scout:['차트 스카우트','서버 PC 5003번'],dart:['전자공시(DART)','자사주·내부자 매수·위험 공시']};
+  const NM={ext_atd:['AI 트레이드 데스크','검증 통과 후보 종목'],ext_divrun:['배당 캘린더','배당락 3~15거래일 전 종목'],ext_export:['수출 동향','수출이 크게 늘고 있는 업종'],ext_filter8:['단타의 신 8중 필터','서버 PC 5000번'],ext_ignition:['점화 레이더','서버 PC 5001번'],ext_scout:['차트 스카우트','서버 PC 5003번'],ext_godshand:['신의 손','단타의 신 과거 기록'],ext_ofi:['장중 주문흐름','단타의 신 5분 기록'],ext_strength:['장중 체결강도','단타의 신 5분 기록'],dart:['전자공시(DART)','자사주·내부자 매수·위험 공시']};
   const st=L.bridges||{};const fg=Object.fromEntries((L.forward_genes||[]).map(g=>[g.gene,g]));
   $('#sensors').innerHTML=Object.entries(NM).map(([k,[n,d]])=>{const s=st[k];const f=fg[k];const c=s?(s.ok?css('--good'):css('--crit')):css('--ink-3');
     return `<div class="sensor"><span class="dot" style="background:${c}" aria-hidden="true"></span><div style="flex:1"><b style="font-size:14.5px">${n}</b><div style="font-size:12.5px;color:var(--ink-2)">${d} · ${s?(s.ok?`연결됨, 오늘 ${s.n}종목`:'연결 실패'):'연결 안 됨'}</div></div>${f?`<div style="text-align:right"><div style="font-size:12.5px;color:var(--ink-2)">${esc(f.status)}</div><div class="prog" style="margin-left:auto"><i style="width:${Math.min(100,f.days/60*100)}%"></i></div></div>`:''}</div>`}).join('');

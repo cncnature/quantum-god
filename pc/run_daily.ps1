@@ -17,6 +17,7 @@ Run "git rm -r -q --cached --ignore-unmatch state/pc_daily.log"
 Run "git add -A state docs/data"
 Run "git commit -q -m ""pc-local $(Get-Date -Format 'yyyy-MM-dd HH:mm')"""
 Run "git pull --rebase -X theirs"
+Run "python tools\import_history.py"      # 신 시리즈 서버 DB 기록을 먼저 반영 (원본)
 Run "python run_daily.py"
 Run "git add -A state docs/data"
 Run "git commit -q -m ""pc-daily $(Get-Date -Format 'yyyy-MM-dd')"""
