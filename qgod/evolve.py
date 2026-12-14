@@ -229,8 +229,11 @@ def court(lab: Lab, cands: list[tuple[Genome, dict]], ledger: dict, vault_state:
                         for k, (a, b) in w.items()}}
 
 
-def forward_court(lab: Lab, ledger: dict, min_days: int = 60) -> list[dict]:
-    """전방 전용 유전자(외부 시스템·공시 신호) 판정 — 기록이 쌓인 구간에서만, 더 엄격한 기준(t ≥ 2.5)으로."""
+def forward_court(lab: Lab, ledger: dict, min_days: int = 60, t_min: float = 2.8) -> list[dict]:
+    """전방 전용 유전자(외부 시스템·공시 신호) 판정 — 기록이 쌓인 구간에서만.
+    방향 2개(높을수록 / 낮을수록) × 보유기간 3개(1·5·10일) = 6번 시험하므로,
+    한 방향만 볼 때(2.5)보다 기준을 올려 확신도 2.8 이상이어야 통과한다 (시험 횟수가 늘면 운으로 걸릴 확률도 커지므로)."""
+    from .features import KO
     out = []
     for name, r in lab.ranks.items():
         if not name.startswith("ext_"):
@@ -240,23 +243,28 @@ def forward_court(lab: Lab, ledger: dict, min_days: int = 60) -> list[dict]:
             out.append({"gene": name, "days": int(len(logged)), "status": f"기록 중 ({len(logged)}/{min_days}일)"})
             continue
         lo = int(logged[0])
-        best = None
-        for hold in (1, 5, 10):
-            g = Genome(((name, 1, 1),), 0.10, hold, "time", "any", "forward")
-            d = lab.daily(g, lo + 1, lab.T)
-            t = stats.tstat_nw(d["ex"], hold)
-            ledger["n"] = ledger.get("n", 0) + 1
-            if best is None or t > best[1]:
-                best = (g, t, d)
-        g, t, d = best
-        ok = t >= 2.5 and d["ex"].mean() > 0
-        out.append({"gene": name, "days": int(len(logged)), "hold": g.hold, "t": round(t, 2),
-                    "ann": float(d["ex"].mean() * 250), "status": "통과 → 시험 운용" if ok else "아직 효과 불확실",
+        trials = []
+        for sign in (1, -1):
+            for hold in (1, 5, 10):
+                g = Genome(((name, sign, 1),), 0.10, hold, "time", "any", "forward")
+                d = lab.daily(g, lo + 1, lab.T)
+                trials.append((stats.tstat_nw(d["ex"], hold), g, d))
+                ledger["n"] = ledger.get("n", 0) + 1
+        t, g, d = max(trials, key=lambda x: x[0])
+        sign = g.genes[0][1]
+        side = "높을수록" if sign > 0 else "낮을수록"
+        ok = t >= t_min and d["ex"].mean() > 0
+        both = {f"{'높을수록' if s > 0 else '낮을수록'}": round(max(x[0] for x in trials if x[1].genes[0][1] == s), 2)
+                for s in (1, -1)}
+        out.append({"gene": name, "days": int(len(logged)), "hold": g.hold, "sign": sign, "side": side,
+                    "t": round(t, 2), "ann": float(d["ex"].mean() * 250), "both": both,
+                    "status": (f"통과 → 시험 운용 ({side})" if ok else f"아직 효과 불확실 (최선: {side}·{g.hold}일, 확신도 {t:.2f})"),
                     "promote": ok, "genome": g.to_dict(), "label": g.label(),
                     "court_ann": float(d["ex"].mean() * 250), "court_t": round(t, 2),
                     "court_sr": round(stats.sharpe(d["ex"]) * SQ250, 2), "dsr": 0.0,
                     "court_daily_mean": float(d["ex"].mean()), "court_daily_sd": float(d["ex"].std(ddof=1)),
-                    "explore_t": 0.0, "vault": None, "reasons": [] if ok else ["실시간 확신도 2.5 미달"]})
+                    "explore_t": 0.0, "vault": None,
+                    "reasons": [] if ok else [f"실시간 확신도 {t:.2f} — 기준 {t_min} 미달 (양방향 6회 시험)"]})
     return out
 
 

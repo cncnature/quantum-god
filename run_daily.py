@@ -80,7 +80,7 @@ def daily(panel=None, send=True, quiet=False):
         "alloc": [{"gid": g, **{k: (round(v, 6) if isinstance(v, float) else v) for k, v in r.items()},
                    **targets["per_strategy"].get(g, {})} for g, r in alloc.items()],
         "strategies": arena.summary(), "events": events, "forward_genes": [
-            {k: v for k, v in r.items() if k in ("gene", "days", "hold", "t", "ann", "status")} for r in fwd],
+            {k: v for k, v in r.items() if k in ("gene", "days", "hold", "side", "t", "ann", "both", "status")} for r in fwd],
         "bridges": snap.get("status", {}), "veto": veto,
         "graveyard": arena.s["graveyard"][-20:], "vault": arena.vault,
         "trials": {"raw": arena.ledger.get("n", 0), "clusters": len(arena.ledger.get("clusters", []))},
