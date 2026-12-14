@@ -153,6 +153,8 @@ def main():
               "results": {g: {k: summarize(v) for k, v in sorted(rr.items())} for g, rr in res.items()}}
     out = CFG.state_dir / "intraday_flow_test.json"
     out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    report["run_at"] = pd.Timestamp.now(tz="Asia/Seoul").strftime("%Y-%m-%d %H:%M")
+    (CFG.docs_data / "intraday_flow.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print("\n결과 (평균 순수익 · 승률 · 확신도 t · 목표/손절/시간청산 비율 · 거래 수)")
     for g, rr in report["results"].items():
         print(f"\n[{g}]  표본 종목·일 {cover.get(g, '-')}")

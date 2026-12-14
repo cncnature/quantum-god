@@ -227,6 +227,8 @@ footer{margin-top:28px;font-size:12.5px;color:var(--ink-3);line-height:1.7}
       <div class="panel"><h2>읽는 법</h2><div id="hy-guide" style="font-size:14px;color:var(--ink-2);line-height:1.75"></div></div>
     </div>
     <div id="hy-cards"></div>
+    <div class="panel" id="hy-track-panel" style="margin-top:16px"><h2>📒 추천 추적 — 실제로 오른 종목들의 그 뒤 성적 <span class="tip" tabindex="0" data-tip="매일 저녁 카드에 오른 종목(점화·대기·근접)을 기록해 두고, 다음 날 시가에 샀다면 1~5일 뒤 얼마였는지(비용 뺀 값)를 채점합니다. 미리 정한 조건들만 시험하고, 여러 조건을 동시에 보는 만큼 통계 보정(FDR)을 거쳐 60거래일 이상·확신도 2.8 이상일 때만 '유력'으로 표시합니다.">i</span></h2><div id="hy-track"></div></div>
+    <div class="panel" id="hy-intra-panel" style="margin-top:16px;display:none"><h2>⏱ 장중 진입 규칙 검증 (매주 금요일 갱신) <span class="tip" tabindex="0" data-tip="전날 혜안 후보를 다음 날 ① 시가에 살 때와 ② 체결강도·주문흐름이 살아난 순간에 살 때를 비교합니다. 서버의 장중 관측(몇 분 간격) 기준이라 관측 사이의 고가·저가는 모릅니다.">i</span></h2><div id="hy-intra"></div></div>
   </section>
 
   <!-- 전략 -->
@@ -341,13 +343,14 @@ document.addEventListener('mouseout',e=>{const r=e.target.closest&&e.target.clos
 function spark(vals,color,w=200,h=34){if(!vals||vals.length<2)return '';const mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;const pts=vals.map((v,i)=>`${(i*(w-2)/(vals.length-1)+1).toFixed(1)},${(h-3-(v-mn)/r*(h-6)).toFixed(1)}`).join(' ');return `<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`}
 
 async function load(){
-  try{const [a,b,c]=await Promise.all(['latest','evolution','hyean'].map(k=>fetch(`data/${k}.json`,{cache:'no-store'})));if(!a.ok)throw 0;return{L:await a.json(),E:b.ok?await b.json():null,H:c.ok?await c.json():null}}
+  try{const [a,b,c,t,i]=await Promise.all(['latest','evolution','hyean','hyean_track','intraday_flow'].map(k=>fetch(`data/${k}.json`,{cache:'no-store'})));if(!a.ok)throw 0;return{L:await a.json(),E:b.ok?await b.json():null,H:c.ok?await c.json():null,T:t.ok?await t.json():null,IF:i.ok?await i.json():null}}
   catch(e){const d=JSON.parse(document.getElementById('demo-data').textContent||'null');return d?{L:d.latest,E:d.evolution,H:d.hyean||null,demo:true}:{L:null,E:null}}
 }
 
 function render(D){
   window.__D=D;chartSeq=0;const {L,E}=D;
   try{renderHyean(D.H)}catch(err){console.error(err)}
+  try{renderTrack(D.T,D.IF)}catch(err){console.error(err)}
   if(!L){$('#v-head').textContent='아직 데이터가 없습니다';$('#v-sub').textContent='GitHub Actions 에서 evolve → daily 를 한 번 실행하면 여기에 결과가 나타납니다.';return}
   (L.catalog||[]).forEach(c=>KO[c.key]=c.ko||c.key);
   const alive=L.strategies.filter(s=>s.status!=='retired');
@@ -558,6 +561,27 @@ function scoreBox(c){const p=c.pts;if(!p)return '';const col=gradeCol(p.grade),R
      <div style="font-size:12px;color:var(--ink-3);margin-top:4px">${b?`이 점수대 과거: 5일 뒤 시장보다<br>오른 비율 <b style="color:var(--ink-2)">${Math.round(b.win*100)}%</b> · 확신도 ${b.t??'—'}`:'100점 만점'}</div></div></div>
    <div style="display:grid;gap:6px">${rows}</div>${mins?`<div style="margin-top:8px;display:grid;gap:2px">${mins}</div>`:''}
    <div style="height:1px;background:var(--line);margin:14px 0"></div>`}
+function trackPick(el,d){const box=el.closest('#hy-track');box.querySelectorAll('[data-hd]').forEach(x=>{const on=+x.dataset.hd===d;if(x.tagName==='BUTTON')x.classList.toggle('on',on);else x.style.display=on?'':'none'})}
+function renderTrack(T,IF){
+  const el=$('#hy-track');if(!el)return;
+  if(!T){el.innerHTML='<div class="empty">오늘 저녁 판정부터 기록이 시작됩니다. 다음 거래일 장 마감 뒤 첫 채점 결과가 나옵니다.</div>';}
+  else{
+  const prog=Math.min(1,T.days_tracked/T.min_days);
+  const VB={'유력':`<span style="padding:2px 8px;border-radius:999px;background:var(--up);color:#fff;font-weight:800;font-size:12px">유력</span>`,'근거 없음':`<span style="color:var(--ink-3);font-size:12px">근거 없음</span>`,'표본 부족':`<span style="color:var(--ink-3);font-size:12px">표본 부족</span>`};
+  const tbl=hd=>{const rows=T.conditions.filter(c=>c.hold===hd&&c.n);return `<table data-hd="${hd}" style="${hd===5?'':'display:none'}"><tr><th>조건</th><th class="r">표본</th><th class="r">${hd}일 평균</th><th class="r">승률</th><th class="r">카드 평균 대비</th><th class="r">확신도</th><th class="r">판정</th></tr>${rows.map(c=>`<tr><td style="font-size:13px">${esc(c.cond)}</td><td class="r num dim">${c.n} <span style="font-size:11px">(${c.days}일)</span></td><td class="r num ${ud(c.mean)}">${pct(c.mean,2)}</td><td class="r num">${Math.round(c.win*100)}%</td><td class="r num ${c.cond==='모든 카드'?'dim':ud(c.vs_cards)}">${c.cond==='모든 카드'?'—':pct(c.vs_cards,2)}</td><td class="r num">${c.t_vs_cards??'—'}</td><td class="r">${VB[c.verdict]||''}</td></tr>`).join('')}</table>`};
+  const d1=T.d1?`다음 날 장중(시가 기준): 고가 중앙 <b class="up">${pct(T.d1.high_med,1)}</b> · 저가 중앙 <b class="down">${pct(T.d1.low_med,1)}</b> · +2% 닿은 비율 ${Math.round(T.d1.p_up2*100)}% · −2% 닿은 비율 ${Math.round(T.d1.p_dn2*100)}%`:'';
+  const KT={final:'🔥',watch:'⏳',near:'👀'};
+  const rec=(T.recent||[]).slice(0,24).map(r=>{const c=k=>r.ret&&r.ret[k]!=null?`<span class="num ${ud(r.ret[k])}">${pct(r.ret[k],1)}</span>`:'<span class="dim">·</span>';
+    return `<tr><td class="num dim" style="font-size:12px">${r.asof.slice(5)}</td><td style="font-size:13px">${KT[r.kind]||''} ${esc(r.name)} ${r.venue==='pre'?'<span class="dim" style="font-size:11px">프</span>':''}</td><td class="r num">${r.total??'—'}<span class="dim" style="font-size:11px">${r.grade||''}</span></td><td class="r">${c(1)}</td><td class="r">${c(3)}</td><td class="r">${c(5)}</td><td class="r num" style="font-size:12px">${r.mfe5!=null?`<span class="up">${pct(r.mfe5,1)}</span> / <span class="down">${pct(r.mae5,1)}</span>`:'<span class="dim">대기 중</span>'}</td></tr>`}).join('');
+  el.innerHTML=`<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px"><div style="font-size:14px">추적 <b class="num">${T.days_tracked}</b>일째 · 판단은 ${T.min_days}일부터</div><svg viewBox="0 0 200 8" width="200" height="8"><rect width="200" height="8" rx="4" fill="${css('--line')}"/><rect width="${prog*200}" height="8" rx="4" fill="${css('--ink')}"/></svg><div class="seg" style="display:flex;gap:4px;margin-left:auto">${[1,2,3,4,5].map(d=>`<button data-hd="${d}" class="${d===5?'on':''}" onclick="trackPick(this,${d})">${d}일</button>`).join('')}</div></div>
+   <p class="sub" style="margin-top:0">${d1}</p>
+   <div class="row c11" style="margin:0"><div>${[1,2,3,4,5].map(tbl).join('')}</div>
+   <div><h3 style="font-size:14px;margin:0 0 6px">최근 카드의 실제 결과</h3><table><tr><th>날짜</th><th>종목</th><th class="r">점수</th><th class="r">1일</th><th class="r">3일</th><th class="r">5일</th><th class="r">5일 최대↑/↓</th></tr>${rec||'<tr><td colspan="7" class="dim">아직 채점된 카드가 없습니다</td></tr>'}</table></div></div>`;}
+  if(IF&&IF.results){$('#hy-intra-panel').style.display='';
+    const gs=Object.keys(IF.results);
+    $('#hy-intra').innerHTML=`<p class="sub" style="margin-top:0">${esc(IF.period[0])} ~ ${esc(IF.period[1])} · ${IF.days}일 · 왕복 비용 ${pct(IF.cost,2)} · 갱신 ${esc(IF.run_at||'')} · R0 ${esc(IF.rules.R0)} / R1 ${esc(IF.rules.R1)} / R2 ${esc(IF.rules.R2)}</p>
+     <table><tr><th>그룹</th><th>규칙</th><th class="r">평균</th><th class="r">승률</th><th class="r">확신도</th><th class="r">목표/손절/시간</th><th class="r">거래</th></tr>${gs.flatMap(g=>Object.entries(IF.results[g]).filter(([,v])=>v.n).map(([k,v],i)=>`<tr><td style="font-size:12.5px">${i===0?esc(g):''}</td><td class="num" style="font-size:12.5px">${esc(k)}</td><td class="r num ${ud(v.mean)}">${pct(v.mean,2)}</td><td class="r num">${Math.round(v.win*100)}%</td><td class="r num" style="${(v.t??0)>=2?'color:var(--up);font-weight:800':''}">${v.t??'—'}</td><td class="r num dim" style="font-size:12px">${Math.round(v.목표*100)}/${Math.round(v.손절*100)}/${Math.round(v.시간*100)}%</td><td class="r num dim">${v.n}</td></tr>`)).join('')}</table>`;}
+}
 function venueTag(c){if(!c.venue)return '';
   const pre=c.venue==='pre';
   const tip=pre?'프 = 넥스트(NXT) 거래대상. 프리마켓 08:00~08:50부터 매매 가능 → 아침 판정 후 정규장 전에 진입·대응 가능. 장후: 넥스트 15:40~20:00 + 한국거래소 16:00~20:00'

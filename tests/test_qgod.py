@@ -109,3 +109,15 @@ def test_nxt_parse():
     assert r["B"]["warn"] == "hot" and "C" not in r and "D" not in r
     v = nxt.venues(js)
     assert v["A"] and v["C"] and not v["D"]
+
+
+def test_track_entry_is_next_open(tmp_path):
+    """추적 채점은 판정일 다음 날 시가에 진입해야 한다 (판정 당일 종가 사용 금지)."""
+    import qgod.hyean_track as T
+    from qgod import pipeline
+    p, *_ , lab, feats = pipeline.build(None)
+    d, j = str(p.dates[-10].date()), 0
+    o = T._outcome(p, 0.0, d, p.codes[j])
+    assert abs(o["entry"] - float(p["open"][p.T - 9, j])) < 1e-6
+    assert abs(o["ret"][1] - (float(p["close"][p.T - 9, j]) / o["entry"] - 1)) < 1e-6
+    assert T._outcome(p, 0.0, str(p.dates[-1].date()), p.codes[j]) is None

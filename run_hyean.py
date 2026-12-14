@@ -12,7 +12,7 @@ import json
 import time
 from datetime import date
 
-from qgod import bridges, hyean, notify, nxt, pipeline
+from qgod import bridges, hyean, hyean_track, notify, nxt, pipeline
 from qgod.config import CFG
 from qgod.data import dump_json
 
@@ -84,6 +84,13 @@ def run(mode: str = "evening", send: bool = True) -> dict:
     H["veto_today"] = {c: v for c, v in veto.items() if c in set(p.codes)}
     _attach_nxt(H, prev, mode)
     dump_json(H, CFG.docs_data / "hyean.json")
+    track = None
+    try:                                                   # 추천 추적 장부: 저녁 판정만 기록, 채점은 매번
+        if mode == "evening":
+            hyean_track.snapshot(H)
+        track = hyean_track.evaluate(p, float(lab.drag))
+    except Exception as e:
+        print("추적 장부 실패:", type(e).__name__, e)
     f = H["funnel"]
     print(f"혜안 {mode} · {H['asof']} · {f} · 카드 {len(H['cards'])} · {time.time() - t0:.0f}초")
 
@@ -121,6 +128,13 @@ def run(mode: str = "evening", send: bool = True) -> dict:
                          + (f" · 과거 5일 뒤 시장보다 오른 비율 {b['win']:.0%}" if b else "") + _nxt_txt(c))
         if not H["cards"]:
             lines.append("오늘은 조건에 맞는 종목이 없습니다.")
+        if track:
+            allc = next((c for c in track["conditions"] if c["cond"] == "모든 카드" and c["hold"] == 5), {})
+            good = [c for c in track["conditions"] if c.get("verdict") == "유력"]
+            lines.append(f"\n📒 추천 추적 {track['days_tracked']}일째 (판단은 {track['min_days']}일부터)"
+                         + (f" · 카드 5일 평균 {allc['mean']:+.1%} 승률 {allc['win']:.0%}" if allc.get("n") else ""))
+            for c in good[:3]:
+                lines.append(f"  ✅ 유력 조건: {c['cond']} ({c['hold']}일, 카드 평균보다 {c['vs_cards']:+.1%}, t {c['t_vs_cards']})")
     lines.append("(차트 판정 참고용 — 자동매매는 검증 통과 전략만 삽니다)")
     notify.send("\n".join(lines))
     return H

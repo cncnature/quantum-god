@@ -19,7 +19,10 @@ Run "git add -A state docs/data"
 Run "git commit -q -m ""pc-local $(Get-Date -Format 'yyyy-MM-dd HH:mm')"""
 Run "git pull --rebase -X theirs"
 Run "python run_hyean.py --mode $Mode"
-Run "git add -A docs/data/hyean.json"
+if ($Mode -eq "evening" -and (Get-Date).DayOfWeek -eq "Friday") {   # 매주 금요일 저녁: 장중 진입 규칙 재검증 (데이터가 쌓일수록 결론이 단단해짐)
+    Run "python tools\intraday_flow_test.py"
+}
+Run "git add -A docs/data state/hyean_track state/intraday_flow_test.json"
 Run "git commit -q -m ""pc-hyean-$Mode $(Get-Date -Format 'yyyy-MM-dd')"""
 Run "git pull --rebase -X theirs"
 Run "git push"
