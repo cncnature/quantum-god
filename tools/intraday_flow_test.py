@@ -10,6 +10,9 @@
   R0 시가 진입        첫 관측가(≈시가)에 매수
   R1 체결강도 진입    09:05~14:00 중 '체결강도 ≥ 120 이고 직전보다 상승 + 주문흐름 > 0 + 첫 관측가 위' 첫 순간 매수
   R2 R1 + 거래량 급증 위 조건 + vol_z ≥ 1
+  R3 눌림 진입        09:05~14:00 중 '그날 시가 대비 -1.5% 이하까지 밀린 적이 있고, 아직 시가 아래이며,
+                      체결강도가 하락(또는 정체)하다가 다시 오르기 시작 + 주문흐름 > 0' 첫 순간 매수
+                      (2026-12-14 사전 등록 — 이 날짜 이후 결과만 판정에 쓰고, 그 전 5개월은 참고)
   → 목표 +a% 익절 / -b% 손절 / 15:15 이후 첫 관측에서 청산, 왕복 비용 차감.
 비교군: 같은 날 DB 에 있는 모든 종목 (혜안과 무관) — 장중 규칙 자체의 효과를 분리해서 본다.
 
@@ -36,6 +39,9 @@ from qgod.config import CFG  # noqa: E402
 DB = os.environ.get("QG_MICRO_DB", r"C:\kr-stock-server\micro_features.db")
 T_START, T_ENTRY_END, T_EXIT = 9 * 3600 + 5 * 60, 14 * 3600, 15 * 3600 + 15 * 60     # 한국 시각, 하루 중 초
 BRACKETS = ((0.02, 0.015), (0.02, 0.02), (0.03, 0.02))
+RULES = ("R0", "R1", "R2", "R3")
+REGISTERED = {"R3": "2026-12-14"}     # 규칙을 정한 날 — 이후 데이터만 '판정용'
+DIP = 0.015
 
 
 def kst_sec(t: pd.Series) -> pd.Series:
@@ -79,9 +85,15 @@ def simulate(path: pd.DataFrame, rule: str, tg: float, st: float, cost: float):
         ofi = path["ofi"].to_numpy(float)[ok]
         vz = path["vol_z"].to_numpy(float)[ok]
         rising = np.r_[False, stg[1:] > stg[:-1]]
-        cond = (s >= T_START) & (s <= T_ENTRY_END) & (stg >= 120) & rising & (ofi > 0) & (px > first)
-        if rule == "R2":
-            cond &= vz >= 1
+        win = (s >= T_START) & (s <= T_ENTRY_END)
+        if rule == "R3":
+            was_falling = np.r_[False, False, stg[1:-1] <= stg[:-2]]          # 직전까지 하락·정체
+            dipped = np.minimum.accumulate(px) <= first * (1 - DIP)           # 그날 한 번이라도 -1.5% 이하
+            cond = win & dipped & (px < first) & rising & was_falling & (ofi > 0)
+        else:
+            cond = win & (stg >= 120) & rising & (ofi > 0) & (px > first)
+            if rule == "R2":
+                cond &= vz >= 1
         hit = np.flatnonzero(cond)
         if not len(hit):
             return None
@@ -98,6 +110,16 @@ def simulate(path: pd.DataFrame, rule: str, tg: float, st: float, cost: float):
         if t_ >= T_EXIT:
             return x - cost, "시간"
     return (r[-1] - cost, "시간") if len(r) else None
+
+
+def summarize_split(rows: list, rule: str) -> dict:
+    out = summarize(rows)
+    reg = REGISTERED.get(rule)
+    if reg and rows:
+        out["registered"] = reg
+        out["after"] = summarize([r for r in rows if r[0] > reg])      # 판정용 (등록 다음 날부터)
+        out["before"] = summarize([r for r in rows if r[0] <= reg])    # 참고용
+    return out
 
 
 def summarize(rows: list[tuple[str, float, str]]) -> dict:
@@ -120,6 +142,11 @@ def main():
     sigs = signal_sets(p, lab)
     con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     dates = [r[0] for r in con.execute("select distinct obs_date from features order by obs_date")]
+    vz = con.execute("select count(*), sum(case when vol_z is null then 1 else 0 end), sum(case when vol_z = 0 then 1 else 0 end), "
+                     "sum(case when abs(vol_z) >= 1 then 1 else 0 end), max(vol_z) from features where obs_date >= ?",
+                     (dates[max(0, len(dates) - 20)],)).fetchone()
+    vz_diag = {"rows": vz[0], "null": vz[1], "zero": vz[2], "abs_ge_1": vz[3], "max": vz[4]}
+    print(f"거래량 이상치(vol_z) 점검 · 최근 20일 {vz[0]:,}행: 빈 값 {vz[1] or 0:,} · 0 {vz[2] or 0:,} · |값|≥1 {vz[3] or 0:,} · 최대 {vz[4]}")
     print(f"장중 관측 {dates[0]} ~ {dates[-1]} · {len(dates)}일 · 왕복 비용 {cost:.2%}")
     res: dict[str, dict[str, list]] = {}
     cover = {g: 0 for g in sigs}
@@ -140,7 +167,7 @@ def main():
         for g, cs in groups.items():
             for code in cs:
                 path = by[code]
-                for rule in ("R0", "R1", "R2"):
+                for rule in RULES:
                     for tg, st in BRACKETS:
                         out = simulate(path, rule, tg, st, cost)
                         if out:
@@ -148,9 +175,11 @@ def main():
         if n % 20 == 0:
             print(f"  {n}/{len(dates)}일 처리")
     report = {"db": DB, "period": [dates[0], dates[-1]], "days": len(dates), "cost": cost, "coverage": cover,
+              "vol_z": vz_diag, "registered": REGISTERED,
               "rules": {"R0": "시가(첫 관측) 진입", "R1": "체결강도≥120 상승 + 주문흐름>0 + 시가 위 (09:05~14:00 첫 순간)",
-                        "R2": "R1 + 거래량 급증(vol_z≥1)"},
-              "results": {g: {k: summarize(v) for k, v in sorted(rr.items())} for g, rr in res.items()}}
+                        "R2": "R1 + 거래량 급증(vol_z≥1)",
+                        "R3": "눌림: 시가 대비 −1.5% 이하 찍은 뒤, 시가 아래에서 체결강도 하락→상승 전환 + 주문흐름>0"},
+              "results": {g: {k: summarize_split(v, k.split()[0]) for k, v in sorted(rr.items())} for g, rr in res.items()}}
     out = CFG.state_dir / "intraday_flow_test.json"
     out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     report["run_at"] = pd.Timestamp.now(tz="Asia/Seoul").strftime("%Y-%m-%d %H:%M")
@@ -162,6 +191,10 @@ def main():
             if v.get("n"):
                 print(f"  {k:<16} {v['mean']:+.2%}  승률 {v['win']:.0%}  t {v['t']}  "
                       f"목표 {v['목표']:.0%}/손절 {v['손절']:.0%}/시간 {v['시간']:.0%}  n={v['n']} ({v['days']}일)")
+                a = v.get("after") or {}
+                if "registered" in v:
+                    print(f"      └ 등록({v['registered']}) 이후 판정용: " + (f"{a['mean']:+.2%} 승률 {a['win']:.0%} t {a['t']} n={a['n']} ({a['days']}일)"
+                                                                       if a.get("n") else "아직 없음 — 다음 거래일부터 쌓임"))
     print(f"\n저장: {out}\n※ 관측 간격 사이의 고가·저가는 모름 · 확신도 2 이상이어야 의미 있음 · 기간 약 5개월이라 잠정 결론")
 
 
