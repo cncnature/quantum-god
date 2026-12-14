@@ -1,4 +1,4 @@
-# 퀀텀의 신 — Windows 작업 스케줄러 등록 (PowerShell 에서 한 번 실행)
+﻿# 퀀텀의 신 — Windows 작업 스케줄러 등록 (PowerShell 에서 한 번 실행)
 #   평일 16:45  pc\run_daily.ps1  (장 마감 후 운용 + 결과 push)
 $repo = Split-Path -Parent $PSScriptRoot
 $act  = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$repo\pc\run_daily.ps1`"" -WorkingDirectory $repo

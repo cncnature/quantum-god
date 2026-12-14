@@ -1,4 +1,4 @@
-# 퀀텀의 신 — 서버 PC 매일 운용 (작업 스케줄러가 평일 16:45 에 실행)
+﻿# 퀀텀의 신 — 서버 PC 매일 운용 (작업 스케줄러가 평일 16:45 에 실행)
 # 1) 최신 코드·상태 받기  2) run_daily (로컬 신 시리즈 신호 포함)  3) 결과 올리기
 $ErrorActionPreference = "Continue"
 Set-Location -Path $PSScriptRoot\..
