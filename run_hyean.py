@@ -38,24 +38,26 @@ def _veto() -> dict:
 
 
 def _attach_nxt(H: dict, prev: dict | None, mode: str):
-    """카드마다 넥스트 장후 시세. 아침에는 장후 거래가 끝났으므로 어젯밤 값을 이어 쓴다."""
-    got = {}
+    """카드마다 넥스트 거래대상 여부(프/본)와 장후 시세. 아침에는 장후 거래가 끝났으므로 시세는 어젯밤 값을 이어 쓴다."""
+    got, ven = {}, {}
     if CFG.data_source != "synthetic":
-        if mode == "evening":
-            got = nxt.fetch([c["code"] for c in H["cards"]], H["asof"])
-        elif prev and prev.get("asof") == H["asof"]:
-            got = {c["code"]: c["nxt"] for c in prev.get("cards", []) if c.get("nxt")}
+        got, ven = nxt.fetch([c["code"] for c in H["cards"]], H["asof"])
+        if mode == "morning":
+            got = {c["code"]: c["nxt"] for c in (prev or {}).get("cards", [])
+                   if c.get("nxt") and prev.get("asof") == H["asof"]}
     for c in H["cards"]:
         c["nxt"] = got.get(c["code"])
+        c["venue"] = None if c["code"] not in ven else ("pre" if ven[c["code"]] else "main")
     H["nxt_n"] = sum(1 for c in H["cards"] if c.get("nxt"))
 
 
 def _nxt_txt(c: dict) -> str:
     x = c.get("nxt")
+    v = {"pre": " [프]", "main": " [본]"}.get(c.get("venue"), "")
     if not x:
-        return ""
+        return v
     mark = " ⚠️밀림" if x["warn"] == "down" else " ⚠️갭 추격 주의" if x["warn"] == "hot" else ""
-    return f" · 넥스트 {x['chg']:+.1%}{mark}"
+    return f"{v} · 넥스트 {x['chg']:+.1%}{mark}"
 
 
 def run(mode: str = "evening", send: bool = True) -> dict:

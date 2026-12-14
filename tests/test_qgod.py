@@ -107,3 +107,5 @@ def test_nxt_parse():
     r = nxt.parse(js, "2026-12-14")
     assert r["A"]["warn"] == "down" and abs(r["A"]["chg"] + 0.04) < 1e-9
     assert r["B"]["warn"] == "hot" and "C" not in r and "D" not in r
+    v = nxt.venues(js)
+    assert v["A"] and v["C"] and not v["D"]
