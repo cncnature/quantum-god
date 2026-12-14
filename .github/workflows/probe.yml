@@ -1,0 +1,23 @@
+name: probe-nxt
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'P'
+          import json, urllib.request
+          H={"User-Agent":"Mozilla/5.0"}
+          for u in ["https://m.stock.naver.com/api/stock/005930/basic",
+                    "https://polling.finance.naver.com/api/realtime/domestic/stock/005930",
+                    "https://m.stock.naver.com/api/stock/005930/integration",
+                    "https://polling.finance.naver.com/api/realtime/domestic/stock/005930,000660"]:
+              try:
+                  js=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=10).read())
+                  s=json.dumps(js,ensure_ascii=False)
+                  print("==",u,len(s))
+                  import re
+                  for k in ["overMarketPriceInfo","nxt","NXT","overMarket","afterMarket","AFTER"]:
+                      for m in re.finditer(k,s): print("  ",k,s[max(0,m.start()-80):m.start()+500]); break
+              except Exception as e: print("ERR",u,e)
+          P
