@@ -583,6 +583,23 @@ function whyText(c){
   return s.join('<br>');
 }
 
+function forecastBox(c){const f=c.forecast;if(!f)return '';
+  const L=-0.15,H=0.15,X=v=>8+(Math.max(L,Math.min(H,v))-L)/(H-L)*284;
+  const ticks=[-0.15,-0.1,-0.05,0,0.05,0.1,0.15];
+  return `<div class="ttl">🎯 5일 예상 수익 ${TIP('예측 모델이 아닙니다. 가운데 점 = 과거 같은 점수대 종목들이 5일 뒤 거둔 수익의 중앙값(매매 비용 뺀 값), 막대 = 이 종목 최근 60일 변동성으로 계산한 ±1σ 범위(약 68%가 이 안). 방향보다 ‘얼마나 흔들릴 수 있는지’를 보세요.')}</div>
+   <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="num ${ud(f.center)}" style="font-size:30px;font-weight:800;letter-spacing:-.04em">${pct(f.center,1)}</span><span style="font-size:13px;color:var(--ink-2)">가운데 예상 · 범위 <b class="num ${ud(f.lo)}">${pct(f.lo,1)}</b> ~ <b class="num ${ud(f.hi)}">${pct(f.hi,1)}</b></span></div>
+   <svg viewBox="0 0 300 44" style="width:100%;height:auto;max-height:70px;margin-top:6px">
+     <line x1="8" x2="292" y1="18" y2="18" stroke="${css('--line')}" stroke-width="2"/>
+     ${ticks.map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${v===0?6:14}" y2="${v===0?30:22}" stroke="${v===0?css('--ink'):css('--line')}" stroke-width="${v===0?1.5:1}"/><text x="${X(v)}" y="42" text-anchor="middle" font-size="9.5" fill="${css('--ink-3')}">${v===0?'0':(v>0?'+':'')+Math.round(v*100)+'%'}</text>`).join('')}
+     <rect x="${X(f.lo)}" y="12" width="${Math.max(2,X(f.hi)-X(f.lo))}" height="12" rx="6" fill="${css('--ink-3')}" opacity=".28"/>
+     <rect x="${X(f.band_q25)}" y="14" width="${Math.max(2,X(f.band_q75)-X(f.band_q25))}" height="8" rx="4" fill="${css('--ink-3')}" opacity=".45"/>
+     <circle cx="${X(f.center)}" cy="18" r="6" fill="${f.center>=0?css('--up'):css('--down')}" stroke="${css('--panel')}" stroke-width="2"/></svg>
+   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;font-size:12px;text-align:center">
+     <div style="background:var(--panel-2);border-radius:8px;padding:6px"><div style="color:var(--ink-3)">+5% 이상</div><b class="num up" style="font-size:16px">${Math.round(f.p_up5*100)}%</b></div>
+     <div style="background:var(--panel-2);border-radius:8px;padding:6px"><div style="color:var(--ink-3)">플러스 마감</div><b class="num" style="font-size:16px">${Math.round(f.p_pos*100)}%</b></div>
+     <div style="background:var(--panel-2);border-radius:8px;padding:6px"><div style="color:var(--ink-3)">−5% 이하</div><b class="num down" style="font-size:16px">${Math.round(f.p_dn5*100)}%</b></div></div>
+   <div style="font-size:11.5px;color:var(--ink-3);margin-top:6px">과거 같은 점수대 ${f.n.toLocaleString('ko-KR')}번 기준 · 비용 뺀 실제 수익 · 이 종목 5일 변동폭 ±${(f.sigma*100).toFixed(1)}%</div>
+   <div style="height:1px;background:var(--line);margin:12px 0"></div>`}
 function pastBars(b){
   if(!b)return '<div class="empty">셋업이 완성되지 않은 종목이라 과거 실측 비교 대상이 아닙니다. 위쪽 표의 단계별 실측을 참고하세요.</div>';
   return `<div style="display:flex;align-items:baseline;gap:10px"><span style="font-size:30px;font-weight:800;letter-spacing:-.04em" class="num">${Math.round(b.win*100)}%</span><span style="font-size:13px;color:var(--ink-2)">5일 뒤 시장보다 오른 비율<br>과거 ${b.n_events.toLocaleString('ko-KR')}번 · 평균 <b class="${ud(b.mean)}">${pct(b.mean,2)}</b></span></div>
@@ -620,7 +637,7 @@ function renderHyean(H){
         <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:13px;font-weight:800;color:var(--ink-2)">일목 체크리스트</span><span class="num" style="font-weight:800;font-size:18px">${c.score??'—'}<span style="font-size:12px;color:var(--ink-3)">/9</span></span></div>
         ${Object.keys(CK_TXT).map(kk=>`<div class="ck"><i class="${c.checks[kk]?'y':'n'}">${c.checks[kk]?'✓':'✕'}</i><div>${CK_TXT[kk][0]}<small>${CK_TXT[kk][1]}</small></div></div>`).join('')}
         <div class="ck"><i class="${c.wk_above?'y':'n'}">${c.wk_above?'✓':'✕'}</i><div>주봉 구름 위<small>큰 흐름(주봉)도 상승 구간</small></div></div></aside></div>
-      <div class="hfoot"><div class="why"><div class="ttl">💡 판정 이유</div>${whyText(c)}</div><div class="past"><div class="ttl">📊 과거 같은 셋업 실측 ${TIP('600종목 × 12년에서 이 종목과 같은 단계까지 통과했던 모든 날을 모아, 다음 날 시가에 사서 5일 뒤 팔았을 때의 결과. 이 종목 하나의 과거가 아니라 같은 셋업 전체의 통계입니다.')}</div>${pastBars(c.base)}</div></div></article>`}).join('')
+      <div class="hfoot"><div class="why"><div class="ttl">💡 판정 이유</div>${whyText(c)}</div><div class="past">${forecastBox(c)}<div class="ttl">📊 과거 같은 셋업 실측 ${TIP('600종목 × 12년에서 이 종목과 같은 단계까지 통과했던 모든 날을 모아, 다음 날 시가에 사서 5일 뒤 팔았을 때의 결과. 이 종목 하나의 과거가 아니라 같은 셋업 전체의 통계입니다.')}</div>${pastBars(c.base)}</div></div></article>`}).join('')
     :`<div class="panel" style="margin-top:16px"><div class="empty">오늘은 ③ 일목 구조까지 통과한 종목이 없습니다. 조건이 맞지 않는 날엔 억지로 고르지 않습니다.</div></div>`;
 }
 

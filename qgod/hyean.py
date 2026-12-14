@@ -142,6 +142,18 @@ def card_points(P: dict, I: dict, t: int, j: int, market_above: bool) -> dict:
     return finish_points({"parts": parts, "minus": minus})
 
 
+def forecast(base: dict | None, sig_d: float, hd: int = 5) -> dict | None:
+    """5일 예상 수익: 가운데 = 과거 같은 점수대의 중앙값(비용 뺀), 폭 = 이 종목 최근 60일 변동성 × √5 (±1σ ≈ 68%).
+    방향을 맞히는 모델이 아니라 '과거 분포 + 이 종목의 흔들림'으로 그린 범위다."""
+    if not base or not base.get("dist") or not np.isfinite(sig_d) or sig_d <= 0:
+        return None
+    d = base["dist"]
+    s5 = sig_d * np.sqrt(hd)
+    return {"h": hd, "center": round(d["q50"], 4), "mean": round(d["mean"], 4), "lo": round(d["q50"] - s5, 4),
+            "hi": round(d["q50"] + s5, 4), "sigma": round(float(s5), 4), "p_pos": d["p_pos"], "p_up5": d["p_up5"],
+            "p_dn5": d["p_dn5"], "band_q25": round(d["q25"], 4), "band_q75": round(d["q75"], 4), "n": base["n_events"]}
+
+
 def finish_points(pt: dict) -> dict:
     total = sum(p["got"] for p in pt["parts"]) + sum(m["pts"] for m in pt["minus"])
     pt["total"] = int(round(max(0, min(100, total))))
@@ -174,7 +186,13 @@ def event_study(lab: Lab, mask: np.ndarray, label: str, E: np.ndarray | None = N
             dd = daily[sel]
             per[nm] = {"n_days": int(sel.sum()), "mean": float(dd.mean()) if len(dd) else None,
                        "t": round(stats.tstat_nw(dd, hd), 2) if len(dd) >= 10 else None}
-        out["by_hold"][hd] = {"mean": float(daily.mean()), "median": float(np.median(ex[ok])), "win": round(win, 3),
+        net = R[ok]                                                        # 비용 뺀 실제 수익률 (사건 단위)
+        qs = np.percentile(net, [10, 25, 50, 75, 90])
+        dist = {"q10": float(qs[0]), "q25": float(qs[1]), "q50": float(qs[2]), "q75": float(qs[3]), "q90": float(qs[4]),
+                "mean": float(np.mean([np.nanmean(R[t][ok[t]]) for t in rows])),
+                "p_pos": round(float((net > 0).mean()), 3), "p_up5": round(float((net >= 0.05).mean()), 3),
+                "p_dn5": round(float((net <= -0.05).mean()), 3)}
+        out["by_hold"][hd] = {"mean": float(daily.mean()), "median": float(np.median(ex[ok])), "win": round(win, 3), "dist": dist,
                               "t": round(t_all, 2) if t_all is not None else None, "n_events": int(ok.sum()), "n_days": int(len(rows)), "split": per}
     return out
 
@@ -260,8 +278,13 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
         n_near = len(near)
         for j in near:
             cc = card(j, "near"); cc["base"] = None; cards.append(cc)
+    lr = np.log(p["close"][-61:] / p["close"][-62:-1])                   # 최근 60일 일간 변동성
+    with np.errstate(all="ignore"):
+        sig = np.nanstd(lr, axis=0)
+    idx = {cd: j for j, cd in enumerate(p.codes)}
     for c in cards:
         c["pts"]["base"] = bin_study(c["pts"]["total"])
+        c["forecast"] = forecast(c["pts"]["base"], float(sig[idx[c["code"]]]))
     grades = pd.Series([ichimoku.grade(float(score_t.iloc[j]), bool(I["c1"].iloc[t, j]), bool(I["c2"].iloc[t, j]),
                                        bool(I["wk_above"].iloc[t, j])) for j in range(p.N) if et[j]]).value_counts()
     return {"asof": str(p.dates[t].date()), "market_above_cloud": bool(I["mkt_above"].iloc[t]),

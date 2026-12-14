@@ -115,7 +115,9 @@ def run(mode: str = "evening", send: bool = True) -> dict:
         for c in H["cards"][:6]:
             b = c.get("base") or {}
             pt = c.get("pts") or {}
+            fc = c.get("forecast") or {}
             lines.append(f"{TAG[c['kind']]} {c['name']} {pt.get('total', '-')}점({pt.get('grade', '-')}) 일목 {int(c['score'] or 0)}/9"
+                         + (f" · 5일 예상 {fc['center']:+.1%} (범위 {fc['lo']:+.0%}~{fc['hi']:+.0%})" if fc else "")
                          + (f" · 과거 5일 뒤 시장보다 오른 비율 {b['win']:.0%}" if b else "") + _nxt_txt(c))
         if not H["cards"]:
             lines.append("오늘은 조건에 맞는 종목이 없습니다.")
