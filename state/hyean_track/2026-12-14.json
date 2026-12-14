@@ -1,0 +1,173 @@
+{
+ "asof": "2026-12-14",
+ "cards": [
+  {
+   "code": "003490",
+   "name": "대한항공",
+   "kind": "near",
+   "close": 33050.0,
+   "total": 67,
+   "grade": "B",
+   "parts": {
+    "supply": 0.248,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.84
+   },
+   "minus": [
+    "시장(지수)이 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 62.0,
+   "sigma5": 0.0706,
+   "stages": {
+    "s1": false,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0
+  },
+  {
+   "code": "093520",
+   "name": "매커스",
+   "kind": "near",
+   "close": 33550.0,
+   "total": 62,
+   "grade": "B",
+   "parts": {
+    "supply": 0.0,
+    "tight": 1.0,
+    "ichi": 0.7233333333333333,
+    "fire": 1.0
+   },
+   "minus": [
+    "시장(지수)이 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.003,
+   "rsi": 72.7,
+   "sigma5": 0.0778,
+   "stages": {
+    "s1": false,
+    "s2": true,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 6.0
+  },
+  {
+   "code": "236200",
+   "name": "슈프리마",
+   "kind": "near",
+   "close": 70000.0,
+   "total": 60,
+   "grade": "B",
+   "parts": {
+    "supply": 0.0,
+    "tight": 0.5,
+    "ichi": 1.0,
+    "fire": 1.0
+   },
+   "minus": [
+    "시장(지수)이 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0043,
+   "rsi": 74.9,
+   "sigma5": 0.0957,
+   "stages": {
+    "s1": false,
+    "s2": false,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 9.0
+  },
+  {
+   "code": "310210",
+   "name": "보로노이",
+   "kind": "near",
+   "close": 189400.0,
+   "total": 55,
+   "grade": "B",
+   "parts": {
+    "supply": 0.0,
+    "tight": 0.5,
+    "ichi": 0.8333333333333334,
+    "fire": 1.0
+   },
+   "minus": [
+    "시장(지수)이 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 73.0,
+   "sigma5": 0.1414,
+   "stages": {
+    "s1": false,
+    "s2": false,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 9.0
+  },
+  {
+   "code": "052020",
+   "name": "에스티큐브",
+   "kind": "near",
+   "close": 8080.0,
+   "total": 55,
+   "grade": "B",
+   "parts": {
+    "supply": 0.0,
+    "tight": 0.5,
+    "ichi": 0.8333333333333334,
+    "fire": 1.0
+   },
+   "minus": [
+    "시장(지수)이 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 65.9,
+   "sigma5": 0.1061,
+   "stages": {
+    "s1": false,
+    "s2": false,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 9.0
+  },
+  {
+   "code": "121600",
+   "name": "나노신소재",
+   "kind": "near",
+   "close": 82500.0,
+   "total": 54,
+   "grade": "C",
+   "parts": {
+    "supply": 0.0,
+    "tight": 0.5,
+    "ichi": 0.8133333333333332,
+    "fire": 1.0
+   },
+   "minus": [
+    "시장(지수)이 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0012,
+   "rsi": 63.2,
+   "sigma5": 0.1321,
+   "stages": {
+    "s1": false,
+    "s2": false,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 7.0
+  }
+ ]
+}

@@ -1,0 +1,767 @@
+{
+ "asof": "2026-12-14",
+ "snap_days": 1,
+ "days_tracked": 0,
+ "cost": 0.0035,
+ "min_days": 60,
+ "t_min": 2.8,
+ "conditions": [
+  {
+   "n": 0,
+   "cond": "모든 카드",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "🔥 점화",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "⏳ 대기",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "👀 근접",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점수 S·A (70점↑)",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점수 B 이하 (70점 미만)",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "프 (넥스트 거래대상)",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "본 (정규장만)",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "넥스트 장후 −3% 이하",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "넥스트 장후 +3% 이상",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "수급 만점",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "수급 0점",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "응축 만점",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점화 만점",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "일목 9개 중 8개↑",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "RSI 75 이상 (과열)",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "RSI 60 미만",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "변동폭 큼 (5일 ±8%↑)",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "변동폭 작음 (5일 ±5%↓)",
+   "hold": 1,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "모든 카드",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "🔥 점화",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "⏳ 대기",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "👀 근접",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점수 S·A (70점↑)",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점수 B 이하 (70점 미만)",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "프 (넥스트 거래대상)",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "본 (정규장만)",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "넥스트 장후 −3% 이하",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "넥스트 장후 +3% 이상",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "수급 만점",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "수급 0점",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "응축 만점",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점화 만점",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "일목 9개 중 8개↑",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "RSI 75 이상 (과열)",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "RSI 60 미만",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "변동폭 큼 (5일 ±8%↑)",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "변동폭 작음 (5일 ±5%↓)",
+   "hold": 2,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "모든 카드",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "🔥 점화",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "⏳ 대기",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "👀 근접",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점수 S·A (70점↑)",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점수 B 이하 (70점 미만)",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "프 (넥스트 거래대상)",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "본 (정규장만)",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "넥스트 장후 −3% 이하",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "넥스트 장후 +3% 이상",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "수급 만점",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "수급 0점",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "응축 만점",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점화 만점",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "일목 9개 중 8개↑",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "RSI 75 이상 (과열)",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "RSI 60 미만",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "변동폭 큼 (5일 ±8%↑)",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "변동폭 작음 (5일 ±5%↓)",
+   "hold": 3,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "모든 카드",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "🔥 점화",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "⏳ 대기",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "👀 근접",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점수 S·A (70점↑)",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점수 B 이하 (70점 미만)",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "프 (넥스트 거래대상)",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "본 (정규장만)",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "넥스트 장후 −3% 이하",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "넥스트 장후 +3% 이상",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "수급 만점",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "수급 0점",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "응축 만점",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점화 만점",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "일목 9개 중 8개↑",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "RSI 75 이상 (과열)",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "RSI 60 미만",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "변동폭 큼 (5일 ±8%↑)",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "변동폭 작음 (5일 ±5%↓)",
+   "hold": 4,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "모든 카드",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "🔥 점화",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "⏳ 대기",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "👀 근접",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점수 S·A (70점↑)",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점수 B 이하 (70점 미만)",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "프 (넥스트 거래대상)",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "본 (정규장만)",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "넥스트 장후 −3% 이하",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "넥스트 장후 +3% 이상",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "수급 만점",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "수급 0점",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "응축 만점",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "점화 만점",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "일목 9개 중 8개↑",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "RSI 75 이상 (과열)",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "RSI 60 미만",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "변동폭 큼 (5일 ±8%↑)",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  },
+  {
+   "n": 0,
+   "cond": "변동폭 작음 (5일 ±5%↓)",
+   "hold": 5,
+   "fdr_pass": false,
+   "verdict": "표본 부족"
+  }
+ ],
+ "recent": [
+  {
+   "asof": "2026-12-14",
+   "code": "003490",
+   "name": "대한항공",
+   "kind": "near",
+   "total": 67,
+   "grade": "B",
+   "venue": "main",
+   "ret": {},
+   "mfe5": null,
+   "mae5": null,
+   "d1_high": null,
+   "d1_low": null,
+   "pending": true
+  },
+  {
+   "asof": "2026-12-14",
+   "code": "093520",
+   "name": "매커스",
+   "kind": "near",
+   "total": 62,
+   "grade": "B",
+   "venue": "pre",
+   "ret": {},
+   "mfe5": null,
+   "mae5": null,
+   "d1_high": null,
+   "d1_low": null,
+   "pending": true
+  },
+  {
+   "asof": "2026-12-14",
+   "code": "236200",
+   "name": "슈프리마",
+   "kind": "near",
+   "total": 60,
+   "grade": "B",
+   "venue": "pre",
+   "ret": {},
+   "mfe5": null,
+   "mae5": null,
+   "d1_high": null,
+   "d1_low": null,
+   "pending": true
+  },
+  {
+   "asof": "2026-12-14",
+   "code": "310210",
+   "name": "보로노이",
+   "kind": "near",
+   "total": 55,
+   "grade": "B",
+   "venue": "pre",
+   "ret": {},
+   "mfe5": null,
+   "mae5": null,
+   "d1_high": null,
+   "d1_low": null,
+   "pending": true
+  },
+  {
+   "asof": "2026-12-14",
+   "code": "052020",
+   "name": "에스티큐브",
+   "kind": "near",
+   "total": 55,
+   "grade": "B",
+   "venue": "main",
+   "ret": {},
+   "mfe5": null,
+   "mae5": null,
+   "d1_high": null,
+   "d1_low": null,
+   "pending": true
+  },
+  {
+   "asof": "2026-12-14",
+   "code": "121600",
+   "name": "나노신소재",
+   "kind": "near",
+   "total": 54,
+   "grade": "C",
+   "venue": "pre",
+   "ret": {},
+   "mfe5": null,
+   "mae5": null,
+   "d1_high": null,
+   "d1_low": null,
+   "pending": true
+  }
+ ]
+}
