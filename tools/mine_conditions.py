@@ -105,7 +105,10 @@ def context():
     elig = lab.elig & stk[None, :]
     if in_uni is not None:
         elig = elig & in_uni
-    feats = [k for k in R if not k.startswith("ext_") and np.isfinite(R[k][: int(p.T * .5)]).mean() > 0.3]
+    half = int(p.T * .5)
+    base = elig[:half]                                  # 커버리지는 '시험 대상 칸' 기준 (PIT 는 하루 600/1732 만 대상)
+    feats = [k for k in R if not k.startswith("ext_") and base.any() and np.isfinite(R[k][:half])[base].mean() > 0.3]
+    print(f"탐색 특징 {len(feats)}개", flush=True)
     nets = {}
     for h in HOLDS:
         lab.ensure_hold(h)

@@ -143,8 +143,8 @@ def test_mining_pit_universe_masks(tmp_path, monkeypatch):
     p = load_synthetic(n_stocks=60, n_days=500, seed=1)
     p.dates = pd.bdate_range("2018-01-02", periods=p.T)
     in_uni = np.zeros((p.T, p.N), bool)
-    in_uni[:, :40] = True
-    in_uni[250:, 30:] = ~in_uni[250:, 30:]
+    in_uni[150:, :15] = True                       # 실제처럼: 앞쪽은 유니버스 없음, 하루 대상은 전체의 일부
+    in_uni[300:, 10:] = ~in_uni[300:, 10:] & (np.arange(p.N)[10:] < 25)
     d = tmp_path / "data" / "mine_pit"
     d.mkdir(parents=True)
     save_panel_npz(p, d / "panel.npz")
@@ -154,5 +154,6 @@ def test_mining_pit_universe_masks(tmp_path, monkeypatch):
     p2, F, R, labels, lab, elig, feats, nets = MC.context()
     assert not (elig & ~in_uni).any()
     assert not any(k.startswith(("frgn_", "flow_", "short_")) for k in F)
+    assert len(feats) >= 10                        # 커버리지 문턱 때문에 특징이 다 빠지면 안 됨 (2026-12-15 실제로 발생)
     k = feats[0]
     assert not np.isfinite(R[k][~in_uni]).any()
