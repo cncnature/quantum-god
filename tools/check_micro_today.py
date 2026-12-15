@@ -53,7 +53,7 @@ for f in sorted(files, key=os.path.getmtime, reverse=True)[:15]:
         with open(f, "rb") as fh:
             fh.seek(max(0, os.path.getsize(f) - 3_000_000))
             for line in fh.read().decode("utf-8", "replace").splitlines():
-                if any(m in line for m in marks):
+                if any(m in line for m in marks) and "Running job" not in line and "executed successfully" not in line:
                     hits.append((os.path.basename(f), line.strip()[:220]))
     except Exception:
         pass
