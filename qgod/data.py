@@ -304,7 +304,7 @@ def load_panel() -> Panel:
 
 
 def save_panel_npz(p: Panel, path):
-    np.savez_compressed(path, dates=p.dates.astype("int64"), codes=np.array(p.codes), names=np.array(p.names),
+    np.savez_compressed(path, dates=pd.DatetimeIndex(p.dates).as_unit("ns").asi8, codes=np.array(p.codes), names=np.array(p.names),
                         market=np.array(p.market), **{f"f_{k}": v for k, v in p.f.items()})
 
 

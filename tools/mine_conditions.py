@@ -47,6 +47,8 @@ def prep():
 
 def context():
     p = load_panel_npz(MINE / "panel.npz")
+    if p.dates[0].year < 2000:
+        raise SystemExit(f"날짜가 깨져 있습니다 ({p.dates[0]}) — prep 을 다시 실행하세요")
     F = features.compute(p)
     R = features.rank_all(F)
     labels = regime.classify(p)
