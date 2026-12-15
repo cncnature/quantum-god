@@ -259,6 +259,11 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
     except Exception as e:
         print("선행 신호 실패:", type(e).__name__, e)
         A = None
+    if p.has("short_bal_pct"):                              # 공매도 잔고 감소 (사전 등록 2026-12-15, T+2 → 2일 늦춤)
+        sb = pd.DataFrame(p["short_bal_pct"], index=p.dates).shift(2)
+        dch = (sb - sb.shift(20)).to_numpy()
+        studies += [event_study(lab, (dch <= -0.3) & elig, "선행: 공매도 잔고 20일 급감 (−0.3%p↓)", elig),
+                    event_study(lab, (dch >= 0.3) & elig, "선행: 공매도 잔고 20일 급증 (+0.3%p↑)", elig)]
     tot = P["total"].to_numpy()
     BINS = [(85, 101), (70, 85), (55, 70), (40, 55), (0, 40)]
     score_studies = []

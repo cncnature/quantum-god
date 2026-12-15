@@ -11,6 +11,7 @@ from __future__ import annotations
 import io
 import json
 import re
+from pathlib import Path
 import time
 from dataclasses import dataclass, field
 
@@ -175,11 +176,27 @@ def _load_flow() -> dict[str, pd.DataFrame]:
         return {}
 
 
+def _load_short() -> dict[str, pd.DataFrame]:
+    """공매도 잔고·거래 비중 (서버 PC 가 tools/backfill_short.py 로 받아 data/short/ 에 커밋). 없으면 빈 dict."""
+    import os
+    path = os.environ.get("QG_SHORT_FILE", "") or str(Path(__file__).resolve().parents[1] / "data" / "short" / "short.csv.gz")
+    try:
+        if not os.path.exists(path):
+            return {}
+        d = pd.read_csv(path, dtype={"code": str}, parse_dates=["date"])
+        print(f"  공매도 자료: {d.code.nunique()}종목 {d.date.min():%Y-%m-%d}~{d.date.max():%Y-%m-%d}", flush=True)
+        return {c: g.set_index("date").sort_index() for c, g in d.groupby("code")}
+    except Exception as e:
+        print(f"  공매도 자료 읽기 실패: {type(e).__name__}", flush=True)
+        return {}
+
+
 def load_naver(top_n: int, history: int) -> Panel:
     CFG.ensure_dirs()
     src = NaverSource()
     uni = src.universe(top_n)
     flow = _load_flow()
+    short = _load_short()
     frames, meta = {}, {}
     for i, (code, name, mkt) in enumerate(uni):
         path = CFG.cache_dir / f"{code}.csv"
@@ -201,6 +218,12 @@ def load_naver(top_n: int, history: int) -> Panel:
             inside = df.index >= flow[code].index.min()
             df["frgn_net"] = np.where(inside, fl["frgn_net"].fillna(0), np.nan)
             df["inst_net"] = np.where(inside, fl["inst_net"].fillna(0), np.nan)
+        if code in short:
+            sh = short[code].reindex(df.index)
+            inside = df.index >= short[code].index.min()
+            for col in ("short_bal_pct", "short_vol_pct"):
+                if col in sh:
+                    df[col] = np.where(inside, sh[col].ffill(limit=3), np.nan)   # T+2 공시 → 며칠 빈 곳만 이어 붙임
         frames[code], meta[code] = df, (name, mkt)
         if i % 50 == 0:
             print(f"  수집 {i + 1}/{len(uni)}", flush=True)

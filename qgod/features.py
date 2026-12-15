@@ -37,6 +37,9 @@ CATALOG: dict[str, tuple[str, str]] = {
     "ichi_future": ("앞쪽 구름 선행1/선행2 − 1 (양운 정도)", "일목균형표 선행스팬"),
     "ichi_week": ("주봉 구름 위 여부", "다중 시간대 확인"),
     "hyean": ("혜안 깔때기 통과 단계 수 (수급·응축·일목·점화)", "본 시스템 혜안 엔진"),
+    "short_bal": ("공매도 잔고 비중 (상장주식 대비 %)", "Rapach, Ringgenberg & Zhou (2016) JFE — 공매도는 정보거래자; KRX T+2 공시라 2일 늦춰 사용"),
+    "short_bal_chg": ("공매도 잔고 비중 20일 변화 (%p)", "공매도 세력 이탈 = 잔고 감소 (2026-12-15 등록)"),
+    "short_vol5": ("공매도 거래 비중 5일 평균", "한국 일간 공매도 거래량 비율의 수익률 예측력 (KAIST 2021 석사논문)"),
     "absorb": ("최근 10일 중 '거래량 1.2배↑ + 등락 ±1% 이내' 흡수일 비율", "Collin-Dufresne & Fos (2015) JF — 정보거래자는 유동성 좋은 날 지정가로 조용히 매집"),
     "defend": ("최근 10일 시장 하락일 중 전일 저가를 지킨 비율", "매집 구간 하방 방어 (2026-12-15 사전 등록)"),
     # 외부 연동(실시간만 존재 — '전방 전용 유전자', forward.py 에서 표본을 쌓은 뒤 법정에 오른다)
@@ -66,6 +69,7 @@ KO: dict[str, str] = {
     "ext_insider": "임원·대주주 매수 공시", "ext_buyback": "자사주 매입 공시",
     "ichi_score": "일목 판정 점수", "ichi_cloud": "구름 위 거리", "ichi_tk": "전환선 우위", "ichi_future": "앞쪽 양운",
     "ichi_week": "주봉 구름 위", "hyean": "혜안 단계 수", "absorb": "조용한 흡수일", "defend": "하락장 저가 방어",
+    "short_bal": "공매도 잔고 비중", "short_bal_chg": "공매도 잔고 증가", "short_vol5": "공매도 거래 비중",
     "ext_godshand": "신의 손 점수", "ext_ofi": "장중 주문흐름", "ext_strength": "장중 체결강도",
 }
 
@@ -110,6 +114,12 @@ def compute(p: Panel) -> dict[str, np.ndarray]:
         for t in range(1, len(pos)):
             stk[t] = (stk[t - 1] + 1) * pos[t]
         out["frgn_streak"] = pd.DataFrame(stk, index=p.dates).where(fn.notna())
+    if p.has("short_bal_pct"):              # 공매도 (KRX T+2 공시 → 2일 늦춰 미래 정보 차단)
+        sb = pd.DataFrame(p["short_bal_pct"], index=p.dates).shift(2)
+        out["short_bal"] = sb
+        out["short_bal_chg"] = sb - sb.shift(20)
+    if p.has("short_vol_pct"):
+        out["short_vol5"] = pd.DataFrame(p["short_vol_pct"], index=p.dates).shift(2).rolling(5).mean()
     try:                                    # 일목·혜안 기준 (진화 후보)
         from . import hyean, ichimoku
         I = ichimoku.compute(p)
