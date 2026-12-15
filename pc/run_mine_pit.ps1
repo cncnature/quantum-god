@@ -14,6 +14,6 @@ python @args2 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log
 if (-not (Test-Path docs\data\mining_pit.json)) { "실패 — 결과 파일이 없습니다. 기록: $log"; exit 1 }
 cmd /c "git add docs/data/mining_pit.json 2>&1"
 cmd /c "git commit -q -m ""mining pit $(Get-Date -Format 'yyyy-MM-dd HH:mm')"" 2>&1"
-cmd /c "git pull --rebase -X theirs 2>&1"
+cmd /c "git pull --rebase --autostash -X theirs 2>&1"
 cmd /c "git push 2>&1"
 "끝 — 결과: docs\data\mining_pit.json · 기록: $log"
