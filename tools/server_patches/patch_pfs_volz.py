@@ -24,12 +24,48 @@ from pathlib import Path
 
 APP = Path(r"C:\kr-stock-server\app.py")
 MARK = "_pfs_vol_z("
+V2 = "patch_pfs_volz v2"
+OLD_HEAD = "# ★ quantum-god patch_pfs_volz:"
 
 HELPER = '''
-# ★ quantum-god patch_pfs_volz: 장중 거래량 z (시간대 보정) — 이전에는 상수 0 저장
+# ★ quantum-god patch_pfs_volz v2: 장중 거래량 z (시간대 보정) — 이전에는 상수 0 저장
+#   v2: 서버 시세(_mgr_price)에 누적거래량이 없어서, 네이버 실시간 시세에서 여러 종목을 한 번에 받아 쓴다
 _PFS_VOLSTAT = {}          # (code, 날짜) → (20일 평균, 표준편차) — 하루 한 번 조회
 _PFS_VOLSTAT_BUDGET = {}   # 날짜 → 이번 회차 새 조회 수 (과부하 방지)
 _PFS_VOLKEY_LOGGED = {}
+_PFS_ACCVOL = {"bucket": None, "vol": {}}
+
+
+def _pfs_accvol(code):
+    """네이버 실시간 시세의 누적거래량 (4분 단위로 _micro_db 전체 종목을 한 번에 받아 기억)."""
+    bucket = int(time.time() // 240)
+    if _PFS_ACCVOL["bucket"] != bucket:
+        _PFS_ACCVOL["bucket"], vol = bucket, {}
+        try:
+            import requests as _rq
+            codes = [c for c in list(_micro_db().keys()) if isinstance(c, str) and len(c) == 6]
+            for i in range(0, len(codes), 50):
+                try:
+                    r = _rq.get("https://polling.finance.naver.com/api/realtime/domestic/stock/" + ",".join(codes[i:i + 50]),
+                                timeout=5, headers={"User-Agent": "Mozilla/5.0"})
+                    for d in (r.json().get("datas") or []):
+                        v = None
+                        for k in ("accumulatedTradingVolumeRaw", "accumulatedTradingVolume"):
+                            if d.get(k) not in (None, ""):
+                                try:
+                                    v = float(str(d[k]).replace(",", ""))
+                                    break
+                                except Exception:
+                                    pass
+                        if v and d.get("itemCode"):
+                            vol[d["itemCode"]] = v
+                except Exception as e:
+                    log.debug(f"[pfs] accvol batch: {e}")
+            log.info(f"[pfs] vol_z 누적거래량(네이버) {len(vol)}/{len(codes)}종목 수신")
+        except Exception as e:
+            log.debug(f"[pfs] accvol: {e}")
+        _PFS_ACCVOL["vol"] = vol
+    return _PFS_ACCVOL["vol"].get(code)
 
 
 def _pfs_vol_z(code, pr, now):
@@ -50,6 +86,8 @@ def _pfs_vol_z(code, pr, now):
             if v and v > 0:
                 cum = v
                 break
+        if cum is None:
+            cum = _pfs_accvol(code)
         if not _PFS_VOLKEY_LOGGED.get(today):
             _PFS_VOLKEY_LOGGED[today] = True
             log.info(f"[pfs] vol_z 누적거래량 키 확인: {sorted(pr.keys()) if isinstance(pr, dict) else type(pr)} → {cum}")
@@ -97,8 +135,15 @@ def main():
     a = ap.parse_args()
     app = Path(a.app)
     src = app.read_text(encoding="utf-8")
-    if MARK in src:
-        print("이미 적용돼 있습니다. 할 일 없음.")
+    if V2 in src:
+        print("이미 v2 가 적용돼 있습니다. 할 일 없음.")
+        return
+    if MARK in src and OLD_HEAD in src:                       # v1 → v2 업그레이드: 도우미 블록만 교체
+        a0 = src.index(OLD_HEAD)
+        a1 = src.index("def _pfs_snapshot(", a0)
+        out = src[:a0] + HELPER.lstrip("\n") + "\n" + src[a1:]
+        print("v1 → v2 업그레이드: 누적거래량을 네이버 실시간 시세에서 받아오도록 도우미 함수만 교체")
+        _write(app, out, a.apply)
         return
     i = src.find("def _pfs_snapshot(")
     if i < 0:
@@ -113,7 +158,11 @@ def main():
     print("바꿀 내용:")
     print("  1) _pfs_snapshot 앞에 _pfs_vol_z() 함수 추가 (시간대 보정 장중 거래량 z)")
     print(f"  2) 저장 줄  {old}  →  cur_strength, cur_ofi, _pfs_vol_z(code, pr, now),")
-    if not a.apply:
+    _write(app, out, a.apply)
+
+
+def _write(app, out, apply):
+    if not apply:
         print("\n미리 보기만 했습니다. 적용하려면 --apply 를 붙여 다시 실행하세요.")
         return
     bak = app.with_name(f"{app.name}.bak_volz_{time.strftime('%Y%m%d%H%M')}")
