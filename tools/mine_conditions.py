@@ -3,6 +3,14 @@
   python tools/mine_conditions.py prep                 # 패널 저장 (data/mine/panel.npz)
   python tools/mine_conditions.py run --family single  # 가문별 탐색 → data/mine/<가문>.json
   python tools/mine_conditions.py report               # 모든 가문 합쳐 3단계 심사 → docs/data/mining.json
+  python tools/mine_conditions.py all --universe pit   # 서버 PC: '그 당시' 유니버스로 준비→4가문→심사 한 번에
+                                                       #   → data/mine_pit/ · docs/data/mining_pit.json
+
+유니버스 (--universe):
+  now  지금 시총 상위 600 (기존 — 생존편향 있음, 2026-12-15 재검증에서 기준선이 C 구간 20일 약 +1.2%p 부풀려짐 확인)
+  pit  매월 말 그 당시 코스피·코스닥 각 시총 상위 300 (상장폐지 포함, tools/pit_retest.py 와 같은 자료)
+       · 순위·적격·기준선 모두 그 달의 유니버스 안에서만 계산
+       · 공매도·수급 자료는 지금 종목만 있어서 쓰지 않음 (쓰면 생존편향이 다시 들어옴)
 
 규칙 (2026-12-15 고정 — 결과를 보고 바꾸지 않음):
   · 롱 전용, 판정일 다음 날 시가 진입, 1·3·5·10·20일 보유, 왕복 비용 0.35% 차감, ETF·ETN·리츠·스팩 제외, 거래대금 3억↑
@@ -21,17 +29,30 @@ import sys
 from math import erf, sqrt
 from pathlib import Path
 
+import warnings
+
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
 from qgod import features, hyean, ichimoku, regime, stats  # noqa: E402
 from qgod.backtest import Lab  # noqa: E402
 from qgod.config import CFG  # noqa: E402
 from qgod.data import dump_json, load_panel, load_panel_npz, save_panel_npz  # noqa: E402
 
+warnings.filterwarnings("ignore", message="Mean of empty slice")
 MINE = ROOT / "data" / "mine"
+UNI = "now"
+
+
+def mine_dir() -> Path:
+    return ROOT / "data" / ("mine_pit" if UNI == "pit" else "mine")
+
+
+def report_name() -> str:
+    return "mining_pit.json" if UNI == "pit" else "mining.json"
 HOLDS = (1, 3, 5, 10, 20)
 A_END, B_END = pd.Timestamp("2021-01-01"), pd.Timestamp("2023-07-01")
 FAMILIES = ("single", "pair", "regime", "event")
@@ -39,22 +60,48 @@ FAMILIES = ("single", "pair", "regime", "event")
 
 # ── 준비 ─────────────────────────────────────────────────────────────────────
 def prep():
-    MINE.mkdir(parents=True, exist_ok=True)
-    p = load_panel()
-    save_panel_npz(p, MINE / "panel.npz")
-    print(f"패널 저장: {p.T}일 × {p.N}종목 · {p.dates[0]:%Y-%m-%d}~{p.dates[-1]:%Y-%m-%d}")
+    d = mine_dir()
+    d.mkdir(parents=True, exist_ok=True)
+    if UNI == "pit":
+        import os
+        if not os.environ.get("KRX_ID"):
+            raise SystemExit("KRX_ID / KRX_PW 가 .env 에 없습니다 (그 당시 유니버스는 한국거래소 자료로 만듭니다).")
+        from pykrx import stock
+        import pit_retest
+        p, in_uni, cur_mask = pit_retest.build_panel(stock)
+        np.savez_compressed(d / "universe.npz", in_uni=in_uni, cur_mask=cur_mask)
+    else:
+        p = load_panel()
+    save_panel_npz(p, d / "panel.npz")
+    print(f"패널 저장: {p.T}일 × {p.N}종목 · {p.dates[0]:%Y-%m-%d}~{p.dates[-1]:%Y-%m-%d}", flush=True)
 
 
 def context():
-    p = load_panel_npz(MINE / "panel.npz")
+    d = mine_dir()
+    p = load_panel_npz(d / "panel.npz")
     if p.dates[0].year < 2000:
         raise SystemExit(f"날짜가 깨져 있습니다 ({p.dates[0]}) — prep 을 다시 실행하세요")
     F = features.compute(p)
+    in_uni = None
+    if UNI == "pit":
+        u = np.load(d / "universe.npz")
+        in_uni = u["in_uni"]
+        if in_uni.shape != (p.T, p.N):
+            raise SystemExit("universe.npz 와 패널 크기가 다릅니다 — prep 을 다시 실행하세요")
+        for k in list(F):
+            if k.startswith(("short_", "frgn_", "flow_", "inst_")):   # 지금 종목만 있는 자료 → 생존편향
+                del F[k]
+                continue
+            F[k] = np.where(in_uni, F[k], np.nan).astype(np.float32)    # 순위는 그 달 유니버스 안에서만
     R = features.rank_all(F)
+    if UNI == "pit":
+        R = {k: v.astype(np.float32) for k, v in R.items()}
     labels = regime.classify(p)
     lab = Lab(p, R, labels)
     stk = hyean.stock_mask(p)
     elig = lab.elig & stk[None, :]
+    if in_uni is not None:
+        elig = elig & in_uni
     feats = [k for k in R if not k.startswith("ext_") and np.isfinite(R[k][: int(p.T * .5)]).mean() > 0.3]
     nets = {}
     for h in HOLDS:
@@ -200,8 +247,10 @@ def fam_event(ctx):
 
 
 # ── 실행 ─────────────────────────────────────────────────────────────────────
-def run(family: str):
-    ctx = context()
+def run(family: str, ctx=None):
+    import time
+    t0 = time.time()
+    ctx = ctx or context()
     p, lab, elig, nets = ctx[0], ctx[4], ctx[5], ctx[7]
     d = p.dates
     period_idx = {"A": np.asarray(d < A_END), "B": np.asarray((d >= A_END) & (d < B_END)), "C": np.asarray(d >= B_END)}
@@ -214,15 +263,25 @@ def run(family: str):
         out.append({"family": family, "cond": name, "res": evaluate(m, elig, nets, lab, d, period_idx)})
         if i % 200 == 0:
             print(f"  {family}: {i}", flush=True)
-    MINE.mkdir(parents=True, exist_ok=True)
-    (MINE / f"{family}.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-    print(f"{family}: 조건 {len(out)}개 × 보유일 {len(HOLDS)} 저장")
+    mine_dir().mkdir(parents=True, exist_ok=True)
+    (mine_dir() / f"{family}.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    print(f"{family}: 조건 {len(out)}개 × 보유일 {len(HOLDS)} 저장 ({(time.time() - t0) / 60:.1f}분)", flush=True)
+
+
+def run_all(skip_prep: bool):
+    if not skip_prep or not (mine_dir() / "panel.npz").exists():
+        prep()
+    print("특징 계산 중…", flush=True)
+    ctx = context()
+    for fam in FAMILIES:
+        run(fam, ctx)
+    report()
 
 
 def report():
     rows = []
     for fam in FAMILIES:
-        f = MINE / f"{fam}.json"
+        f = mine_dir() / f"{fam}.json"
         if f.exists():
             for x in json.loads(f.read_text(encoding="utf-8")):
                 for h, res in x["res"].items():
@@ -245,7 +304,8 @@ def report():
             best[k] = r
     final = sorted(best.values(), key=lambda r: -r["B"]["t_ex"])
     fam_n = {fam: sum(1 for r in rows if r["family"] == fam) for fam in FAMILIES}
-    rep = {"asof": pd.Timestamp.now(tz="Asia/Seoul").strftime("%Y-%m-%d %H:%M"), "n_tests": n_tests, "by_family": fam_n,
+    rep = {"asof": pd.Timestamp.now(tz="Asia/Seoul").strftime("%Y-%m-%d %H:%M"), "universe": UNI,
+           "n_tests": n_tests, "by_family": fam_n,
            "rules": __doc__.split("규칙")[1].split('"""')[0].strip(),
            "pass_A": len(passA), "pass_B": len(passB), "pass_B_conditions": len(final),
            "expected_false_A": round(0.05 * len(passA), 1),
@@ -255,7 +315,7 @@ def report():
            "top_A_rejected_B": [{"cond": r["cond"], "hold": r["hold"], "A_t": r["A"].get("t_ex"), "B_t": r["B"].get("t_ex"),
                                  "B_net": r["B"].get("net")} for r in sorted(passA, key=lambda r: -(r["A"].get("t_ex") or 0))
                                 if r not in passB][:20]}
-    dump_json(rep, CFG.docs_data / "mining.json")
+    dump_json(rep, CFG.docs_data / report_name())
     print(f"시험 {n_tests:,}개 → A 통과 {len(passA)} → B 통과 {len(passB)} (조건 {len(final)}개)")
     for r in final[:30]:
         a, b, c = r["A"], r["B"], r["C"]
@@ -265,7 +325,10 @@ def report():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["prep", "run", "report"])
+    ap.add_argument("cmd", choices=["prep", "run", "report", "all"])
     ap.add_argument("--family", choices=FAMILIES)
+    ap.add_argument("--universe", choices=["now", "pit"], default="now")
+    ap.add_argument("--skip-prep", action="store_true", help="all: 이미 만든 패널이 있으면 다시 받지 않음")
     a = ap.parse_args()
-    {"prep": prep, "run": lambda: run(a.family), "report": report}[a.cmd]()
+    UNI = a.universe
+    {"prep": prep, "run": lambda: run(a.family), "report": report, "all": lambda: run_all(a.skip_prep)}[a.cmd]()

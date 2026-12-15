@@ -1,5 +1,6 @@
 """핵심 성질 시험: 미래정보 없음 · 무신호 시장에선 아무것도 승격 안 됨 · 심어 둔 신호는 찾음 · 실전 잠금."""
 import os
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -130,3 +131,28 @@ def test_ichimoku_and_lead_features_present():
     fx = features.compute(p)
     for k in ("ichi_score", "ichi_cloud", "hyean", "absorb", "defend"):
         assert k in fx and np.isfinite(fx[k]).mean() > 0.3, k
+
+
+def test_mining_pit_universe_masks(tmp_path, monkeypatch):
+    """그 당시 유니버스 탐색: 적격은 유니버스 안만, 지금 종목만 있는 자료(수급·공매도)는 빠져야 한다."""
+    import sys
+    import pandas as pd
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import mine_conditions as MC
+    from qgod.data import load_synthetic, save_panel_npz
+    p = load_synthetic(n_stocks=60, n_days=500, seed=1)
+    p.dates = pd.bdate_range("2018-01-02", periods=p.T)
+    in_uni = np.zeros((p.T, p.N), bool)
+    in_uni[:, :40] = True
+    in_uni[250:, 30:] = ~in_uni[250:, 30:]
+    d = tmp_path / "data" / "mine_pit"
+    d.mkdir(parents=True)
+    save_panel_npz(p, d / "panel.npz")
+    np.savez_compressed(d / "universe.npz", in_uni=in_uni, cur_mask=np.ones(p.N, bool))
+    monkeypatch.setattr(MC, "ROOT", tmp_path)
+    monkeypatch.setattr(MC, "UNI", "pit")
+    p2, F, R, labels, lab, elig, feats, nets = MC.context()
+    assert not (elig & ~in_uni).any()
+    assert not any(k.startswith(("frgn_", "flow_", "short_")) for k in F)
+    k = feats[0]
+    assert not np.isfinite(R[k][~in_uni]).any()

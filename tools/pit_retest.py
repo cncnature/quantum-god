@@ -155,18 +155,46 @@ def prices(stock, codes: list[str]) -> dict[str, pd.DataFrame]:
     return out
 
 
-def main():
-    if not os.environ.get("KRX_ID"):
-        sys.exit("KRX_ID / KRX_PW 가 .env 에 없습니다.")
-    from pykrx import stock
+def _names(stock, codes: list[str]) -> dict[str, str]:
+    """종목명 (ETF·리츠·스팩 걸러내기용). 상장폐지 종목은 이름을 못 받을 수 있어 빈칸으로 둔다."""
+    path = PIT / "names.csv"
+    have = pd.read_csv(path, dtype=str, keep_default_na=False).set_index("code")["name"].to_dict() if path.exists() else {}
+    for c in codes:
+        if c in have:
+            continue
+        try:
+            n = quiet(stock.get_market_ticker_name, c)
+            have[c] = n if isinstance(n, str) else ""
+        except Exception:
+            have[c] = ""
+    pd.DataFrame({"code": list(have), "name": list(have.values())}).to_csv(path, index=False)
+    return {c: have.get(c, "") or "" for c in codes}
+
+
+def build_panel(stock):
+    """그 당시 유니버스 패널 → (패널, in_uni(T×N), 지금 상위 600 여부(N))."""
     mem = membership(stock)
     codes = sorted(mem["code"].unique())
     cur = {p.stem for p in CFG.cache_dir.glob("*.csv")}
     print(f"그 당시 상위였던 종목 {len(codes)}개 (지금 상위 600 에 없는 종목 {len(set(codes) - cur)}개)", flush=True)
     px = prices(stock, codes)
-    meta = {c: ("", mem.loc[mem.code == c, "market"].iloc[-1]) for c in px}
+    names = _names(stock, list(px))
+    # 시장 지수 (일목 '시장 구름'용) — 기존 패널과 같은 방식
+    src, idx = NaverSource(), {}
+    for sym in ("KOSPI", "KOSDAQ"):
+        try:
+            ix = src.ohlcv(sym, (pd.Timestamp.now() - START).days * 5 // 7 + 500)["close"]
+            if len(ix) > 100:
+                idx[sym] = ix
+        except Exception as e:
+            print(f"  {sym} 지수 실패: {type(e).__name__}", flush=True)
+    meta = {}
+    for c, df in px.items():
+        mk = mem.loc[mem.code == c, "market"].iloc[-1]
+        meta[c] = (names.get(c, ""), mk)
+        if mk in idx:
+            px[c] = df.assign(mkt_close=idx[mk].reindex(df.index).ffill())
     p = _to_panel(px, meta)
-    p.names = [""] * p.N
     # 그 당시 유니버스: 월말 목록 → 다음 달 거래일
     mem = mem.sort_values("date")
     snaps = sorted(mem["date"].unique())
@@ -180,6 +208,14 @@ def main():
         in_uni[np.ix_(rows, cols)] = True
     cur_mask = np.array([c in cur for c in p.codes])
     print(f"패널 {p.T}일 × {p.N}종목 · 하루 평균 유니버스 {in_uni.sum(1)[in_uni.sum(1) > 0].mean():.0f}종목", flush=True)
+    return p, in_uni, cur_mask
+
+
+def main():
+    if not os.environ.get("KRX_ID"):
+        sys.exit("KRX_ID / KRX_PW 가 .env 에 없습니다.")
+    from pykrx import stock
+    p, in_uni, cur_mask = build_panel(stock)
 
     F = features.compute(p)
     for k in F:                                                         # 순위는 그 당시 유니버스 안에서만
