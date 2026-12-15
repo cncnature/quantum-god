@@ -32,6 +32,8 @@ from qgod.config import CFG  # noqa: E402  (.env 를 읽어 KRX_ID/KRX_PW 를 �
 
 OUT = ROOT / "data" / "short" / "short.csv.gz"
 START = "20160630"          # 공매도 잔고 공시 시작 무렵
+PAUSE = 0.15                # 요청 사이 쉬는 시간 (초)
+PART = OUT.parent / "_partial.csv.gz"   # 중간 저장 — 끊겨도 받은 종목은 건너뛰고 이어 받음
 
 
 def universe() -> list[str]:
@@ -42,26 +44,37 @@ def universe() -> list[str]:
     return [c for c, _, _ in NaverSource().universe(CFG.top_n)]
 
 
+def _one(stock, code: str, a: str, b: str) -> pd.DataFrame:
+    """한 구간 조회 (잔고 비중 + 거래 비중). 자료 없는 종목은 빈 표."""
+    df = pd.DataFrame(index=pd.DatetimeIndex([]))
+    for fn, col in ((stock.get_shorting_balance_by_date, "short_bal_pct"),
+                    (stock.get_shorting_volume_by_date, "short_vol_pct")):
+        try:
+            x = fn(a, b, code)
+        except (KeyError, ValueError, IndexError):        # 거래소가 빈 응답을 주면 pykrx 가 KeyError — 자료 없음으로 처리
+            x = None
+        time.sleep(PAUSE)
+        if x is not None and len(x) and "비중" in x:
+            df = df.join(x[["비중"]].rename(columns={"비중": col}), how="outer")
+    return df
+
+
 def fetch(stock, code: str, start: str, end: str) -> pd.DataFrame | None:
-    frames = []
-    # 기간이 길면 거래소가 끊는 경우가 있어 2년 단위로 나눔
-    s = pd.Timestamp(start)
-    e = pd.Timestamp(end)
-    while s <= e:
-        t = min(e, s + pd.DateOffset(years=2) - pd.Timedelta(days=1))
-        a, b = s.strftime("%Y%m%d"), t.strftime("%Y%m%d")
-        bal = stock.get_shorting_balance_by_date(a, b, code)
-        time.sleep(0.4)
-        vol = stock.get_shorting_volume_by_date(a, b, code)
-        time.sleep(0.4)
-        df = pd.DataFrame(index=pd.DatetimeIndex([]))
-        if bal is not None and len(bal) and "비중" in bal:
-            df = df.join(bal[["비중"]].rename(columns={"비중": "short_bal_pct"}), how="outer")
-        if vol is not None and len(vol) and "비중" in vol:
-            df = df.join(vol[["비중"]].rename(columns={"비중": "short_vol_pct"}), how="outer")
-        if len(df):
-            frames.append(df)
-        s = t + pd.Timedelta(days=1)
+    # 1) 전체 기간 한 번에 (빠름) → 2) 너무 짧게 오면 2년씩 나눠 다시
+    full = _one(stock, code, start, end)
+    span_days = (pd.Timestamp(end) - pd.Timestamp(start)).days
+    need_split = span_days > 800 and (full.empty or (full.index.min() - pd.Timestamp(start)).days > 400
+                                      and full.index.min() > pd.Timestamp("2017-01-01"))
+    frames = [full] if len(full) else []
+    if need_split:
+        frames = []
+        s, e = pd.Timestamp(start), pd.Timestamp(end)
+        while s <= e:
+            t = min(e, s + pd.DateOffset(years=2) - pd.Timedelta(days=1))
+            part = _one(stock, code, s.strftime("%Y%m%d"), t.strftime("%Y%m%d"))
+            if len(part):
+                frames.append(part)
+            s = t + pd.Timedelta(days=1)
     if not frames:
         return None
     out = pd.concat(frames)
@@ -92,9 +105,16 @@ def main():
         return
     old = pd.read_csv(OUT, dtype={"code": str}, parse_dates=["date"]) if OUT.exists() else None
     codes = universe()
-    print(f"대상 {len(codes)}종목 · {'이어 받기' if a.update and old is not None else '전체'}")
-    rows, fail = [], 0
-    for i, code in enumerate(codes, 1):
+    rows, fail, done = [], 0, set()
+    if not a.update and PART.exists():                     # 지난번에 끊긴 전체 받기 이어서
+        prev = pd.read_csv(PART, dtype={"code": str}, parse_dates=["date"])
+        rows.append(prev)
+        done = set(prev.code.unique())
+    todo = [c for c in codes if c not in done]
+    print(f"대상 {len(codes)}종목 · {'이어 받기' if a.update and old is not None else '전체'}"
+          + (f" · 지난번 받은 {len(done)}종목 건너뜀" if done else ""), flush=True)
+    t0 = time.time()
+    for i, code in enumerate(todo, 1):
         start = START
         if a.update and old is not None:
             last = old.loc[old.code == code, "date"].max()
@@ -109,7 +129,11 @@ def main():
             if fail <= 5:
                 print(f"  {code} 실패: {type(e).__name__} {e}")
         if i % 25 == 0:
-            print(f"  {i}/{len(codes)}", flush=True)
+            el = time.time() - t0
+            print(f"  {i}/{len(todo)} · 남은 시간 약 {el / i * (len(todo) - i) / 60:.0f}분", flush=True)
+            if not a.update and rows:                      # 중간 저장
+                PART.parent.mkdir(parents=True, exist_ok=True)
+                pd.concat(rows, ignore_index=True).to_csv(PART, index=False, compression="gzip", float_format="%.4f")
     if not rows:
         sys.exit("받은 데이터가 없습니다.")
     new = pd.concat(rows, ignore_index=True)
@@ -117,6 +141,8 @@ def main():
     allr = allr.drop_duplicates(["date", "code"], keep="last").sort_values(["code", "date"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     allr.to_csv(OUT, index=False, compression="gzip", float_format="%.4f")
+    if PART.exists() and not a.update:
+        PART.unlink()
     print(f"저장: {OUT} · {len(allr):,}행 · {allr.code.nunique()}종목 · "
           f"{allr.date.min():%Y-%m-%d} ~ {allr.date.max():%Y-%m-%d} · 실패 {fail}")
 
