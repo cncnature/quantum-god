@@ -15,6 +15,10 @@
     ② 가장 좋았던 에피소드 하나를 빼도 에피소드 평균 초과 > 0
     ③ 앞 기간(~2020)과 뒤 기간(2021~) 각각 에피소드 평균 초과 > 0
     ④ 비용 0.35% 뺀 에피소드 평균 수익 > 0
+
+추가 점검 (2026-12-15 19:55, 상장폐지 편향 — 위 결과를 본 뒤 추가했으므로 '판정 변경'이 아닌 '점검'):
+  보유 20일 안에 시세가 끊긴 종목(상장폐지 등)은 원래 계산에서 빠짐 → 낙폭주에 유리한 편향 가능
+  ⓐ 마지막 종가로 청산  ⓑ 최악 가정 −100% 두 가지로 다시 계산. ⓐ 에서 평균 초과가 0 이하로 떨어지면 등록 보류
 """
 from __future__ import annotations
 
@@ -75,6 +79,13 @@ def main():
     for k in LEGS:
         conds[f"{features.KO.get(k, k)} 하위20%"] = R[k] <= 0.2
 
+    # 상장폐지 점검용: 20일 안에 시세가 끊긴 칸 → 마지막 종가 청산 / −100%
+    c = pd.DataFrame(p["close"], index=p.dates)
+    last_px = c.ffill().shift(-HOLD).to_numpy()
+    T = p.T
+    cut = ~np.isfinite(gross) & np.isfinite(lab.entry) & (lab.entry > 0) & (np.arange(T) <= T - HOLD - 1)[:, None] & elig
+    g_last = np.where(cut, last_px / lab.entry - 1, gross)
+    g_wipe = np.where(cut, -1.0, gross)
     fin = np.isfinite(gross) & elig
     bench = np.nanmean(np.where(fin, gross, np.nan), axis=1)
     is_bear = labels == "bear_vol"
@@ -120,6 +131,31 @@ def main():
                                  "net_by_cost": nets_c, "criteria": crit, "register": all(crit.values())}
 
     main_c = next(iter(conds))
+    # 상장폐지 점검 (묶음만)
+    stress = {}
+    m = conds[main_c] & elig
+    for nm, G in (("마지막 종가 청산", g_last), ("최악 −100%", g_wipe)):
+        ok = np.isfinite(G) & elig
+        Mx = m & ok
+        cn_ = Mx.sum(1)
+        dmx = np.where(cn_ > 0, np.where(Mx, G, 0).sum(1) / np.maximum(cn_, 1), np.nan)
+        bx = np.nanmean(np.where(ok, G, np.nan), axis=1)
+        exs = []
+        for a, b in eps:
+            dd = np.arange(a, b + 1)
+            dd = dd[is_bear[dd] & np.isfinite(dmx[dd]) & np.isfinite(bx[dd])]
+            if len(dd):
+                exs.append(float((dmx[dd] - bx[dd]).mean()))
+        stress[nm] = {"mean_excess": float(np.mean(exs)) if exs else None, "wins": int(sum(e > 0 for e in exs)), "n": len(exs)}
+    bear_rows = is_bear[:, None]
+    n_cut_sig = int((cut & m & bear_rows).sum())
+    n_sig = int((m & bear_rows & (np.isfinite(gross) | cut)).sum())
+    n_cut_all = int((cut & bear_rows).sum())
+    n_all = int((elig & bear_rows & (np.isfinite(gross) | cut)).sum())
+    stress["cut_share_signal"] = n_cut_sig / max(n_sig, 1)
+    stress["cut_share_universe"] = n_cut_all / max(n_all, 1)
+    stress["hold"] = stress["마지막 종가 청산"]["mean_excess"] is not None and stress["마지막 종가 청산"]["mean_excess"] <= 0
+    out["conditions"][main_c]["delist_check"] = stress
     print(f"{'에피소드':<25}{'급락일':>5}  " + "  ".join(f"{c[:10]:>10}" for c in conds))
     for i, (a, b) in enumerate(eps):
         cells = []
@@ -139,6 +175,12 @@ def main():
             for kk, vv in c["criteria"].items():
                 print(f"     {'✅' if vv else '❌'} {kk}")
             print(f"   → {'등록 기준 통과: 추적 장부에 사전 등록 진행' if c['register'] else '등록 기준 미달: 등록하지 않음'}")
+            st = c["delist_check"]
+            print(f"   [상장폐지 점검] 급락장 신호 중 20일 안에 시세 끊김 {st['cut_share_signal']:.2%} (유니버스 전체 {st['cut_share_universe']:.2%})")
+            for nm in ("마지막 종가 청산", "최악 −100%"):
+                x = st[nm]
+                print(f"     {nm}: 평균 초과 {f(x['mean_excess'])} · 이긴 에피소드 {x['wins']}/{x['n']}")
+            print(f"   → {'❗ 마지막 종가 청산에서 초과가 사라짐: 등록 보류' if st['hold'] else '상장폐지 편향으로 설명되지 않음'}")
     (CFG.state_dir / "crash_episodes.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     dump_json(out, CFG.docs_data / "crash_episodes.json")
     print("\n저장: state/crash_episodes.json, docs/data/crash_episodes.json")

@@ -9,7 +9,7 @@ from datetime import date
 
 import numpy as np
 
-from qgod import allocator, bridges, evolve, features, hyean, notify, pipeline, regime
+from qgod import allocator, bridges, crash_track, evolve, features, hyean, notify, pipeline, regime
 from qgod.arena import STATUS_KO, Arena
 from qgod.config import CFG
 from qgod.data import dump_json
@@ -103,6 +103,11 @@ def daily(panel=None, send=True, quiet=False):
     except Exception as e:
         H = None
         print("혜안 실패:", type(e).__name__, e)
+    try:                                                     # 급락장 낙폭주 묶음 — 전진 추적 (2026-12-15 등록)
+        CT = crash_track.run(p, R, labels, lab)
+    except Exception as e:
+        CT = None
+        print("급락장 추적 실패:", type(e).__name__, e)
     if not quiet:
         print(f"완료 · 자산 {equity:,.0f} · 주문 {len(orders)}건 · 생존 전략 {len(alive)} · {out['sec']}초")
     if send:
@@ -116,6 +121,10 @@ def daily(panel=None, send=True, quiet=False):
             lines.append("검증을 통과한 전략이 없어 현금으로 대기 중")
         if H:                                              # 혜안 상세 알림은 run_hyean.py (20:05·07:30) 가 따로 보낸다
             lines.append(f"🔭 혜안 카드 {len(H['cards'])}개 (상세는 20:05 저녁 판정에서)")
+        if CT and CT["today_signal"].get("picks"):
+            pk = CT["today_signal"]["picks"]
+            lines.append(f"🌊 급락장 낙폭주 묶음 {len(pk)}종목 (전진 추적 중 · 판정 {CT['verdict']}, 실전 매수 신호 아님): "
+                         + ", ".join(x["name"] for x in pk[:5]))
         notify.send("\n".join(lines))
     return out
 

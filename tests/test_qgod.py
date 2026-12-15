@@ -157,3 +157,31 @@ def test_mining_pit_universe_masks(tmp_path, monkeypatch):
     assert len(feats) >= 10                        # 커버리지 문턱 때문에 특징이 다 빠지면 안 됨 (2026-12-15 실제로 발생)
     k = feats[0]
     assert not np.isfinite(R[k][~in_uni]).any()
+
+
+def test_crash_track_forward(tmp_path, monkeypatch):
+    """급락장 추적: 급락장 날만 기록, 다음 날 시가 진입·20일 채점, 상장폐지는 마지막 종가로 (빼지 않음)."""
+    import qgod.crash_track as CT
+    from qgod import pipeline
+    p, F, R, labels, lab, feats = pipeline.build(None)
+    monkeypatch.setattr(CT, "DIR", tmp_path / "ct")
+    monkeypatch.setattr(CT, "REGISTERED", "1900-01-01")
+    monkeypatch.setattr(CT.CFG, "docs_data", tmp_path)
+    lb = labels.copy()
+    lb[:] = "bull_calm"
+    i = p.T - 30
+    # 직접 스냅샷: 급락장 마지막 날 기준 신호
+    lb2 = lb.copy(); lb2[-1] = "bear_vol"
+    s = CT.picks_today(p, R, lb2, lab)
+    assert s["picks"] and len(s["universe"]) > len(s["picks"])
+    lb2[-1] = "bull_calm"
+    assert CT.picks_today(p, R, lb2, lab)["picks"] == []
+    s["asof"] = str(p.dates[i].date())
+    CT.snapshot(s)
+    j = p.codes.index(s["picks"][0]["code"])
+    p["close"][i + 5:, j] = np.nan                     # 보유 중 상장폐지
+    r = CT.evaluate(p)
+    d = [x for x in r["days"] if x["asof"] == s["asof"]][0]
+    assert d["done"] and np.isfinite(d["excess"])
+    ret, done, el = CT._ret(p, i, j)
+    assert done and abs(ret - (p["close"][i + 4, j] / p["open"][i + 1, j] - 1)) < 1e-6
