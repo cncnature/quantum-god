@@ -63,11 +63,14 @@ def prep():
     d = mine_dir()
     d.mkdir(parents=True, exist_ok=True)
     if UNI == "pit":
-        import os
-        if not os.environ.get("KRX_ID"):
-            raise SystemExit("KRX_ID / KRX_PW 가 .env 에 없습니다 (그 당시 유니버스는 한국거래소 자료로 만듭니다).")
-        from pykrx import stock
         import pit_retest
+        try:
+            from pykrx import stock                     # 가져오는 순간 KRX 로그인을 시도함
+        except Exception as e:
+            stock = None
+            print(f"KRX 로그인 실패({type(e).__name__}) → 받아 둔 자료(data/pit)만으로 진행합니다", flush=True)
+            if not (pit_retest.PIT / "membership.csv.gz").exists():
+                raise SystemExit("받아 둔 시총 목록이 없습니다 — KRX 로그인이 될 때 다시 실행하세요.")
         p, in_uni, cur_mask = pit_retest.build_panel(stock)
         np.savez_compressed(d / "universe.npz", in_uni=in_uni, cur_mask=cur_mask)
     else:

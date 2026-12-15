@@ -53,6 +53,10 @@ def membership(stock) -> pd.DataFrame:
     months = pd.date_range(START, pd.Timestamp.now(), freq="ME")
     rows = [old] if len(old) else []
     todo = [m for m in months if m.strftime("%Y-%m") not in have]
+    if stock is None:                                   # KRX 로그인 실패 → 받아 둔 목록만
+        if todo:
+            print(f"  KRX 없이 진행: 최근 {len(todo)}개월 목록은 빠집니다", flush=True)
+        return old
     print(f"월말 시총 목록: {len(months)}개월 중 {len(todo)}개월 받기", flush=True)
     for i, m in enumerate(todo, 1):
         try:
@@ -120,7 +124,7 @@ def prices(stock, codes: list[str]) -> dict[str, pd.DataFrame]:
                 n_naver += 1 if len(df) else 0
             except Exception:
                 df = pd.DataFrame()
-            if df is None or len(df) < 60:                              # 상장폐지 → 한국거래소 원시 시세
+            if (df is None or len(df) < 60) and stock is not None:      # 상장폐지 → 한국거래소 원시 시세
                 frames = []
                 s, e = START, pd.Timestamp.now()
                 while s <= e:
@@ -160,7 +164,7 @@ def _names(stock, codes: list[str]) -> dict[str, str]:
     path = PIT / "names.csv"
     have = pd.read_csv(path, dtype=str, keep_default_na=False).set_index("code")["name"].to_dict() if path.exists() else {}
     for c in codes:
-        if c in have:
+        if c in have or stock is None:
             continue
         try:
             n = quiet(stock.get_market_ticker_name, c)
