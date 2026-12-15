@@ -120,8 +120,11 @@ def compute(p: Panel) -> dict[str, np.ndarray]:
         out["ichi_week"] = I["wk_above"].astype(float).where(I["score"].notna())
         S = hyean.stages(p, I)
         out["hyean"] = sum(S[k].astype(float) for k in ("s1", "s2", "s3", "s4")).where(I["score"].notna())
-        A = hyean.absorption(p)
-        out["absorb"], out["defend"] = A["absorb"], A["defend"]
+        try:                                # 선행 신호는 따로 — 실패해도 일목 유전자는 살린다
+            A = hyean.absorption(p)
+            out["absorb"], out["defend"] = A["absorb"], A["defend"]
+        except Exception as e:
+            print("  선행 신호 특징 실패:", type(e).__name__, e)
     except Exception as e:                  # 일목 계산 실패해도 나머지는 돌아가야 한다
         print("  일목 특징 실패:", type(e).__name__, e)
     res = {}

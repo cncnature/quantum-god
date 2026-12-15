@@ -121,3 +121,12 @@ def test_track_entry_is_next_open(tmp_path):
     assert abs(o["entry"] - float(p["open"][p.T - 9, j])) < 1e-6
     assert abs(o["ret"][1] - (float(p["close"][p.T - 9, j]) / o["entry"] - 1)) < 1e-6
     assert T._outcome(p, 0.0, str(p.dates[-1].date()), p.codes[j]) is None
+
+
+def test_ichimoku_and_lead_features_present():
+    """일목·혜안·선행 신호 유전자가 조용히 빠지면 안 된다 (pandas 버전 차이로 한 번 빠졌던 적 있음)."""
+    from qgod import features, pipeline
+    p, *_ = pipeline.build(None)
+    fx = features.compute(p)
+    for k in ("ichi_score", "ichi_cloud", "hyean", "absorb", "defend"):
+        assert k in fx and np.isfinite(fx[k]).mean() > 0.3, k

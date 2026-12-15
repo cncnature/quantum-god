@@ -118,7 +118,8 @@ def absorption(p: Panel) -> dict[str, pd.DataFrame]:
     down = (mret < 0).astype(float)
     hold = (l >= l.shift(1)).astype(float)
     n_down = down.rolling(10).sum()
-    defend = (hold.mul(down, axis=0).rolling(10).sum()).div(n_down, axis=0).where(n_down.values[:, None] >= 3)
+    enough = pd.DataFrame(np.repeat((n_down.to_numpy() >= 3)[:, None], c.shape[1], 1), index=c.index, columns=c.columns)
+    defend = (hold.mul(down, axis=0).rolling(10).sum()).div(n_down, axis=0).where(enough)
     return {"absorb": absorb, "defend": defend.where(r.notna())}
 
 

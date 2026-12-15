@@ -18,8 +18,8 @@ jobs:
           for s in H["studies"]:
               row = []
               for h in ("1", "3", "5", "10", "20"):
-                  b = s["by_hold"].get(h); bb = base["by_hold"].get(h)
+                  b = s["by_hold"].get(int(h)); bb = base["by_hold"].get(int(h))
                   row.append(f"{(b['mean']-bb['mean'])*100:+.2f}%/{b['win']*100:.0f}%/t{b['t']}" if b else "-")
-              sp = (s["by_hold"].get("5") or {}).get("split")
+              sp = (s["by_hold"].get(5) or {}).get("split")
               print("ROW", s["label"], s.get("events"), *row, sp)
           P
