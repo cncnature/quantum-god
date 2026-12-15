@@ -24,11 +24,15 @@ from pathlib import Path
 
 APP = Path(r"C:\kr-stock-server\app.py")
 MARK = "def _qg_hyean_watch("
+V2 = "patch_hyean_watch v2"
+HEAD = "# ★ quantum-god patch_hyean_watch"
 
 HELPER = r'''
-# ★ quantum-god patch_hyean_watch: 혜안 카드 종목 장중 감시 (micro_features 에 쌓이도록)
+# ★ quantum-god patch_hyean_watch v2: 혜안 카드 종목 장중 감시 (micro_features 에 쌓이도록)
 # ★ quantum-god block-begin hyean
-_QG_HYEAN_CACHE = {"mtime": 0.0, "codes": []}
+#   v2: 서버 풀·시세관리자에 없는 종목은 (1) 네이버 실시간 시세로 체결강도 추정 힌트를 주고
+#       (2) _pfs_snapshot 의 가격 확인에서 빠지므로 5분마다 직접 micro_features 에 저장한다.
+_QG_HYEAN_CACHE = {"mtime": 0.0, "codes": [], "names": {}}
 _QG_HYEAN_LOGGED = {}
 
 
@@ -39,15 +43,38 @@ def _qg_hyean_codes():
         if mt != _QG_HYEAN_CACHE["mtime"]:
             with open(p, encoding="utf-8") as f_:
                 js = json.load(f_)
-            codes = [str(c.get("code", "")).zfill(6) for c in js.get("cards", []) if c.get("code")]
-            _QG_HYEAN_CACHE.update(mtime=mt, codes=list(dict.fromkeys(codes))[:20])
+            cards = [c for c in js.get("cards", []) if c.get("code")]
+            codes = [str(c["code"]).zfill(6) for c in cards]
+            _QG_HYEAN_CACHE.update(mtime=mt, codes=list(dict.fromkeys(codes))[:20],
+                                   names={str(c["code"]).zfill(6): c.get("name", "") for c in cards})
     except Exception as e:
-        log.debug(f"[qg-hyean] 카드 읽기 실패: {e}")
+        log.info(f"[qg-hyean] 카드 읽기 실패: {e}")
     return _QG_HYEAN_CACHE["codes"]
 
 
+def _qg_naver_quotes(codes):
+    out = {}
+    try:
+        import requests as _rq
+        r = _rq.get("https://polling.finance.naver.com/api/realtime/domestic/stock/" + ",".join(codes),
+                    timeout=5, headers={"User-Agent": "Mozilla/5.0"})
+        for d in (r.json().get("datas") or []):
+            def _n(k):
+                try:
+                    return float(str(d.get(k, "")).replace(",", ""))
+                except Exception:
+                    return None
+            out[d.get("itemCode")] = {"price": _n("closePriceRaw") or _n("closePrice"),
+                                      "chg_rate": _n("fluctuationsRatioRaw") or _n("fluctuationsRatio"),
+                                      "volume": _n("accumulatedTradingVolumeRaw") or _n("accumulatedTradingVolume"),
+                                      "name": d.get("stockName", "")}
+    except Exception as e:
+        log.info(f"[qg-hyean] 네이버 시세 실패: {e}")
+    return out
+
+
 def _qg_hyean_watch():
-    """평일 09:00~15:30 매분: 혜안 카드 종목 체결강도·호가 기록 (기존 조회 함수 재사용)."""
+    # 평일 09:00~15:30 매분: 혜안 카드 종목 체결강도·호가 기록, 서버가 저장 못 하는 종목은 5분마다 직접 저장
     now = datetime.now()
     if now.weekday() >= 5:
         return
@@ -55,29 +82,72 @@ def _qg_hyean_watch():
     if not (9 * 60 <= t <= 15 * 60 + 30):
         return
     codes = _qg_hyean_codes()
+    day = now.strftime("%Y-%m-%d")
     if not codes:
-        day0 = now.strftime("%Y-%m-%d")
-        if not _QG_HYEAN_LOGGED.get("empty" + day0):
-            _QG_HYEAN_LOGGED["empty" + day0] = True
+        if not _QG_HYEAN_LOGGED.get("empty" + day):
+            _QG_HYEAN_LOGGED["empty" + day] = True
             log.info("[qg-hyean] 혜안 카드 종목을 못 읽음 — QG_HYEAN_JSON 경로 확인")
         return
-    ok = 0
+    nq = _qg_naver_quotes(codes)
+    diag, direct = [], []
     for code in codes:
+        q = nq.get(code) or {}
+        s, obi, mp = 0.0, None, 0
         try:
-            es = _fetch_execution_strength(code) or {}
+            hint = {"code": code, "price": q.get("price"), "chg_rate": q.get("chg_rate"),
+                    "volume": q.get("volume"), "name": q.get("name")} if q.get("price") else None
+            try:
+                es = _fetch_execution_strength(code, stock_hint=hint) or {}
+            except TypeError:
+                es = _fetch_execution_strength(code) or {}
             s = float(es.get("strength", 0) or 0)
             if s > 0:
                 _micro_record_strength(code, s)
-                ok += 1
             ob = _fetch_kiwoom_orderbook(code) or _kis_fetch_orderbook(code) or _kis_orderbook_fallback(code)
             if ob:
-                _micro_record_obi(code, ob.get("obi_norm", 0))
+                obi = float(ob.get("obi_norm", 0) or 0)
+                _micro_record_obi(code, obi)
+            try:
+                mp = float((_mgr_price(code, "KR") or {}).get("price", 0) or 0)
+            except Exception:
+                mp = 0
         except Exception as e:
-            log.debug(f"[qg-hyean] {code}: {e}")
-    day = now.strftime("%Y-%m-%d")
-    if not _QG_HYEAN_LOGGED.get(day) and codes:
-        _QG_HYEAN_LOGGED[day] = True
-        log.info(f"[qg-hyean] 혜안 카드 {len(codes)}종목 장중 감시 시작 (체결강도 조회 성공 {ok})")
+            log.info(f"[qg-hyean] {code}: {e}")
+        diag.append(f"{code} 강도 {s:.0f} 호가 {'O' if obi is not None else 'X'} 서버가격 {'O' if mp > 0 else 'X'}")
+        if mp <= 0 or s <= 0:
+            direct.append((code, s, obi, q))
+    # 서버 저장(_pfs_snapshot)에서 빠지는 종목: 5분마다 직접 저장 (가격은 네이버 실시간)
+    if direct and now.minute % 5 == 2:
+        try:
+            import sqlite3
+            _pfs_init()
+            conn = sqlite3.connect(_PFS_DB)
+            ts = time.time()
+            n = 0
+            for code, s, obi, q in direct:
+                if not q.get("price"):
+                    continue
+                vz = None
+                try:
+                    vz = _pfs_vol_z(code, {"acc_volume": q.get("volume")}, now)
+                except Exception:
+                    pass
+                conn.execute("INSERT OR REPLACE INTO features (obs_time, obs_date, code, name, strength, ofi, vol_z, "
+                             "strength_signal, price_at_obs, change_rate, labeled) VALUES (?,?,?,?,?,?,?,?,?,?,0)",
+                             (ts, day, code, q.get("name") or _QG_HYEAN_CACHE["names"].get(code, ""),
+                              s if s > 0 else None, obi, vz, "QG_DIRECT", q["price"], q.get("chg_rate") or 0))
+                n += 1
+            conn.commit()
+            conn.close()
+            if n and not _QG_HYEAN_LOGGED.get("direct" + day):
+                _QG_HYEAN_LOGGED["direct" + day] = True
+                log.info(f"[qg-hyean] 서버 저장에서 빠지는 {n}종목 직접 저장 시작 (strength_signal=QG_DIRECT)")
+        except Exception as e:
+            log.info(f"[qg-hyean] 직접 저장 실패: {e}")
+    k = "diag" + day + str(now.hour) + str(now.minute // 30)
+    if not _QG_HYEAN_LOGGED.get(k):
+        _QG_HYEAN_LOGGED[k] = True
+        log.info(f"[qg-hyean] 혜안 {len(codes)}종목 감시 · " + " | ".join(diag))
 
 '''
 
@@ -104,8 +174,15 @@ def main():
     a = ap.parse_args()
     app = Path(a.app)
     src = app.read_text(encoding="utf-8")
-    if MARK in src:
-        print("이미 적용돼 있습니다. 할 일 없음.")
+    if V2 in src:
+        print("이미 v2 가 적용돼 있습니다. 할 일 없음.")
+        return
+    if MARK in src and HEAD in src:                   # v1 → v2: 혜안 블록만 교체
+        a0 = src.index(HEAD)
+        a1 = src.index("def _pfs_snapshot(", a0)
+        out = src[:a0] + HELPER.lstrip("\n") + "\n" + src[a1:]
+        print("v1 → v2 업그레이드: 서버 풀에 없는 종목도 네이버 시세로 체결강도 힌트 + 서버 저장에서 빠지면 5분마다 직접 저장")
+        _write(app, out, a.apply)
         return
     REG = "_qg_hyean_watch, trigger="
     if REG in src:                                   # 복구: 등록 줄은 있는데 함수가 지워진 상태 (volz v2 업그레이드 부작용)
@@ -114,7 +191,7 @@ def main():
         print("복구: 스케줄 등록은 남아 있고 _qg_hyean_watch 함수만 없어진 상태 → 함수를 다시 넣습니다 (등록 줄은 그대로)")
         _write(app, out, a.apply)
         return
-    for fn in ("_fetch_execution_strength", "_fetch_kiwoom_orderbook", "_kis_fetch_orderbook",
+    for fn in ("_pfs_init", "_PFS_DB", "_mgr_price", "_fetch_execution_strength", "_fetch_kiwoom_orderbook", "_kis_fetch_orderbook",
                "_kis_orderbook_fallback", "_micro_record_strength", "_micro_record_obi", "def _pfs_snapshot("):
         if fn not in src:
             sys.exit(f"'{fn}' 를 찾지 못했습니다 — 서버 버전이 달라 수정하지 않았습니다.")
