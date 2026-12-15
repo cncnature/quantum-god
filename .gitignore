@@ -8,3 +8,4 @@ state/live_armed.json
 logs/
 state/pc_daily.log
 data/mine/
+data/pit/
