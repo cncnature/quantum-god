@@ -37,6 +37,8 @@ CATALOG: dict[str, tuple[str, str]] = {
     "ichi_future": ("앞쪽 구름 선행1/선행2 − 1 (양운 정도)", "일목균형표 선행스팬"),
     "ichi_week": ("주봉 구름 위 여부", "다중 시간대 확인"),
     "hyean": ("혜안 깔때기 통과 단계 수 (수급·응축·일목·점화)", "본 시스템 혜안 엔진"),
+    "absorb": ("최근 10일 중 '거래량 1.2배↑ + 등락 ±1% 이내' 흡수일 비율", "Collin-Dufresne & Fos (2015) JF — 정보거래자는 유동성 좋은 날 지정가로 조용히 매집"),
+    "defend": ("최근 10일 시장 하락일 중 전일 저가를 지킨 비율", "매집 구간 하방 방어 (2026-12-15 사전 등록)"),
     # 외부 연동(실시간만 존재 — '전방 전용 유전자', forward.py 에서 표본을 쌓은 뒤 법정에 오른다)
     "ext_atd":     ("AI Trade Desk 오늘 후보 여부", "cncnature/ai-trade-desk"),
     "ext_filter8": ("단타의 신 8중 필터 점수", "신 시리즈 :5000"),
@@ -63,7 +65,7 @@ KO: dict[str, str] = {
     "ext_scout": "차트 스카우트 점수", "ext_export": "수출 호조 업종", "ext_divrun": "배당락 직전",
     "ext_insider": "임원·대주주 매수 공시", "ext_buyback": "자사주 매입 공시",
     "ichi_score": "일목 판정 점수", "ichi_cloud": "구름 위 거리", "ichi_tk": "전환선 우위", "ichi_future": "앞쪽 양운",
-    "ichi_week": "주봉 구름 위", "hyean": "혜안 단계 수",
+    "ichi_week": "주봉 구름 위", "hyean": "혜안 단계 수", "absorb": "조용한 흡수일", "defend": "하락장 저가 방어",
     "ext_godshand": "신의 손 점수", "ext_ofi": "장중 주문흐름", "ext_strength": "장중 체결강도",
 }
 
@@ -117,7 +119,9 @@ def compute(p: Panel) -> dict[str, np.ndarray]:
         out["ichi_future"] = I["a_raw"] / I["b_raw"] - 1
         out["ichi_week"] = I["wk_above"].astype(float).where(I["score"].notna())
         S = hyean.stages(p, I)
-        out["hyean"] = sum(S[k].astype(float) for k in S).where(I["score"].notna())
+        out["hyean"] = sum(S[k].astype(float) for k in ("s1", "s2", "s3", "s4")).where(I["score"].notna())
+        A = hyean.absorption(p)
+        out["absorb"], out["defend"] = A["absorb"], A["defend"]
     except Exception as e:                  # 일목 계산 실패해도 나머지는 돌아가야 한다
         print("  일목 특징 실패:", type(e).__name__, e)
     res = {}

@@ -101,11 +101,40 @@ def stages(p: Panel, I: dict) -> dict[str, pd.DataFrame]:
             "_loc": ((c - l) / rng >= 0.6).fillna(False), "_ret": ret_ok.fillna(False)}
 
 
+# ── 선행 신호: 조용한 흡수 (2026-12-15 사전 등록) ─────────────────────────────
+# 근거: 정보거래자는 유동성 좋은 날 지정가로 매집해 가격 충격을 숨긴다 (Collin-Dufresne & Fos 2015 JF).
+#       → 거래량은 늘었는데 가격은 거의 안 움직인 날이 반복되고, 시장이 빠지는 날에도 저가를 지킨다.
+ABSORB_REGISTERED = "2026-12-15"
+
+
+def absorption(p: Panel) -> dict[str, pd.DataFrame]:
+    df = lambda k: pd.DataFrame(p[k], index=p.dates)
+    c, l, v = df("close"), df("low"), df("volume")
+    r = c.pct_change(fill_method=None)
+    quiet = ((v >= v.rolling(20).mean() * 1.2) & (r.abs() <= 0.01)).astype(float)
+    absorb = quiet.rolling(10).mean().where(r.notna())
+    stk = stock_mask(p)
+    mret = r.loc[:, stk].clip(-0.3, 0.3).mean(axis=1)
+    down = (mret < 0).astype(float)
+    hold = (l >= l.shift(1)).astype(float)
+    n_down = down.rolling(10).sum()
+    defend = (hold.mul(down, axis=0).rolling(10).sum()).div(n_down, axis=0).where(n_down.values[:, None] >= 3)
+    return {"absorb": absorb, "defend": defend.where(r.notna())}
+
+
 # ── 판정 점수 (100점) ───────────────────────────────────────────────────────────
 # 배점은 결과를 보고 맞춘 값이 아니라 4단계 구조를 그대로 옮긴 설계값이다 (확률이 아님).
 # 점수대별 과거 실측은 run() 의 score_studies 로 함께 보고한다.
 PARTS = (("supply", "수급 매집", 25), ("tight", "에너지 응축", 20), ("ichi", "일목 구조", 30), ("fire", "점화", 25))
 GRADES = ((85, "S", "매우 강함"), (70, "A", "강함"), (55, "B", "보통"), (40, "C", "약함"), (0, "D", "미흡"))
+
+
+def _f(x):
+    try:
+        x = float(x)
+        return round(x, 3) if np.isfinite(x) else None
+    except Exception:
+        return None
 
 
 def grade_of(total: float) -> tuple[str, str]:
@@ -220,6 +249,15 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
                event_study(lab, s4 & elig, "④ 점화 단독", elig),
                event_study(lab, blog, "블로그 체크리스트 4개 충족", elig),
                event_study(lab, ichi_strong, "일목 강한 상승 (8점↑·주봉 구름 위)", elig)]
+    try:                                                    # 선행 신호 (사전 등록 2026-12-15) — 12년 실측 + 이후 추적
+        A = absorption(p)
+        ab, dfd = A["absorb"].to_numpy(), A["defend"].to_numpy()
+        studies += [event_study(lab, (ab >= 0.3) & elig, "선행: 조용한 흡수 (10일 중 3일↑)", elig),
+                    event_study(lab, (dfd >= 0.7) & elig, "선행: 하락장 저가 방어 (70%↑)", elig),
+                    event_study(lab, (ab >= 0.3) & (dfd >= 0.7) & elig, "선행: 흡수 + 저가 방어", elig)]
+    except Exception as e:
+        print("선행 신호 실패:", type(e).__name__, e)
+        A = None
     tot = P["total"].to_numpy()
     BINS = [(85, 101), (70, 85), (55, 70), (40, 55), (0, 40)]
     score_studies = []
@@ -266,6 +304,8 @@ def run(p: Panel, lab: Lab, names_veto: dict | None = None, n_cards: int = 12) -
                 "rsi": round(float(I["rsi"].iloc[t, j]), 1), "adx": round(float(I["adx"].iloc[t, j]), 1),
                 "base": st_final if kind == "final" else st_watch,
                 "pts": card_points(P, I, t, j, bool(mkt_row[j]), p.market[j]),
+                "absorb": _f(A["absorb"].iloc[t, j]) if A else None,
+                "defend": _f(A["defend"].iloc[t, j]) if A else None,
                 "chart": ichimoku.chart_payload(p, I, j)}
 
     cards = [card(j, "final") for j in finals[:n_cards]] + [card(j, "watch") for j in watch[:max(0, n_cards - len(finals))]]

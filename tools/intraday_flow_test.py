@@ -40,7 +40,9 @@ DB = os.environ.get("QG_MICRO_DB", r"C:\kr-stock-server\micro_features.db")
 T_START, T_ENTRY_END, T_EXIT = 9 * 3600 + 5 * 60, 14 * 3600, 15 * 3600 + 15 * 60     # 한국 시각, 하루 중 초
 BRACKETS = ((0.02, 0.015), (0.02, 0.02), (0.03, 0.02))
 RULES = ("R0", "R1", "R2", "R3")
-REGISTERED = {"R3": "2026-12-14"}     # 규칙을 정한 날 — 이후 데이터만 '판정용'
+REGISTERED = {"R3": "2026-12-14", "R2": "2026-12-15"}   # 규칙을 정한 날 — 이후 데이터만 '판정용'
+#  R2 는 vol_z 가 2026-12-15 09:35 부터 실제 값으로 저장돼 이 날을 등록일로 다시 잡음 (그 전은 전부 0 이라 검증 불가)
+ABSORB_REG = "2026-12-15"             # 장중 흡수 신호 등록일
 DIP = 0.015
 
 
@@ -149,6 +151,7 @@ def main():
     print(f"거래량 이상치(vol_z) 점검 · 최근 20일 {vz[0]:,}행: 빈 값 {vz[1] or 0:,} · 0 {vz[2] or 0:,} · |값|≥1 {vz[3] or 0:,} · 최대 {vz[4]}")
     print(f"장중 관측 {dates[0]} ~ {dates[-1]} · {len(dates)}일 · 왕복 비용 {cost:.2%}")
     res: dict[str, dict[str, list]] = {}
+    absorb_rows: list = []
     cover = {g: 0 for g in sigs}
     for n, d in enumerate(dates, 1):
         df = pd.read_sql_query("select obs_time, code, price_at_obs, strength, ofi, vol_z from features "
@@ -159,6 +162,14 @@ def main():
         df["sec"] = kst_sec(df["obs_time"])
         df = df[(df["sec"] >= 9 * 3600) & (df["sec"] <= 15 * 3600 + 20 * 60)]
         by = dict(tuple(df.groupby("code")))
+        for code, g in by.items():                       # 장중 흡수: 주문흐름 매수 우위 비율↑ + 하루 가격 폭↓
+            px = g["price_at_obs"].to_numpy(float)
+            of = g["ofi"].to_numpy(float)
+            ok = np.isfinite(px) & (px > 0) & np.isfinite(of)
+            if ok.sum() >= 20:
+                share = float((of[ok] > 0).mean())
+                rng = float(px[ok].max() / px[ok].min() - 1)
+                absorb_rows.append((d, code, share, rng, share >= 0.6 and rng <= 0.025))
         groups = {"비교군: 같은 날 DB 전체 종목": set(by)}
         for g in sigs:
             cs = sigs[g].get(d, set()) & set(by)
@@ -174,7 +185,34 @@ def main():
                             res.setdefault(g, {}).setdefault(f"{rule} +{tg:.0%}/-{st:.1%}", []).append((d, *out))
         if n % 20 == 0:
             print(f"  {n}/{len(dates)}일 처리")
-    report = {"db": DB, "period": [dates[0], dates[-1]], "days": len(dates), "cost": cost, "coverage": cover,
+    # 장중 흡수 → 다음 날 (시가 진입, 종가 청산, 비용 뺌) — 같은 날 다른 종목과 비교
+    idx = {str(x.date()): i for i, x in enumerate(p.dates)}
+    cix = {c_: j for j, c_ in enumerate(p.codes)}
+    ab = []
+    for d, code, share, rng, flag in absorb_rows:
+        i, j = idx.get(d), cix.get(code)
+        if i is None or j is None or i + 1 >= p.T:
+            continue
+        o1, c1 = p["open"][i + 1, j], p["close"][i + 1, j]
+        if np.isfinite(o1) and o1 > 0 and np.isfinite(c1):
+            ab.append((d, flag, float(c1 / o1 - 1 - cost)))
+    absorb = {"registered": ABSORB_REG, "rule": "그날 관측 중 주문흐름 매수 우위 60%↑ + 하루 가격 폭 2.5%↓ (관측 20회↑)"}
+    if ab:
+        A = pd.DataFrame(ab, columns=["d", "flag", "ret"])
+        for part, sub in (("all", A), ("after", A[A["d"] > ABSORB_REG]), ("before", A[A["d"] <= ABSORB_REG])):
+            g = sub.groupby(["d", "flag"])["ret"].mean().unstack()
+            if True in g and False in g:
+                diff = (g[True] - g[False]).dropna().to_numpy()
+                t_ = stats.tstat_nw(diff, 1) if len(diff) >= 10 else None
+                absorb[part] = {"n_signal": int(sub["flag"].sum()), "days": int(len(diff)),
+                                "signal_mean": float(sub[sub.flag]["ret"].mean()), "other_mean": float(sub[~sub.flag]["ret"].mean()),
+                                "diff": float(diff.mean()) if len(diff) else None, "t": round(t_, 2) if t_ is not None else None}
+    print("\n[장중 흡수 → 다음 날 시가→종가]  " + absorb["rule"])
+    for part, nm in (("all", "전체(참고)"), ("after", f"등록({ABSORB_REG}) 이후 판정용")):
+        x = absorb.get(part)
+        print(f"  {nm}: " + (f"신호 {x['n_signal']}건 {x['signal_mean']:+.2%} vs 나머지 {x['other_mean']:+.2%} · 차이 {x['diff']:+.2%} t {x['t']} ({x['days']}일)"
+                              if x else "아직 없음"))
+    report = {"db": DB, "absorb": absorb, "period": [dates[0], dates[-1]], "days": len(dates), "cost": cost, "coverage": cover,
               "vol_z": vz_diag, "registered": REGISTERED,
               "rules": {"R0": "시가(첫 관측) 진입", "R1": "체결강도≥120 상승 + 주문흐름>0 + 시가 위 (09:05~14:00 첫 순간)",
                         "R2": "R1 + 거래량 급증(vol_z≥1)",

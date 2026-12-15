@@ -40,7 +40,7 @@ def snapshot(H: dict):
                      "minus": [m["why"] for m in pt.get("minus", [])],
                      "venue": c.get("venue"), "nxt": (c.get("nxt") or {}).get("chg"),
                      "rsi": c.get("rsi"), "sigma5": fc.get("sigma"), "stages": c.get("stages"),
-                     "ichi": c.get("score")})
+                     "ichi": c.get("score"), "absorb": c.get("absorb"), "defend": c.get("defend")})
     (DIR / f"{H['asof']}.json").write_text(json.dumps({"asof": H["asof"], "cards": keep}, ensure_ascii=False, indent=1),
                                            encoding="utf-8")
 
@@ -94,6 +94,9 @@ CONDITIONS = [
     ("RSI 60 미만", lambda c: (c.get("rsi") or 100) < 60),
     ("변동폭 큼 (5일 ±8%↑)", lambda c: (c.get("sigma5") or 0) >= 0.08),
     ("변동폭 작음 (5일 ±5%↓)", lambda c: 0 < (c.get("sigma5") or 0) <= 0.05),
+    # 선행 신호 (2026-12-15 사전 등록)
+    ("선행: 조용한 흡수 (10일 중 3일↑)", lambda c: (c.get("absorb") or 0) >= 0.3),
+    ("선행: 하락장 저가 방어 (70%↑)", lambda c: (c.get("defend") or 0) >= 0.7),
 ]
 
 

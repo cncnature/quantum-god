@@ -156,6 +156,46 @@ pytest -q                   # 시험 7종
 
 로컬 서버 응답은 `[{code, score}]` 또는 `{items|results|picks: [...]}` 형태를 자동 인식합니다. **엔드포인트 경로는 추정값**이므로 서버 PC 의 `.env` 에서 실제 경로로 바꾸세요.
 
+## 6-1. 혜안 · 차트 판정 (짧은 타이밍 후보 찾기)
+
+장 마감 뒤 "곧 오를 확률이 있는 자리"를 4단계 깔때기로 좁히고, 종목마다 차트 판정 카드를 만듭니다.
+**참고 추천**이며, 자동매매는 아래 통계 법정을 통과한 전략만 삽니다.
+
+| 단계 | 조건 (요약) |
+|---|---|
+| ① 수급 매집 | 외국인·기관 5일·20일 순매수, 외국인 보유율 증가, 외국인 연속 순매수, 가격 정체 속 OBV 상승 중 2표↑ |
+| ② 에너지 응축 | 볼린저 폭 120일 하위 25% 또는 ATR 수축 + 60일 고점의 93% 이상 |
+| ③ 일목 구조 | 일목 9개 체크 중 6개↑ + 구름 위 (`qgod/ichimoku.py`) |
+| ④ 점화 | 20일 고점 돌파 + 거래량 1.5배 + 고가권 마감 + 상승률 2~15% |
+
+- **판정 점수 100점**: 수급 25 · 응축 20 · 일목 30 · 점화 25, 감점(RSI 과열, 소속 지수(코스피/코스닥)가 구름 아래, 넥스트 장후 ±). S 85↑ · A 70↑ · B 55↑ · C 40↑ · D. 조건 충족도이며 확률이 아님.
+- **1~5일 예상 수익**: 과거 같은 점수대의 중앙값(비용 뺀) + 종목 60일 변동성 ±1σ. 방향 예측이 아니라 '흔들림 지도'.
+- **프/본 배지**: 넥스트 거래대상(프리마켓 가능) 여부를 네이버 실시간 응답으로 매번 확인. 넥스트 장후 등락(정규장 종가 대비)·경고.
+- **과거 실측** (`hyean.json` 의 `studies`·`score_studies`): 12년 사건연구, 날짜 묶음 NW t, 설계(~2022)/확인(2023~) 분리.
+  2026-12-14 기준 어떤 단계·점수대도 비용 뺀 뒤 '아무 종목'을 확실히 이기지 못함 — 대시보드 상단 배너에 자동 표시.
+- **선행 신호 (2026-12-15 사전 등록)**: 조용한 흡수(거래량↑·가격 정체일 비율), 하락장 저가 방어, 장중 흡수(주문흐름 매수 우위 + 가격 폭 작음).
+  근거: Collin-Dufresne & Fos (2015, JF) — 정보거래자는 유동성 좋은 때 지정가로 매집해 가격 충격을 숨긴다. 판정은 등록일 이후 데이터로만.
+
+### 실행 일정 (서버 PC 작업 스케줄러, `pc/install_task.ps1`)
+
+| 시각 (평일) | 작업 | 내용 |
+|---|---|---|
+| 07:30 | `run_hyean.py --mode morning` | 밤사이 공시 거부권 재확인, 바뀐 점만 텔레그램 |
+| 16:45 | `run_daily.py` | 모의매매·전략 감시 (혜안 알림은 요약 한 줄) |
+| 20:05 | `run_hyean.py --mode evening` | 혜안 본 판정 + 넥스트 장후 시세 + **추적 장부 기록·채점** |
+| 금 20:05 | `tools/intraday_flow_test.py` | 장중 진입 규칙(R0 시가·R1 체결강도·R2 거래량 급증·R3 눌림)·장중 흡수 재검증 |
+
+### 추천 추적 장부 (`qgod/hyean_track.py`)
+
+매일 저녁 카드(점화·대기·근접)를 `state/hyean_track/날짜.json` 에 고정 기록 → 다음 날 시가 진입 기준 1~5일 성적 채점.
+미리 정한 조건 21개만 시험, 날짜 묶음 t + BH-FDR 10%, **60거래일 이상 · t ≥ 2.8 일 때만 '유력'**.
+
+### 단타의 신 서버 패치 (`tools/server_patches/`, 백업 → 문법 검사 → 실패 시 자동 복구)
+
+- `patch_pfs_volz.py` — 장중 DB 거래량 이상치가 상수 0 으로 저장되던 문제 수정 (누적거래량은 네이버 실시간에서, 시간대 보정 z)
+- `patch_hyean_watch.py` — 혜안 카드 종목을 평일 09:00~15:30 매분 감시해 `micro_features.db` 에 쌓음 (서버 풀 밖 종목은 직접 저장)
+- 점검: `python tools\check_micro_today.py`
+
 ## 7. 보강하면 더 강해지는 자료
 
 1. **가격 이력 10년 이상** — 네이버 1,500일로는 법정 검정력이 모자라 진짜 신호도 기각될 수 있음(가상시장 실측). KRX 정보데이터시스템/pykrx 로 2,500일+ 권장
@@ -163,7 +203,9 @@ pytest -q                   # 시험 7종
 3. **신 시리즈 3개 서버의 실제 API 경로·응답 예시** (`/api/...` JSON 1개씩)
 4. **단타의 신 RVFE/PFS 스냅샷**(`rvfe_snapshots.json`, `micro_features.db`) — 장중 특징을 전방 유전자로 편입 가능
 5. **DART 내부자 매수 금액 파싱** — kr-dividend-calendar 파서를 재사용하면 "5억 이상"(20일 AR +4.1%) 조건으로 정밀화
-6. **KOSPI/KOSDAQ 지수 일봉** — 벤치마크를 동일가중에서 실제 지수로
+6. **KOSPI/KOSDAQ 지수 일봉** — 혜안 시장 구름은 반영 완료(2026-12-15), 벤치마크는 아직 동일가중
+7. **대차잔고·공매도 잔고 이력** — KRX 정보데이터시스템(로그인 필요) 또는 KIS 공매도 일별추이로 과거분 백필 가능
+8. **거래원(외국계 창구) 이력** — 기간 조회는 키움 REST(ka10078)만 지원, KIS 는 당일분만
 
 ## 8. 참고 문헌
 
@@ -173,6 +215,10 @@ pytest -q                   # 시험 7종
 - Newey, W., West, K. (1987). A Simple Positive Semi-Definite HAC Covariance Matrix. *Econometrica* 55(3).
 - Page, E. (1954). Continuous Inspection Schemes. *Biometrika* 41.
 - Thompson, W. (1933). On the Likelihood that One Unknown Probability Exceeds Another. *Biometrika* 25.
+- Collin-Dufresne, P., Fos, V. (2015). Do Prices Reveal the Presence of Informed Trading? *J. Finance* 70(4).
+- Ahern, K. (2020). Do Proxies for Informed Trading Measure Informed Trading? Evidence from Illegal Insider Trades. *Rev. Asset Pricing Studies*.
+- Barclay, M., Warner, J. (1993). Stealth Trading and Volatility. *J. Financial Economics* 34.
+- Hosoda, G. (1969). 일목균형표.
 - Kelly, J. (1956). A New Interpretation of Information Rate. *Bell System Technical Journal* 35.
 - Tang, Z. et al. (2025). AlphaAgent: LLM-Driven Alpha Mining with Regularized Exploration to Counteract Alpha Decay. arXiv:2502.16789.
 - Han, J. et al. (2026). QuantaAlpha: An Evolutionary Framework for LLM-Driven Alpha Mining. arXiv:2602.07085.
