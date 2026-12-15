@@ -32,7 +32,7 @@ from qgod.config import CFG  # noqa: E402  (.env 를 읽어 KRX_ID/KRX_PW 를 �
 
 OUT = ROOT / "data" / "short" / "short.csv.gz"
 START = "20160630"          # 공매도 잔고 공시 시작 무렵
-PAUSE = 0.15                # 요청 사이 쉬는 시간 (초)
+PAUSE = 0.25                # 요청 사이 쉬는 시간 (초)
 PART = OUT.parent / "_partial.csv.gz"   # 중간 저장 — 끊겨도 받은 종목은 건너뛰고 이어 받음
 
 
@@ -44,33 +44,47 @@ def universe() -> list[str]:
     return [c for c, _, _ in NaverSource().universe(CFG.top_n)]
 
 
+# 공매도가 허용됐던 구간만 조회 (금지 기간은 어차피 비어 있음)
+#   2020-03-16 ~ 2021-05-02 전면 금지, 2023-11-06 ~ 2025-03-30 전면 금지
+#   (2021-05 ~ 2023-11 은 코스피200·코스닥150 만 허용 — 나머지 종목은 빈 값으로 옴)
+WINDOWS = (("20160630", "20200313"), ("20210503", "20231103"), ("20250331", None))
+CHUNK_YEARS = 2              # 한국거래소가 긴 기간 한 번 조회를 거절함('output' 오류) → 2년씩
+_FAILS = {"n": 0}
+
+
 def _one(stock, code: str, a: str, b: str) -> pd.DataFrame:
-    """한 구간 조회 (잔고 비중 + 거래 비중). 자료 없는 종목은 빈 표."""
+    """한 구간 조회 (잔고 비중 + 거래 비중). 자료 없는 종목은 빈 표. pykrx 의 오류 출력은 숨긴다."""
+    import contextlib
+    import io
     df = pd.DataFrame(index=pd.DatetimeIndex([]))
+    got = False
     for fn, col in ((stock.get_shorting_balance_by_date, "short_bal_pct"),
                     (stock.get_shorting_volume_by_date, "short_vol_pct")):
+        x = None
         try:
-            x = fn(a, b, code)
-        except (KeyError, ValueError, IndexError):        # 거래소가 빈 응답을 주면 pykrx 가 KeyError — 자료 없음으로 처리
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                x = fn(a, b, code)
+        except (KeyError, ValueError, IndexError):        # 빈 응답 → 자료 없음
             x = None
         time.sleep(PAUSE)
         if x is not None and len(x) and "비중" in x:
             df = df.join(x[["비중"]].rename(columns={"비중": col}), how="outer")
+            got = True
+    _FAILS["n"] = 0 if got else _FAILS["n"] + 1
+    if _FAILS["n"] and _FAILS["n"] % 20 == 0:             # 연속으로 빈 응답 → 거래소가 막는 중일 수 있으니 쉬었다 감
+        print(f"  빈 응답 {_FAILS['n']}회 연속 — 60초 쉬었다 계속", flush=True)
+        time.sleep(60)
     return df
 
 
 def fetch(stock, code: str, start: str, end: str) -> pd.DataFrame | None:
-    # 1) 전체 기간 한 번에 (빠름) → 2) 너무 짧게 오면 2년씩 나눠 다시
-    full = _one(stock, code, start, end)
-    span_days = (pd.Timestamp(end) - pd.Timestamp(start)).days
-    need_split = span_days > 800 and (full.empty or (full.index.min() - pd.Timestamp(start)).days > 400
-                                      and full.index.min() > pd.Timestamp("2017-01-01"))
-    frames = [full] if len(full) else []
-    if need_split:
-        frames = []
-        s, e = pd.Timestamp(start), pd.Timestamp(end)
+    frames = []
+    S, E = pd.Timestamp(start), pd.Timestamp(end)
+    for w0, w1 in WINDOWS:
+        s = max(S, pd.Timestamp(w0))
+        e = min(E, pd.Timestamp(w1) if w1 else E)
         while s <= e:
-            t = min(e, s + pd.DateOffset(years=2) - pd.Timedelta(days=1))
+            t = min(e, s + pd.DateOffset(years=CHUNK_YEARS) - pd.Timedelta(days=1))
             part = _one(stock, code, s.strftime("%Y%m%d"), t.strftime("%Y%m%d"))
             if len(part):
                 frames.append(part)
