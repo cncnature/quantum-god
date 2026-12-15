@@ -1,0 +1,25 @@
+name: probe-absorb
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q -r requirements.txt
+      - run: |
+          PYTHONPATH=. python - <<'P'
+          from qgod import pipeline, hyean
+          p, F, R, labels, lab, feats = pipeline.build(None)
+          H = hyean.run(p, lab, {})
+          base = {s["label"]: s for s in H["studies"]}["아무 종목 (기준선)"] if any(s["label"].startswith("아무") for s in H["studies"]) else H["studies"][0]
+          for s in H["studies"]:
+              row = []
+              for h in ("1", "3", "5", "10", "20"):
+                  b = s["by_hold"].get(h); bb = base["by_hold"].get(h)
+                  row.append(f"{(b['mean']-bb['mean'])*100:+.2f}%/{b['win']*100:.0f}%/t{b['t']}" if b else "-")
+              sp = (s["by_hold"].get("5") or {}).get("split")
+              print("ROW", s["label"], s.get("events"), *row, sp)
+          P
