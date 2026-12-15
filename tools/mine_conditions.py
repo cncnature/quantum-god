@@ -154,6 +154,14 @@ def evaluate(mask, elig, nets, lab, dates, period_idx):
     return out
 
 
+def _t_need(p):
+    lo, hi = 0.0, 10.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if _p_one(mid) > p else (lo, mid)
+    return hi
+
+
 # ── 조건 가문 ─────────────────────────────────────────────────────────────────
 def fam_single(ctx):
     p, F, R, labels, lab, elig, feats, nets = ctx
@@ -300,6 +308,16 @@ def report():
         ok = a.get("events") and a["net"] > 0 and a["excess"] > 0 and a["active"] >= 0.05 and a["per_day"] >= 1
         ps.append(_p_one(a.get("t_ex")) if ok else 1.0)
     keep = stats.bh_fdr(ps, 0.05)
+    # 진단: 문턱 근처 — A 확신도 상위 (FDR 전), B·C 결과와 함께. 여기서 고르지 않고 보기만 한다.
+    gated = sorted([(p_, r) for p_, r in zip(ps, rows) if p_ < 1.0], key=lambda x: x[0])
+    m = len(rows)
+    near = []
+    for i, (p_, r) in enumerate(gated[:30], 1):
+        cell = lambda x: ({"net": round(x["net"], 4), "excess": round(x["excess"], 4), "t": x["t_ex"], "days": x["days"]}
+                          if x.get("events") else None)
+        near.append({"rank": i, "family": r["family"], "cond": r["cond"], "hold": r["hold"], "p": float(p_),
+                     "bh_need": 0.05 * i / m, "A": cell(r["A"]), "B": cell(r["B"]), "C": cell(r["C"])})
+    n_gate = len(gated)
     passA = [r for r, k in zip(rows, keep) if k]
     passB = [r for r in passA if r["B"].get("events") and r["B"]["excess"] > 0 and r["B"]["t_ex"] >= 2.0 and r["B"]["net"] > 0]
     # 같은 조건의 여러 보유일이 붙으면 대표 하나(B 확신도 최대)만
@@ -315,6 +333,7 @@ def report():
            "rules": __doc__.split("규칙")[1].split('"""')[0].strip(),
            "pass_A": len(passA), "pass_B": len(passB), "pass_B_conditions": len(final),
            "expected_false_A": round(0.05 * len(passA), 1),
+           "n_gate_A": n_gate, "near_A": near,
            "final": [{"family": r["family"], "cond": r["cond"], "hold": r["hold"], "A": r["A"], "B": r["B"], "C": r["C"],
                       "C_holds": bool(r["C"].get("events") and r["C"]["net"] > 0 and r["C"]["excess"] > 0 and r["C"]["t_ex"] >= 1.5)}
                      for r in final[:60]],
@@ -323,6 +342,12 @@ def report():
                                 if r not in passB][:20]}
     dump_json(rep, CFG.docs_data / report_name())
     print(f"시험 {n_tests:,}개 → A 통과 {len(passA)} → B 통과 {len(passB)} (조건 {len(final)}개)")
+    print(f"\n[진단] A 기본 조건(비용 뺀 평균>0·초과>0·실전성) 만족 {n_gate}개 · 1위가 통과하려면 확신도 약 "
+          f"{_t_need(0.05 / max(m, 1)):.2f} 이상 필요")
+    print("  A 확신도 상위 15 (고르지 않음, 참고용) — 20일 기준이 아닌 각자 보유일")
+    for x in near[:15]:
+        c = lambda y: f"{y['net']:+.2%}/{y['excess']:+.2%}/t{y['t']}" if y else "  -  "
+        print(f"   {x['rank']:>2}. [{x['family']}] {x['cond']} · {x['hold']}일 | A {c(x['A'])} | B {c(x['B'])} | C {c(x['C'])}")
     for r in final[:30]:
         a, b, c = r["A"], r["B"], r["C"]
         print(f"  [{r['family']}] {r['cond']} · {r['hold']}일 | A {a['net']:+.2%} t{a['t_ex']} | B {b['net']:+.2%} t{b['t_ex']} | "
