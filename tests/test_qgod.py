@@ -186,3 +186,17 @@ def test_crash_track_forward(tmp_path, monkeypatch):
     assert r["variants"]["상위 20"]["days"][0]["n"] == min(20, len(s["picks"]))
     ret, done, el = CT._ret(p, i, j)
     assert done and abs(ret - (p["close"][i + 4, j] / p["open"][i + 1, j] - 1)) < 1e-6
+
+
+def test_regime_mask_excludes_outside_universe():
+    """'그 당시' 유니버스 패널: 유니버스 밖 종목은 장세 지수에 섞이면 안 된다."""
+    from qgod import regime
+    from qgod.data import load_synthetic
+    p = load_synthetic(n_stocks=40, n_days=400, seed=2)
+    m = np.zeros((p.T, p.N), bool)
+    m[:, :20] = True
+    a = regime.market_index(p, m)
+    p["close"][:, 20:] = p["close"][:, 20:] * np.linspace(1, 0.1, p.T)[:, None]   # 밖 종목만 폭락
+    b = regime.market_index(p, m)
+    assert np.allclose(a.to_numpy(), b.to_numpy())
+    assert not np.allclose(regime.market_index(p).to_numpy(), a.to_numpy())

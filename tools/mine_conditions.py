@@ -99,7 +99,7 @@ def context():
     R = features.rank_all(F)
     if UNI == "pit":
         R = {k: v.astype(np.float32) for k, v in R.items()}
-    labels = regime.classify(p)
+    labels = regime.classify(p, in_uni)                 # PIT: 장세도 그 달 유니버스 지수로 (2026-12-15 수정)
     lab = Lab(p, R, labels)
     stk = hyean.stock_mask(p)
     elig = lab.elig & stk[None, :]
