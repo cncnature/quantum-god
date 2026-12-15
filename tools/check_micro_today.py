@@ -35,3 +35,30 @@ if cards:
         zero += cnt == 0
         print(f"   {x.get('name', ''):<10} {k}  {cnt}건" + (f" (마지막 {datetime.fromtimestamp(t1).strftime('%H:%M')})" if t1 else ""))
     print("   → " + ("정상" if zero == 0 else f"{zero}종목 0건 — 서버 로그에서 '[qg-hyean]' 줄 확인"))
+
+# ③ 서버 로그에서 패치 흔적 찾기 (오늘 수정된 .log / .txt 파일, 파일당 끝 3MB)
+import glob
+import time as _t
+
+roots = [r"C:\kr-stock-server"]
+marks = ("[qg-hyean]", "[pfs] vol_z", "qg_hyean_watch")
+files = []
+for r in roots:
+    for pat in ("*.log", "logs\\*.log", "logs\\*.txt", "log\\*.log", "*.out", "*.txt"):
+        files += glob.glob(os.path.join(r, pat))
+files = [f for f in set(files) if _t.time() - os.path.getmtime(f) < 86400]
+hits = []
+for f in sorted(files, key=os.path.getmtime, reverse=True)[:15]:
+    try:
+        with open(f, "rb") as fh:
+            fh.seek(max(0, os.path.getsize(f) - 3_000_000))
+            for line in fh.read().decode("utf-8", "replace").splitlines():
+                if any(m in line for m in marks):
+                    hits.append((os.path.basename(f), line.strip()[:220]))
+    except Exception:
+        pass
+print(f"③ 서버 로그 점검 ({len(files)}개 파일):")
+for fn, line in hits[-8:]:
+    print(f"   {fn}: {line}")
+if not hits:
+    print("   패치 흔적 없음 — 로그가 다른 폴더에 있거나, 서버가 패치 전 상태로 돌고 있을 수 있음")
