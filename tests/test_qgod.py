@@ -183,5 +183,6 @@ def test_crash_track_forward(tmp_path, monkeypatch):
     r = CT.evaluate(p)
     d = [x for x in r["days"] if x["asof"] == s["asof"]][0]
     assert d["done"] and np.isfinite(d["excess"])
+    assert r["variants"]["상위 20"]["days"][0]["n"] == min(20, len(s["picks"]))
     ret, done, el = CT._ret(p, i, j)
     assert done and abs(ret - (p["close"][i + 4, j] / p["open"][i + 1, j] - 1)) < 1e-6

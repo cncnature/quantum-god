@@ -123,8 +123,9 @@ def daily(panel=None, send=True, quiet=False):
             lines.append(f"🔭 혜안 카드 {len(H['cards'])}개 (상세는 20:05 저녁 판정에서)")
         if CT and CT["today_signal"].get("picks"):
             pk = CT["today_signal"]["picks"]
-            lines.append(f"🌊 급락장 낙폭주 묶음 {len(pk)}종목 (전진 추적 중 · 판정 {CT['verdict']}, 실전 매수 신호 아님): "
-                         + ", ".join(x["name"] for x in pk[:5]))
+            v20 = CT["variants"]["상위 20"]["verdict"]
+            lines.append(f"🌊 급락장 낙폭주 묶음 {len(pk)}종목 · 상위 20 판정 {v20} / 전체 판정 {CT['verdict']} "
+                         f"(전진 추적 중, 실전 매수 신호 아님): " + ", ".join(x["name"] for x in pk[:5]))
         notify.send("\n".join(lines))
     return out
 

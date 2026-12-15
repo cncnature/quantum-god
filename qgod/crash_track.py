@@ -11,6 +11,8 @@
   진입·청산  다음 날 시가 진입, 20거래일 뒤 종가 청산, 왕복 비용 0.35%
   비교     같은 날 매수 가능 종목 전체 평균 (기록해 둔 목록 기준)
   상장폐지  보유 중 시세가 끊기면 마지막 종가로 청산한 것으로 계산 (빼지 않음)
+  변형     '상위 20' (2026-12-15 20:20 추가 등록, 결과 보기 전): 묶음 순위가 가장 낮은(가장 많이 빠진) 20종목만 같은 금액씩
+           — 실전에서 110종목을 다 살 수 없어서. 판정 기준은 전체 묶음과 같음
   판정     급락 에피소드(10거래일 이하 끊김은 묶음) 단위
            · 끝난 에피소드 3개 이상 & 시장보다 나은 에피소드 2/3 이상 & 평균 초과 > 0 & 비용 뺀 평균 > 0 → '유력'
            · 끝난 에피소드 3개 이상인데 평균 초과 ≤ 0 → '탈락'
@@ -84,8 +86,10 @@ def _ret(p: Panel, i: int, j: int) -> tuple[float | None, bool, int]:
     return float(cc[ok[-1]] / e - 1), done, int(end - i)
 
 
-def evaluate(p: Panel, sig: dict | None = None) -> dict:
-    snaps = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(DIR.glob("*.json"))] if DIR.exists() else []
+VARIANTS = {"전체 묶음": None, "상위 20": 20}
+
+
+def _variant(p: Panel, snaps: list[dict], top: int | None) -> dict:
     idx = {str(d.date()): i for i, d in enumerate(p.dates)}
     col = {c: j for j, c in enumerate(p.codes)}
     days = []
@@ -93,19 +97,18 @@ def evaluate(p: Panel, sig: dict | None = None) -> dict:
         if not s.get("picks") or s["asof"] not in idx:
             continue
         i = idx[s["asof"]]
-        pr = [_ret(p, i, col[x["code"]]) for x in s["picks"] if x["code"] in col]
+        pk = s["picks"][:top] if top else s["picks"]
+        pr = [_ret(p, i, col[x["code"]]) for x in pk if x["code"] in col]
         ur = [_ret(p, i, col[c]) for c in s.get("universe", []) if c in col]
         pr = [r for r in pr if r[0] is not None]
         ur = [r for r in ur if r[0] is not None]
         if not pr or not ur:
-            days.append({"asof": s["asof"], "n": len(s["picks"]), "status": "진입 전"})
+            days.append({"asof": s["asof"], "n": len(pk), "status": "진입 전"})
             continue
         g = float(np.mean([r[0] for r in pr]))
         b = float(np.mean([r[0] for r in ur]))
-        days.append({"asof": s["asof"], "i": i, "n": len(s["picks"]), "done": pr[0][1], "elapsed": pr[0][2],
-                     "net": g - COST, "excess": g - b,
-                     "top": [x["name"] for x in s["picks"][:5]]})
-    # 에피소드 묶기 (거래일 기준 끊김 10일 이하)
+        days.append({"asof": s["asof"], "i": i, "n": len(pk), "done": pr[0][1], "elapsed": pr[0][2],
+                     "net": g - COST, "excess": g - b, "top": [x["name"] for x in pk[:5]]})
     eps, cur = [], []
     for d in [x for x in days if "i" in x]:
         if cur and d["i"] - cur[-1]["i"] > GAP + 1:
@@ -114,11 +117,10 @@ def evaluate(p: Panel, sig: dict | None = None) -> dict:
         cur.append(d)
     if cur:
         eps.append(cur)
-    ep_rows = []
-    for e in eps:
-        ep_rows.append({"start": e[0]["asof"], "end": e[-1]["asof"], "signal_days": len(e),
-                        "done": all(x["done"] for x in e) and e[-1]["i"] + GAP + 1 < p.T,
-                        "net": float(np.mean([x["net"] for x in e])), "excess": float(np.mean([x["excess"] for x in e]))})
+    ep_rows = [{"start": e[0]["asof"], "end": e[-1]["asof"], "signal_days": len(e),
+                "done": all(x["done"] for x in e) and e[-1]["i"] + GAP + 1 < p.T,
+                "net": float(np.mean([x["net"] for x in e])), "excess": float(np.mean([x["excess"] for x in e]))}
+               for e in eps]
     fin = [e for e in ep_rows if e["done"]]
     n, k = len(fin), sum(e["excess"] > 0 for e in fin)
     if n >= 3 and k / n >= 2 / 3 and np.mean([e["excess"] for e in fin]) > 0 and np.mean([e["net"] for e in fin]) > 0:
@@ -127,11 +129,18 @@ def evaluate(p: Panel, sig: dict | None = None) -> dict:
         verdict = "탈락"
     else:
         verdict = "추적 중"
+    return {"episodes": ep_rows, "finished": n, "wins": k, "verdict": verdict, "days": days[-120:]}
+
+
+def evaluate(p: Panel, sig: dict | None = None) -> dict:
+    snaps = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(DIR.glob("*.json"))] if DIR.exists() else []
+    var = {nm: _variant(p, snaps, top) for nm, top in VARIANTS.items()}
     last = snaps[-1] if snaps else {}
+    main = var["전체 묶음"]
     rep = {"registered": REGISTERED, "rule": __doc__.split("규칙")[1].split("결과:")[0].strip(),
            "today": {"asof": last.get("asof"), "regime": last.get("regime"), "n": len(last.get("picks", [])),
                      "picks": last.get("picks", [])[:30]},
-           "episodes": ep_rows, "finished": n, "wins": k, "verdict": verdict, "days": days[-120:],
+           **main, "variants": var,
            "today_signal": {k_: v for k_, v in (sig or {}).items() if k_ != "universe"}}
     dump_json(rep, CFG.docs_data / "crash_track.json")
     return rep
