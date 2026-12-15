@@ -1,0 +1,185 @@
+{
+ "asof": "2026-12-15",
+ "cards": [
+  {
+   "code": "058610",
+   "name": "에스피지",
+   "kind": "near",
+   "close": 116600.0,
+   "total": 60,
+   "grade": "B",
+   "parts": {
+    "supply": 0.0,
+    "tight": 0.5,
+    "ichi": 1.0,
+    "fire": 1.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0009,
+   "rsi": 68.3,
+   "sigma5": 0.141,
+   "stages": {
+    "s1": false,
+    "s2": false,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 9.0,
+   "absorb": 0.1,
+   "defend": 0.75
+  },
+  {
+   "code": "377300",
+   "name": "카카오페이",
+   "kind": "near",
+   "close": 43350.0,
+   "total": 59,
+   "grade": "B",
+   "parts": {
+    "supply": 0.0,
+    "tight": 1.0,
+    "ichi": 0.6466666666666666,
+    "fire": 1.0
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0012,
+   "rsi": 72.0,
+   "sigma5": 0.0861,
+   "stages": {
+    "s1": false,
+    "s2": true,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "234340",
+   "name": "헥토파이낸셜",
+   "kind": "near",
+   "close": 25450.0,
+   "total": 55,
+   "grade": "B",
+   "parts": {
+    "supply": 0.0,
+    "tight": 0.5,
+    "ichi": 0.8333333333333334,
+    "fire": 1.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 74.7,
+   "sigma5": 0.1078,
+   "stages": {
+    "s1": false,
+    "s2": false,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 9.0,
+   "absorb": 0.1,
+   "defend": 0.5
+  },
+  {
+   "code": "099320",
+   "name": "쎄트렉아이",
+   "kind": "near",
+   "close": 98300.0,
+   "total": 55,
+   "grade": "B",
+   "parts": {
+    "supply": 0.0,
+    "tight": 0.5,
+    "ichi": 0.8333333333333334,
+    "fire": 1.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 72.4,
+   "sigma5": 0.122,
+   "stages": {
+    "s1": false,
+    "s2": false,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 9.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "036800",
+   "name": "나이스정보통신",
+   "kind": "near",
+   "close": 8220.0,
+   "total": 54,
+   "grade": "C",
+   "parts": {
+    "supply": 0.0,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.6
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 63.0,
+   "sigma5": 0.0577,
+   "stages": {
+    "s1": false,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.2,
+   "defend": 0.25
+  },
+  {
+   "code": "064260",
+   "name": "다날",
+   "kind": "near",
+   "close": 4580.0,
+   "total": 52,
+   "grade": "C",
+   "parts": {
+    "supply": 0.0,
+    "tight": 0.5,
+    "ichi": 0.74,
+    "fire": 1.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 66.8,
+   "sigma5": 0.0874,
+   "stages": {
+    "s1": false,
+    "s2": false,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  }
+ ]
+}
