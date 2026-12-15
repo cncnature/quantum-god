@@ -7,3 +7,4 @@ state/live_armed.json
 .env
 logs/
 state/pc_daily.log
+data/mine/
