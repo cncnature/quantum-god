@@ -27,6 +27,7 @@ MARK = "def _qg_hyean_watch("
 
 HELPER = r'''
 # ★ quantum-god patch_hyean_watch: 혜안 카드 종목 장중 감시 (micro_features 에 쌓이도록)
+# ★ quantum-god block-begin hyean
 _QG_HYEAN_CACHE = {"mtime": 0.0, "codes": []}
 _QG_HYEAN_LOGGED = {}
 
@@ -54,6 +55,12 @@ def _qg_hyean_watch():
     if not (9 * 60 <= t <= 15 * 60 + 30):
         return
     codes = _qg_hyean_codes()
+    if not codes:
+        day0 = now.strftime("%Y-%m-%d")
+        if not _QG_HYEAN_LOGGED.get("empty" + day0):
+            _QG_HYEAN_LOGGED["empty" + day0] = True
+            log.info("[qg-hyean] 혜안 카드 종목을 못 읽음 — QG_HYEAN_JSON 경로 확인")
+        return
     ok = 0
     for code in codes:
         try:
@@ -100,6 +107,13 @@ def main():
     if MARK in src:
         print("이미 적용돼 있습니다. 할 일 없음.")
         return
+    REG = "_qg_hyean_watch, trigger="
+    if REG in src:                                   # 복구: 등록 줄은 있는데 함수가 지워진 상태 (volz v2 업그레이드 부작용)
+        i = src.index("def _pfs_snapshot(")
+        out = src[:i] + HELPER.lstrip("\n") + "\n" + src[i:]
+        print("복구: 스케줄 등록은 남아 있고 _qg_hyean_watch 함수만 없어진 상태 → 함수를 다시 넣습니다 (등록 줄은 그대로)")
+        _write(app, out, a.apply)
+        return
     for fn in ("_fetch_execution_strength", "_fetch_kiwoom_orderbook", "_kis_fetch_orderbook",
                "_kis_orderbook_fallback", "_micro_record_strength", "_micro_record_obi", "def _pfs_snapshot("):
         if fn not in src:
@@ -122,7 +136,11 @@ def main():
     print("  1) _pfs_snapshot 앞에 _qg_hyean_watch() 함수 추가 (혜안 카드 최대 20종목, 평일 09:00~15:30 매분)")
     print("  2) 스케줄 등록 추가 (기존 _pfs_snapshot 등록 바로 아래):")
     print("     " + add.strip())
-    if not a.apply:
+    _write(app, out, a.apply)
+
+
+def _write(app, out, apply):
+    if not apply:
         print("\n미리 보기만 했습니다. 적용하려면 --apply 를 붙여 다시 실행하세요.")
         return
     bak = app.with_name(f"{app.name}.bak_hyean_{time.strftime('%Y%m%d%H%M')}")

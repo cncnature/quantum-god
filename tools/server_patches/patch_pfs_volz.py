@@ -141,6 +141,10 @@ def main():
     if MARK in src and OLD_HEAD in src:                       # v1 → v2 업그레이드: 도우미 블록만 교체
         a0 = src.index(OLD_HEAD)
         a1 = src.index("def _pfs_snapshot(", a0)
+        for other in ("# ★ quantum-god patch_hyean_watch", "# ★ quantum-god block-begin"):
+            k = src.find(other, a0 + 10, a1)
+            if k != -1:
+                a1 = min(a1, k)                               # 다른 패치 블록은 건드리지 않음
         out = src[:a0] + HELPER.lstrip("\n") + "\n" + src[a1:]
         print("v1 → v2 업그레이드: 누적거래량을 네이버 실시간 시세에서 받아오도록 도우미 함수만 교체")
         _write(app, out, a.apply)
