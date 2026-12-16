@@ -170,10 +170,57 @@ def _load_flow() -> dict[str, pd.DataFrame]:
             r = requests.get(FLOW_URL, timeout=60)
             r.raise_for_status()
             d = pd.read_csv(io.BytesIO(r.content), compression="gzip", dtype={"code": str}, parse_dates=["date"])
+        d = _append_flow_daily(d, local)
         return {c: g.drop(columns="code").set_index("date").sort_index() for c, g in d.groupby("code")}
     except Exception as e:  # 수급 없이도 돌아가야 한다
         print(f"  수급 파일 없음 ({type(e).__name__}) — 가격 팩터만 사용", flush=True)
         return {}
+
+
+def _append_flow_daily(d: pd.DataFrame, local: str = "") -> pd.DataFrame:
+    """flow.csv.gz 는 2026-11-10 전체 재작성 뒤 갱신되지 않고, 매일 07:50 수집분은 data/flow/daily/YYYY-MM-DD.csv 에
+    하루치씩 쌓인다 (2026-12-17 확인). 본 파일 마지막 날 다음부터 오늘까지 하루치 파일을 이어 붙인다.
+    로컬 클론이면 옆 daily/ 폴더를, 아니면 GitHub 에서 받아 data/cache/flow_daily/ 에 보관 (지난 날짜 없음 표시도 보관)."""
+    import os
+    last = d["date"].max()
+    days = pd.bdate_range(last + pd.Timedelta(days=1), pd.Timestamp.now(tz="Asia/Seoul").tz_localize(None).normalize())
+    if not len(days):
+        return d
+    ldir = Path(local).parent / "daily" if local else None
+    cdir = CFG.cache_dir / "flow_daily"
+    cdir.mkdir(parents=True, exist_ok=True)
+    today = pd.Timestamp.now(tz="Asia/Seoul").tz_localize(None).normalize()
+    parts, got = [], 0
+    for day in days:
+        name = f"{day:%Y-%m-%d}.csv"
+        src = None
+        if ldir is not None and (ldir / name).exists():
+            src = ldir / name
+        elif (cdir / name).exists():
+            src = cdir / name
+        elif (cdir / (name + ".none")).exists():
+            continue
+        else:
+            try:
+                import requests
+                r = requests.get(FLOW_URL.replace("flow.csv.gz", "daily/" + name), timeout=30)
+                if r.status_code == 200 and r.content.strip():
+                    (cdir / name).write_bytes(r.content)
+                    src = cdir / name
+                elif r.status_code == 404 and day < today - pd.Timedelta(days=3):
+                    (cdir / (name + ".none")).write_text("")          # 휴일 등 — 다시 묻지 않음
+            except Exception:
+                pass
+        if src is not None:
+            try:
+                parts.append(pd.read_csv(src, dtype={"code": str}, parse_dates=["date"]))
+                got += 1
+            except Exception:
+                pass
+    if parts:
+        d = pd.concat([d, *parts], ignore_index=True).drop_duplicates(["date", "code"], keep="last")
+        print(f"  수급 하루치 {got}일 이어 붙임 → {d['date'].max():%Y-%m-%d} 까지", flush=True)
+    return d
 
 
 def _load_short() -> dict[str, pd.DataFrame]:
