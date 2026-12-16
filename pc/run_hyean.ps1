@@ -17,13 +17,13 @@ function Run($cmd) {                 # PowerShell 이 Git 의 안내 메시지�
 Run "git rm -r -q --cached --ignore-unmatch state/pc_daily.log"
 Run "git add -A state docs/data"
 Run "git commit -q -m ""pc-local $(Get-Date -Format 'yyyy-MM-dd HH:mm')"""
-Run "git pull --rebase -X theirs"
+Run "git pull --rebase --autostash -X theirs"
 Run "python run_hyean.py --mode $Mode"
 if ($Mode -eq "evening" -and (Get-Date).DayOfWeek -eq "Friday") {   # 매주 금요일 저녁: 장중 진입 규칙 재검증 (데이터가 쌓일수록 결론이 단단해짐)
     Run "python tools\intraday_flow_test.py"
 }
-Run "git add -A docs/data state/hyean_track state/intraday_flow_test.json"
+Run "git add -A docs/data state"            # 없는 파일을 지정하면 git add 전체가 실패함 (2026-12-14~17 결과가 한 번씩 늦게 올라간 원인)
 Run "git commit -q -m ""pc-hyean-$Mode $(Get-Date -Format 'yyyy-MM-dd')"""
-Run "git pull --rebase -X theirs"
+Run "git pull --rebase --autostash -X theirs"
 Run "git push"
 "==== 끝 ====" | Out-File -Append -Encoding utf8 $log
