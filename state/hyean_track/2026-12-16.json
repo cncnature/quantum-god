@@ -1,0 +1,185 @@
+{
+ "asof": "2026-12-16",
+ "cards": [
+  {
+   "code": "281740",
+   "name": "레이크머티리얼즈",
+   "kind": "near",
+   "close": 14070.0,
+   "total": 52,
+   "grade": "C",
+   "parts": {
+    "supply": 0.0,
+    "tight": 0.5,
+    "ichi": 0.74,
+    "fire": 1.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 62.8,
+   "sigma5": 0.1334,
+   "stages": {
+    "s1": false,
+    "s2": false,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 8.0,
+   "absorb": 0.2,
+   "defend": 0.4
+  },
+  {
+   "code": "002790",
+   "name": "아모레퍼시픽홀딩스",
+   "kind": "near",
+   "close": 28850.0,
+   "total": 50,
+   "grade": "C",
+   "parts": {
+    "supply": 0.248,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.16
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0052,
+   "rsi": 55.0,
+   "sigma5": 0.0474,
+   "stages": {
+    "s1": false,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.1,
+   "defend": 0.2
+  },
+  {
+   "code": "093320",
+   "name": "케이아이엔엑스",
+   "kind": "near",
+   "close": 173600.0,
+   "total": 46,
+   "grade": "C",
+   "parts": {
+    "supply": 0.248,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0006,
+   "rsi": 58.5,
+   "sigma5": 0.094,
+   "stages": {
+    "s1": false,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.4
+  },
+  {
+   "code": "020560",
+   "name": "아시아나항공",
+   "kind": "near",
+   "close": 8550.0,
+   "total": 43,
+   "grade": "C",
+   "parts": {
+    "supply": 0.248,
+    "tight": 1.0,
+    "ichi": 0.7233333333333333,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 55.3,
+   "sigma5": 0.0688,
+   "stages": {
+    "s1": false,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 6.0,
+   "absorb": 0.1,
+   "defend": 0.6
+  },
+  {
+   "code": "340570",
+   "name": "티앤엘",
+   "kind": "near",
+   "close": 30200.0,
+   "total": 42,
+   "grade": "C",
+   "parts": {
+    "supply": 0.0,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0017,
+   "rsi": 63.5,
+   "sigma5": 0.0679,
+   "stages": {
+    "s1": false,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.6
+  },
+  {
+   "code": "089860",
+   "name": "롯데렌탈",
+   "kind": "near",
+   "close": 58200.0,
+   "total": 42,
+   "grade": "C",
+   "parts": {
+    "supply": 0.0,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 62.1,
+   "sigma5": 0.0375,
+   "stages": {
+    "s1": false,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.4,
+   "defend": 1.0
+  }
+ ]
+}
