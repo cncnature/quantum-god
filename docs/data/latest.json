@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-17",
- "generated": "2026-12-17 17:44",
+ "generated": "2026-12-17 16:05",
  "source": "naver",
  "mode": "paper",
  "universe": 600,
@@ -521,15 +521,15 @@
   ],
   [
    "2026-12-15",
-   99994028.83434871
+   99981725.29240103
   ],
   [
    "2026-12-16",
-   99495037.66506456
+   99487691.03012435
   ],
   [
    "2026-12-17",
-   100548401.42551325
+   101074081.9388059
   ]
  ],
  "cash": 100000000,
@@ -548,44 +548,44 @@
    "days": 113,
    "hold": 10,
    "side": "낮을수록",
-   "t": 0.78,
-   "ann": 0.15597298789156633,
+   "t": 0.8,
+   "ann": 0.15856145163380314,
    "both": {
-    "높을수록": -1.25,
-    "낮을수록": 0.78
+    "높을수록": -1.27,
+    "낮을수록": 0.8
    },
-   "status": "아직 효과 불확실 (최선: 낮을수록·10일, 확신도 0.78)"
+   "status": "아직 효과 불확실 (최선: 낮을수록·10일, 확신도 0.80)"
   },
   {
    "gene": "ext_ofi",
    "days": 111,
    "hold": 10,
    "side": "낮을수록",
-   "t": -0.74,
-   "ann": -0.14119988342065606,
+   "t": -0.11,
+   "ann": -0.01341491956963656,
    "both": {
-    "높을수록": -1.48,
-    "낮을수록": -0.74
+    "높을수록": -0.63,
+    "낮을수록": -0.11
    },
-   "status": "아직 효과 불확실 (최선: 낮을수록·10일, 확신도 -0.74)"
+   "status": "아직 효과 불확실 (최선: 낮을수록·10일, 확신도 -0.11)"
   },
   {
    "gene": "ext_strength",
    "days": 111,
    "hold": 10,
    "side": "높을수록",
-   "t": -0.64,
-   "ann": -0.12201712428012437,
+   "t": -0.63,
+   "ann": -0.11988387533671209,
    "both": {
-    "높을수록": -0.64,
-    "낮을수록": -2.21
+    "높을수록": -0.63,
+    "낮을수록": -0.71
    },
-   "status": "아직 효과 불확실 (최선: 높을수록·10일, 확신도 -0.64)"
+   "status": "아직 효과 불확실 (최선: 높을수록·10일, 확신도 -0.63)"
   },
   {
    "gene": "ext_scout",
-   "days": 51,
-   "status": "기록 중 (51/60일)"
+   "days": 52,
+   "status": "기록 중 (52/60일)"
   },
   {
    "gene": "ext_godshand",
@@ -599,23 +599,23 @@
   },
   {
    "gene": "ext_divrun",
-   "days": 3,
-   "status": "기록 중 (3/60일)"
+   "days": 4,
+   "status": "기록 중 (4/60일)"
   },
   {
    "gene": "ext_export",
-   "days": 3,
-   "status": "기록 중 (3/60일)"
+   "days": 4,
+   "status": "기록 중 (4/60일)"
   },
   {
    "gene": "ext_buyback",
-   "days": 3,
-   "status": "기록 중 (3/60일)"
+   "days": 4,
+   "status": "기록 중 (4/60일)"
   },
   {
    "gene": "ext_insider",
-   "days": 3,
-   "status": "기록 중 (3/60일)"
+   "days": 4,
+   "status": "기록 중 (4/60일)"
   }
  ],
  "bridges": {
@@ -632,16 +632,16 @@
    "n": 28
   },
   "ext_filter8": {
-   "ok": true,
-   "n": 0
+   "ok": false,
+   "err": "ConnectionError: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: "
   },
   "ext_ignition": {
-   "ok": true,
-   "n": 40
+   "ok": false,
+   "err": "ConnectionError: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: "
   },
   "ext_scout": {
-   "ok": true,
-   "n": 80
+   "ok": false,
+   "err": "ConnectionError: HTTPConnectionPool(host='localhost', port=5003): Max retries exceeded with url: "
   },
   "dart": {
    "ok": true,
@@ -716,7 +716,7 @@
   "since": "2026-12-14"
  },
  "trials": {
-  "raw": 5926,
+  "raw": 5944,
   "clusters": 1682
  },
  "catalog": [
@@ -1008,5 +1008,5 @@
    "forward_only": true
   }
  ],
- "sec": 118.4
+ "sec": 272.0
 }
