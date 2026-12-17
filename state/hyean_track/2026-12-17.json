@@ -1,0 +1,245 @@
+{
+ "asof": "2026-12-17",
+ "cards": [
+  {
+   "code": "059090",
+   "name": "미코",
+   "kind": "final",
+   "close": 25400.0,
+   "total": 74,
+   "grade": "A",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.7233333333333333,
+    "fire": 1.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 67.3,
+   "sigma5": 0.1575,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 6.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "092870",
+   "name": "엑시콘",
+   "kind": "watch",
+   "close": 71700.0,
+   "total": 72,
+   "grade": "A",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 1.0,
+    "fire": 0.6
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 64.7,
+   "sigma5": 0.1893,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 9.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "002790",
+   "name": "아모레퍼시픽홀딩스",
+   "kind": "watch",
+   "close": 28550.0,
+   "total": 62,
+   "grade": "B",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.16
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 52.3,
+   "sigma5": 0.0473,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.1,
+   "defend": 0.25
+  },
+  {
+   "code": "340570",
+   "name": "티앤엘",
+   "kind": "watch",
+   "close": 30300.0,
+   "total": 62,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 1.0,
+    "fire": 0.16
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0017,
+   "rsi": 64.0,
+   "sigma5": 0.0679,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 9.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "093320",
+   "name": "케이아이엔엑스",
+   "kind": "watch",
+   "close": 175000.0,
+   "total": 59,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 0.16
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 61.8,
+   "sigma5": 0.094,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "328130",
+   "name": "루닛",
+   "kind": "watch",
+   "close": 18900.0,
+   "total": 58,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.74,
+    "fire": 0.32
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0005,
+   "rsi": 63.1,
+   "sigma5": 0.1529,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "079940",
+   "name": "가비아",
+   "kind": "watch",
+   "close": 48900.0,
+   "total": 56,
+   "grade": "B",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.7233333333333333,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0061,
+   "rsi": 55.9,
+   "sigma5": 0.0671,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 6.0,
+   "absorb": 0.0,
+   "defend": 0.75
+  },
+  {
+   "code": "020560",
+   "name": "아시아나항공",
+   "kind": "watch",
+   "close": 8550.0,
+   "total": 52,
+   "grade": "C",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 55.3,
+   "sigma5": 0.0688,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.1,
+   "defend": 0.5
+  }
+ ]
+}
