@@ -4,10 +4,13 @@
 수정: 시간대를 보정한 장중 거래량 z 값을 계산해 저장한다.
   vol_z = (지금까지 누적거래량 ÷ 장 경과 비율 − 최근 20일 일평균) ÷ 20일 표준편차
   · 장 경과 비율 = (지금 − 09:00) ÷ 390분, 15:30 이후는 1 (09:05 이전은 계산하지 않음 → 빈 값)
+  · v3 (2026-12-18): 선형 가정 대신 실제 '시간대별 평소 누적 비율 곡선'(U자형)을 쓴다.
+    곡선은 tools\volz_curve.py 가 장중 DB 로 만든 state\volz_curve.json 에서 읽어 패치에 그대로 넣는다.
   · 20일 평균·표준편차는 종목별로 하루 한 번만 조회해 기억 (한 번에 최대 150종목씩 채움)
   · 누적거래량을 모르면 0 이 아니라 빈 값(NULL) 으로 저장 — '0 = 평소와 같음' 으로 오해하지 않게
 
 사용 (서버 PC):
+  python tools\\volz_curve.py                                   # (v3) 곡선 먼저 만들기
   python tools\\server_patches\\patch_pfs_volz.py              # 미리 보기 (바꾸지 않음)
   python tools\\server_patches\\patch_pfs_volz.py --apply      # 백업 후 적용
   그 뒤 단타의 신 서버(v9_server_core.py) 재시작.
@@ -16,6 +19,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import py_compile
 import shutil
 import sys
@@ -25,7 +29,9 @@ from pathlib import Path
 APP = Path(r"C:\kr-stock-server\app.py")
 MARK = "_pfs_vol_z("
 V2 = "patch_pfs_volz v2"
-OLD_HEAD = "# ★ quantum-god patch_pfs_volz:"
+V3 = "patch_pfs_volz v3"
+HEAD = "# ★ quantum-god patch_pfs_volz"          # v1·v2·v3 공통 머리
+CURVE = Path(__file__).resolve().parents[2] / "state" / "volz_curve.json"
 
 HELPER = '''
 # ★ quantum-god patch_pfs_volz v2: 장중 거래량 z (시간대 보정) — 이전에는 상수 0 저장
@@ -128,6 +134,43 @@ def _pfs_vol_z(code, pr, now):
 '''
 
 
+def helper_v3(points) -> str:
+    """v2 도우미에서 장 경과 비율만 곡선 보간으로 바꾼 것."""
+    h = HELPER.replace("# ★ quantum-god patch_pfs_volz v2: 장중 거래량 z (시간대 보정) — 이전에는 상수 0 저장",
+                       "# ★ quantum-god patch_pfs_volz v3: 장중 거래량 z (시간대 보정, 실제 U자 누적 곡선) — v2 는 선형 가정")
+    curve = "_PFS_CURVE = " + repr([tuple(p) for p in points]) + "   # (0시 기준 분, 마감 대비 평소 누적 비율)\n"
+    fn = (
+        "\n\ndef _pfs_frac(t):\n"
+        "    \"\"\"평소 이 시각까지 하루 거래량의 몇 % 가 쌓이는지 (곡선 직선 보간).\"\"\"\n"
+        "    if t >= 15 * 60 + 30:\n"
+        "        return 1.0\n"
+        "    pts = _PFS_CURVE\n"
+        "    if t <= pts[0][0]:\n"
+        "        return max(0.02, pts[0][1])\n"
+        "    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):\n"
+        "        if x0 <= t <= x1:\n"
+        "            return max(0.02, y0 + (y1 - y0) * (t - x0) / max(1, x1 - x0))\n"
+        "    return 1.0\n")
+    h = h.replace("_PFS_ACCVOL = {\"bucket\": None, \"vol\": {}}\n",
+                  "_PFS_ACCVOL = {\"bucket\": None, \"vol\": {}}\n" + curve, 1)
+    h = h.replace("\n\ndef _pfs_vol_z(code, pr, now):", fn + "\n\ndef _pfs_vol_z(code, pr, now):", 1)
+    old = "        frac = 1.0 if t >= 15 * 60 + 30 else max(0.05, (t - 9 * 60) / 390.0)\n"
+    assert old in h
+    h = h.replace(old, "        frac = _pfs_frac(t)\n", 1)
+    return h
+
+
+def _load_curve():
+    if not CURVE.exists():
+        sys.exit(f"곡선 파일이 없습니다: {CURVE}\n먼저  python tools\\volz_curve.py  를 실행하세요.")
+    c = json.loads(CURVE.read_text(encoding="utf-8"))
+    pts = c["points"]
+    ys = [p[1] for p in pts]
+    if len(pts) < 20 or any(b < a for a, b in zip(ys, ys[1:])) or not (0 < ys[0] < 0.6) or abs(ys[-1] - 1) > 1e-6:
+        sys.exit("곡선 모양이 이상합니다 (점 20개 미만·감소 구간·시작값 범위 밖) — 적용하지 않았습니다.")
+    return c
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
@@ -135,18 +178,24 @@ def main():
     a = ap.parse_args()
     app = Path(a.app)
     src = app.read_text(encoding="utf-8")
-    if V2 in src:
-        print("이미 v2 가 적용돼 있습니다. 할 일 없음.")
+    if V3 in src:
+        print("이미 v3 가 적용돼 있습니다. 곡선을 새로 넣으려면 백업으로 되돌린 뒤 다시 적용하세요.")
         return
-    if MARK in src and OLD_HEAD in src:                       # v1 → v2 업그레이드: 도우미 블록만 교체
-        a0 = src.index(OLD_HEAD)
+    if MARK in src and HEAD in src:                            # v1·v2 → v3 업그레이드: 도우미 블록만 교체
+        c = _load_curve()
+        a0 = src.index(HEAD)
         a1 = src.index("def _pfs_snapshot(", a0)
         for other in ("# ★ quantum-god patch_hyean_watch", "# ★ quantum-god block-begin"):
             k = src.find(other, a0 + 10, a1)
             if k != -1:
                 a1 = min(a1, k)                               # 다른 패치 블록은 건드리지 않음
-        out = src[:a0] + HELPER.lstrip("\n") + "\n" + src[a1:]
-        print("v1 → v2 업그레이드: 누적거래량을 네이버 실시간 시세에서 받아오도록 도우미 함수만 교체")
+        out = src[:a0] + helper_v3(c["points"]).lstrip("\n") + "\n" + src[a1:]
+        if out.count("def _pfs_vol_z(") != 1 or "def _qg_hyean_watch" in src and "def _qg_hyean_watch" not in out:
+            sys.exit("교체 범위가 다른 코드를 건드립니다 — 수정하지 않았습니다.")
+        print(f"→ v3 업그레이드: 장 경과 비율을 실제 누적 곡선으로 ({', '.join(c['days'])} 자료)")
+        for m, r in c["points"]:
+            if m in (545, 560, 600, 660, 780, 900):
+                print(f"   {m // 60:02d}:{m % 60:02d}  평소 누적 {r:.1%}  (v2 선형 {max(0.05, (m - 540) / 390):.1%})")
         _write(app, out, a.apply)
         return
     i = src.find("def _pfs_snapshot(")
@@ -158,7 +207,7 @@ def main():
     if body.count(old) != 1:
         sys.exit(f"저장 줄('{old}')이 함수 안에 정확히 1개가 아닙니다({body.count(old)}개) — 수정하지 않았습니다.")
     new_body = body.replace(old, "cur_strength, cur_ofi, _pfs_vol_z(code, pr, now),")
-    out = src[:i] + HELPER.lstrip("\n") + "\n" + new_body + src[j:]
+    out = src[:i] + helper_v3(_load_curve()["points"]).lstrip("\n") + "\n" + new_body + src[j:]
     print("바꿀 내용:")
     print("  1) _pfs_snapshot 앞에 _pfs_vol_z() 함수 추가 (시간대 보정 장중 거래량 z)")
     print(f"  2) 저장 줄  {old}  →  cur_strength, cur_ofi, _pfs_vol_z(code, pr, now),")
