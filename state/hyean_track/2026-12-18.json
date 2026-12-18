@@ -1,0 +1,185 @@
+{
+ "asof": "2026-12-18",
+ "cards": [
+  {
+   "code": "340570",
+   "name": "티앤엘",
+   "kind": "final",
+   "close": 31150.0,
+   "total": 80,
+   "grade": "A",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 1.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0048,
+   "rsi": 68.0,
+   "sigma5": 0.0682,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.75
+  },
+  {
+   "code": "468530",
+   "name": "프로티나",
+   "kind": "watch",
+   "close": 82900.0,
+   "total": 65,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.6466666666666666,
+    "fire": 0.72
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0024,
+   "rsi": 67.4,
+   "sigma5": 0.1687,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.75
+  },
+  {
+   "code": "059090",
+   "name": "미코",
+   "kind": "watch",
+   "close": 25400.0,
+   "total": 63,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.44
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.002,
+   "rsi": 67.3,
+   "sigma5": 0.1573,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.1,
+   "defend": 0.75
+  },
+  {
+   "code": "093520",
+   "name": "매커스",
+   "kind": "watch",
+   "close": 32900.0,
+   "total": 63,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 0.32
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 63.2,
+   "sigma5": 0.0822,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "328130",
+   "name": "루닛",
+   "kind": "watch",
+   "close": 19720.0,
+   "total": 54,
+   "grade": "C",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.74,
+    "fire": 0.16
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.001,
+   "rsi": 66.1,
+   "sigma5": 0.1527,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "093320",
+   "name": "케이아이엔엑스",
+   "kind": "watch",
+   "close": 173900.0,
+   "total": 52,
+   "grade": "C",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0052,
+   "rsi": 57.9,
+   "sigma5": 0.094,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  }
+ ]
+}
