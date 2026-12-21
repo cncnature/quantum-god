@@ -1,0 +1,185 @@
+{
+ "asof": "2026-12-21",
+ "cards": [
+  {
+   "code": "206650",
+   "name": "유바이오로직스",
+   "kind": "watch",
+   "close": 8720.0,
+   "total": 55,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.6466666666666666,
+    "fire": 0.32
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 50.3,
+   "sigma5": 0.0529,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "340570",
+   "name": "티앤엘",
+   "kind": "watch",
+   "close": 31250.0,
+   "total": 55,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0032,
+   "rsi": 68.4,
+   "sigma5": 0.0677,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.75
+  },
+  {
+   "code": "093320",
+   "name": "케이아이엔엑스",
+   "kind": "watch",
+   "close": 174500.0,
+   "total": 52,
+   "grade": "C",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 59.4,
+   "sigma5": 0.094,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "328130",
+   "name": "루닛",
+   "kind": "watch",
+   "close": 19730.0,
+   "total": 50,
+   "grade": "C",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.74,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 66.2,
+   "sigma5": 0.1471,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "073490",
+   "name": "LIG아큐버",
+   "kind": "near",
+   "close": 52100.0,
+   "total": 61,
+   "grade": "B",
+   "parts": {
+    "supply": 0.248,
+    "tight": 0.5,
+    "ichi": 0.8133333333333332,
+    "fire": 1.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 66.9,
+   "sigma5": 0.1334,
+   "stages": {
+    "s1": false,
+    "s2": false,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "294870",
+   "name": "IPARK현대산업개발",
+   "kind": "near",
+   "close": 26300.0,
+   "total": 60,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 0.5,
+    "ichi": 0.8133333333333332,
+    "fire": 0.72
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0019,
+   "rsi": 63.4,
+   "sigma5": 0.0556,
+   "stages": {
+    "s1": true,
+    "s2": false,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.75
+  }
+ ]
+}
