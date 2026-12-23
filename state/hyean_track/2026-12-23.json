@@ -1,0 +1,365 @@
+{
+ "asof": "2026-12-23",
+ "cards": [
+  {
+   "code": "093520",
+   "name": "매커스",
+   "kind": "final",
+   "close": 35550.0,
+   "total": 77,
+   "grade": "A",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 1.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0014,
+   "rsi": 70.2,
+   "sigma5": 0.0826,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "347700",
+   "name": "스피어",
+   "kind": "watch",
+   "close": 28400.0,
+   "total": 68,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.74,
+    "fire": 0.72
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 67.9,
+   "sigma5": 0.1614,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "093320",
+   "name": "케이아이엔엑스",
+   "kind": "watch",
+   "close": 176500.0,
+   "total": 65,
+   "grade": "B",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 0.16
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0057,
+   "rsi": 64.2,
+   "sigma5": 0.0922,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "068270",
+   "name": "셀트리온",
+   "kind": "watch",
+   "close": 215000.0,
+   "total": 62,
+   "grade": "B",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.16
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0023,
+   "rsi": 51.8,
+   "sigma5": 0.0495,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "340570",
+   "name": "티앤엘",
+   "kind": "watch",
+   "close": 31200.0,
+   "total": 59,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 0.16
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 67.0,
+   "sigma5": 0.0674,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "211050",
+   "name": "인카금융서비스",
+   "kind": "watch",
+   "close": 10780.0,
+   "total": 58,
+   "grade": "B",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.5566666666666666,
+    "fire": 0.32
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 55.8,
+   "sigma5": 0.0534,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 6.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "054950",
+   "name": "제이브이엠",
+   "kind": "watch",
+   "close": 27800.0,
+   "total": 58,
+   "grade": "B",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0036,
+   "rsi": 64.1,
+   "sigma5": 0.043,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "032500",
+   "name": "케이엠더블유",
+   "kind": "watch",
+   "close": 25200.0,
+   "total": 55,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.6466666666666666,
+    "fire": 0.32
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 58.2,
+   "sigma5": 0.1269,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "002790",
+   "name": "아모레퍼시픽홀딩스",
+   "kind": "watch",
+   "close": 28350.0,
+   "total": 55,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.6466666666666666,
+    "fire": 0.32
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0018,
+   "rsi": 51.5,
+   "sigma5": 0.0479,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.1,
+   "defend": 0.0
+  },
+  {
+   "code": "003090",
+   "name": "대웅",
+   "kind": "watch",
+   "close": 17840.0,
+   "total": 55,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.6466666666666666,
+    "fire": 0.32
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0073,
+   "rsi": 59.9,
+   "sigma5": 0.0485,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "192820",
+   "name": "코스맥스",
+   "kind": "watch",
+   "close": 349000.0,
+   "total": 55,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0057,
+   "rsi": 61.6,
+   "sigma5": 0.0871,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "023410",
+   "name": "유진기업",
+   "kind": "watch",
+   "close": 3450.0,
+   "total": 52,
+   "grade": "C",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.5566666666666666,
+    "fire": 0.32
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 58.4,
+   "sigma5": 0.036,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 6.0,
+   "absorb": 0.1,
+   "defend": 0.0
+  }
+ ]
+}
