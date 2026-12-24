@@ -25100,8 +25100,8 @@
   ]
  ],
  "flow_from": "2023-06-21",
- "mode": "evening",
- "run_at": "2026-12-24 20:07",
+ "mode": "morning",
+ "run_at": "2026-12-25 07:32",
  "veto_today": {},
  "nxt_n": 9
 }
