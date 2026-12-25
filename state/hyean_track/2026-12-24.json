@@ -2,44 +2,14 @@
  "asof": "2026-12-24",
  "cards": [
   {
-   "code": "043150",
-   "name": "바텍",
-   "kind": "watch",
-   "close": 17860.0,
-   "total": 70,
-   "grade": "A",
-   "parts": {
-    "supply": 0.752,
-    "tight": 1.0,
-    "ichi": 0.6466666666666666,
-    "fire": 0.68
-   },
-   "minus": [
-    "코스닥 지수가 구름 아래"
-   ],
-   "venue": "pre",
-   "nxt": 0.0,
-   "rsi": 60.8,
-   "sigma5": 0.0401,
-   "stages": {
-    "s1": true,
-    "s2": true,
-    "s3": true,
-    "s4": false
-   },
-   "ichi": 7.0,
-   "absorb": 0.1,
-   "defend": 0.667
-  },
-  {
    "code": "093320",
    "name": "케이아이엔엑스",
    "kind": "watch",
    "close": 176800.0,
-   "total": 69,
-   "grade": "B",
+   "total": 81,
+   "grade": "A",
    "parts": {
-    "supply": 0.5,
+    "supply": 1.0,
     "tight": 1.0,
     "ichi": 0.9066666666666666,
     "fire": 0.56
@@ -62,16 +32,106 @@
    "defend": 0.333
   },
   {
-   "code": "340570",
-   "name": "티앤엘",
+   "code": "043150",
+   "name": "바텍",
    "kind": "watch",
-   "close": 31200.0,
-   "total": 61,
+   "close": 17860.0,
+   "total": 76,
+   "grade": "A",
+   "parts": {
+    "supply": 1.0,
+    "tight": 1.0,
+    "ichi": 0.6466666666666666,
+    "fire": 0.68
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 60.8,
+   "sigma5": 0.0401,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.1,
+   "defend": 0.667
+  },
+  {
+   "code": "079940",
+   "name": "가비아",
+   "kind": "watch",
+   "close": 49150.0,
+   "total": 64,
+   "grade": "B",
+   "parts": {
+    "supply": 1.0,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.002,
+   "rsi": 58.6,
+   "sigma5": 0.0654,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.1,
+   "defend": 0.333
+  },
+  {
+   "code": "018880",
+   "name": "한온시스템",
+   "kind": "watch",
+   "close": 3860.0,
+   "total": 59,
    "grade": "B",
    "parts": {
     "supply": 0.752,
     "tight": 1.0,
-    "ichi": 0.9066666666666666,
+    "ichi": 0.8333333333333334,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 63.8,
+   "sigma5": 0.0801,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 9.0,
+   "absorb": 0.0,
+   "defend": 0.333
+  },
+  {
+   "code": "093520",
+   "name": "매커스",
+   "kind": "watch",
+   "close": 35600.0,
+   "total": 58,
+   "grade": "B",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
     "fire": 0.0
    },
    "minus": [
@@ -79,17 +139,17 @@
    ],
    "venue": "pre",
    "nxt": 0.0,
-   "rsi": 67.0,
-   "sigma5": 0.0672,
+   "rsi": 70.3,
+   "sigma5": 0.082,
    "stages": {
     "s1": true,
     "s2": true,
     "s3": true,
     "s4": false
    },
-   "ichi": 8.0,
+   "ichi": 7.0,
    "absorb": 0.0,
-   "defend": 0.667
+   "defend": 0.333
   },
   {
    "code": "054950",
@@ -122,36 +182,6 @@
    "defend": 0.667
   },
   {
-   "code": "079940",
-   "name": "가비아",
-   "kind": "watch",
-   "close": 49150.0,
-   "total": 58,
-   "grade": "B",
-   "parts": {
-    "supply": 0.752,
-    "tight": 1.0,
-    "ichi": 0.8133333333333332,
-    "fire": 0.0
-   },
-   "minus": [
-    "코스닥 지수가 구름 아래"
-   ],
-   "venue": "pre",
-   "nxt": -0.002,
-   "rsi": 58.6,
-   "sigma5": 0.0654,
-   "stages": {
-    "s1": true,
-    "s2": true,
-    "s3": true,
-    "s4": false
-   },
-   "ichi": 7.0,
-   "absorb": 0.1,
-   "defend": 0.333
-  },
-  {
    "code": "125490",
    "name": "한라캐스트",
    "kind": "watch",
@@ -180,36 +210,6 @@
    "ichi": 8.0,
    "absorb": 0.1,
    "defend": 0.667
-  },
-  {
-   "code": "000270",
-   "name": "기아",
-   "kind": "watch",
-   "close": 111900.0,
-   "total": 57,
-   "grade": "B",
-   "parts": {
-    "supply": 0.5,
-    "tight": 1.0,
-    "ichi": 0.6466666666666666,
-    "fire": 0.4
-   },
-   "minus": [
-    "코스피 지수가 구름 아래"
-   ],
-   "venue": "pre",
-   "nxt": 0.0,
-   "rsi": 72.9,
-   "sigma5": 0.064,
-   "stages": {
-    "s1": true,
-    "s2": true,
-    "s3": true,
-    "s4": false
-   },
-   "ichi": 7.0,
-   "absorb": 0.0,
-   "defend": 0.5
   },
   {
    "code": "011210",
@@ -242,76 +242,76 @@
    "defend": 0.833
   },
   {
-   "code": "018880",
-   "name": "한온시스템",
+   "code": "023410",
+   "name": "유진기업",
    "kind": "watch",
-   "close": 3860.0,
-   "total": 52,
-   "grade": "C",
+   "close": 3435.0,
+   "total": 57,
+   "grade": "B",
    "parts": {
-    "supply": 0.5,
+    "supply": 1.0,
     "tight": 1.0,
-    "ichi": 0.8333333333333334,
+    "ichi": 0.5566666666666666,
     "fire": 0.0
    },
    "minus": [
-    "코스피 지수가 구름 아래"
+    "코스닥 지수가 구름 아래"
    ],
    "venue": "main",
    "nxt": null,
-   "rsi": 63.8,
-   "sigma5": 0.0801,
+   "rsi": 56.8,
+   "sigma5": 0.036,
    "stages": {
     "s1": true,
     "s2": true,
     "s3": true,
     "s4": false
    },
-   "ichi": 9.0,
-   "absorb": 0.0,
+   "ichi": 6.0,
+   "absorb": 0.2,
    "defend": 0.333
   },
   {
-   "code": "192820",
-   "name": "코스맥스",
+   "code": "068270",
+   "name": "셀트리온",
    "kind": "watch",
-   "close": 343500.0,
-   "total": 52,
-   "grade": "C",
+   "close": 212000.0,
+   "total": 56,
+   "grade": "B",
    "parts": {
-    "supply": 0.5,
+    "supply": 0.752,
     "tight": 1.0,
-    "ichi": 0.8133333333333332,
+    "ichi": 0.7233333333333333,
     "fire": 0.0
    },
    "minus": [
     "코스피 지수가 구름 아래"
    ],
    "venue": "pre",
-   "nxt": 0.0015,
-   "rsi": 58.1,
-   "sigma5": 0.0873,
+   "nxt": 0.0024,
+   "rsi": 48.6,
+   "sigma5": 0.0497,
    "stages": {
     "s1": true,
     "s2": true,
     "s3": true,
     "s4": false
    },
-   "ichi": 7.0,
+   "ichi": 6.0,
    "absorb": 0.0,
-   "defend": 0.333
+   "defend": 0.167
   },
   {
-   "code": "093520",
-   "name": "매커스",
+   "code": "340570",
+   "name": "티앤엘",
    "kind": "watch",
-   "close": 35600.0,
-   "total": 52,
-   "grade": "C",
+   "close": 31200.0,
+   "total": 55,
+   "grade": "B",
    "parts": {
     "supply": 0.5,
     "tight": 1.0,
-    "ichi": 0.8133333333333332,
+    "ichi": 0.9066666666666666,
     "fire": 0.0
    },
    "minus": [
@@ -319,38 +319,8 @@
    ],
    "venue": "pre",
    "nxt": 0.0,
-   "rsi": 70.3,
-   "sigma5": 0.082,
-   "stages": {
-    "s1": true,
-    "s2": true,
-    "s3": true,
-    "s4": false
-   },
-   "ichi": 7.0,
-   "absorb": 0.0,
-   "defend": 0.333
-  },
-  {
-   "code": "347700",
-   "name": "스피어",
-   "kind": "watch",
-   "close": 27050.0,
-   "total": 50,
-   "grade": "C",
-   "parts": {
-    "supply": 0.5,
-    "tight": 1.0,
-    "ichi": 0.74,
-    "fire": 0.0
-   },
-   "minus": [
-    "코스닥 지수가 구름 아래"
-   ],
-   "venue": "main",
-   "nxt": null,
-   "rsi": 61.3,
-   "sigma5": 0.1614,
+   "rsi": 67.0,
+   "sigma5": 0.0672,
    "stages": {
     "s1": true,
     "s2": true,
@@ -358,6 +328,36 @@
     "s4": false
    },
    "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.667
+  },
+  {
+   "code": "211050",
+   "name": "인카금융서비스",
+   "kind": "watch",
+   "close": 10800.0,
+   "total": 54,
+   "grade": "C",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.5566666666666666,
+    "fire": 0.16
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0065,
+   "rsi": 56.1,
+   "sigma5": 0.0534,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 6.0,
    "absorb": 0.0,
    "defend": 0.5
   }
