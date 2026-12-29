@@ -1,0 +1,365 @@
+{
+ "asof": "2026-12-29",
+ "cards": [
+  {
+   "code": "054950",
+   "name": "제이브이엠",
+   "kind": "watch",
+   "close": 28900.0,
+   "total": 79,
+   "grade": "A",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 0.72
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 74.0,
+   "sigma5": 0.0435,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 1.0
+  },
+  {
+   "code": "295310",
+   "name": "에이치브이엠",
+   "kind": "watch",
+   "close": 88800.0,
+   "total": 74,
+   "grade": "A",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.8333333333333334,
+    "fire": 0.84
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 73.1,
+   "sigma5": 0.1794,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 9.0,
+   "absorb": 0.0,
+   "defend": 0.75
+  },
+  {
+   "code": "121600",
+   "name": "나노신소재",
+   "kind": "watch",
+   "close": 90100.0,
+   "total": 73,
+   "grade": "A",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 0.72
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0011,
+   "rsi": 67.1,
+   "sigma5": 0.1336,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "010060",
+   "name": "OCI홀딩스",
+   "kind": "watch",
+   "close": 234500.0,
+   "total": 68,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.6466666666666666,
+    "fire": 0.84
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0043,
+   "rsi": 69.6,
+   "sigma5": 0.1359,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "455900",
+   "name": "엔젤로보틱스",
+   "kind": "watch",
+   "close": 21900.0,
+   "total": 64,
+   "grade": "B",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.74,
+    "fire": 0.32
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 60.1,
+   "sigma5": 0.0877,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "093320",
+   "name": "케이아이엔엑스",
+   "kind": "watch",
+   "close": 176800.0,
+   "total": 61,
+   "grade": "B",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 63.5,
+   "sigma5": 0.0906,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.75
+  },
+  {
+   "code": "043150",
+   "name": "바텍",
+   "kind": "watch",
+   "close": 17930.0,
+   "total": 61,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.74,
+    "fire": 0.44
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": -0.0006,
+   "rsi": 61.6,
+   "sigma5": 0.04,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.2,
+   "defend": 0.75
+  },
+  {
+   "code": "068270",
+   "name": "셀트리온",
+   "kind": "watch",
+   "close": 224000.0,
+   "total": 60,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.32
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 59.7,
+   "sigma5": 0.0506,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "092870",
+   "name": "엑시콘",
+   "kind": "watch",
+   "close": 70000.0,
+   "total": 59,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 0.16
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 60.7,
+   "sigma5": 0.1882,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.75
+  },
+  {
+   "code": "079940",
+   "name": "가비아",
+   "kind": "watch",
+   "close": 49700.0,
+   "total": 58,
+   "grade": "B",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.0
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 64.4,
+   "sigma5": 0.0654,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.1,
+   "defend": 0.75
+  },
+  {
+   "code": "125490",
+   "name": "한라캐스트",
+   "kind": "watch",
+   "close": 15440.0,
+   "total": 58,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.74,
+    "fire": 0.32
+   },
+   "minus": [
+    "코스닥 지수가 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 64.2,
+   "sigma5": 0.1509,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.75
+  },
+  {
+   "code": "018880",
+   "name": "한온시스템",
+   "kind": "watch",
+   "close": 3950.0,
+   "total": 58,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.74,
+    "fire": 0.32
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 66.1,
+   "sigma5": 0.0763,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  }
+ ]
+}
