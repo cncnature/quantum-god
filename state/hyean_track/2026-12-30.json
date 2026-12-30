@@ -1,0 +1,345 @@
+{
+ "asof": "2026-12-30",
+ "cards": [
+  {
+   "code": "121600",
+   "name": "나노신소재",
+   "kind": "final",
+   "close": 96200.0,
+   "total": 85,
+   "grade": "S",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.9066666666666666,
+    "fire": 1.0
+   },
+   "minus": [],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 71.5,
+   "sigma5": 0.1345,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "000250",
+   "name": "삼천당제약",
+   "kind": "final",
+   "close": 259000.0,
+   "total": 82,
+   "grade": "A",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.8333333333333334,
+    "fire": 1.0
+   },
+   "minus": [],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 74.4,
+   "sigma5": 0.138,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true
+   },
+   "ichi": 9.0,
+   "absorb": 0.0,
+   "defend": 0.75
+  },
+  {
+   "code": "068270",
+   "name": "셀트리온",
+   "kind": "watch",
+   "close": 232000.0,
+   "total": 76,
+   "grade": "A",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.72
+   },
+   "minus": [
+    "코스피 지수가 구름 아래"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 65.3,
+   "sigma5": 0.0509,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "295310",
+   "name": "에이치브이엠",
+   "kind": "watch",
+   "close": 90700.0,
+   "total": 76,
+   "grade": "A",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.8333333333333334,
+    "fire": 0.72
+   },
+   "minus": [],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 74.2,
+   "sigma5": 0.1779,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 9.0,
+   "absorb": 0.0,
+   "defend": 0.75
+  },
+  {
+   "code": "035900",
+   "name": "JYP Ent.",
+   "kind": "watch",
+   "close": 52800.0,
+   "total": 73,
+   "grade": "A",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.6466666666666666,
+    "fire": 0.6
+   },
+   "minus": [],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 67.5,
+   "sigma5": 0.1059,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.5
+  },
+  {
+   "code": "078600",
+   "name": "대주전자재료",
+   "kind": "watch",
+   "close": 120400.0,
+   "total": 73,
+   "grade": "A",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.6466666666666666,
+    "fire": 0.84
+   },
+   "minus": [],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 65.8,
+   "sigma5": 0.1427,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.1,
+   "defend": 0.25
+  },
+  {
+   "code": "053030",
+   "name": "바이넥스",
+   "kind": "watch",
+   "close": 11490.0,
+   "total": 71,
+   "grade": "A",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.74,
+    "fire": 0.84
+   },
+   "minus": [
+    "RSI 84 단기 과열"
+   ],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 83.8,
+   "sigma5": 0.1015,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "388720",
+   "name": "유일로보틱스",
+   "kind": "watch",
+   "close": 68400.0,
+   "total": 70,
+   "grade": "A",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.5566666666666666,
+    "fire": 0.6
+   },
+   "minus": [],
+   "venue": "pre",
+   "nxt": -0.0015,
+   "rsi": 66.3,
+   "sigma5": 0.0751,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 6.0,
+   "absorb": 0.1,
+   "defend": 0.25
+  },
+  {
+   "code": "206650",
+   "name": "유바이오로직스",
+   "kind": "watch",
+   "close": 9230.0,
+   "total": 70,
+   "grade": "A",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.5566666666666666,
+    "fire": 0.6
+   },
+   "minus": [],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 60.5,
+   "sigma5": 0.0552,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 6.0,
+   "absorb": 0.1,
+   "defend": 0.5
+  },
+  {
+   "code": "358570",
+   "name": "지아이이노베이션",
+   "kind": "watch",
+   "close": 11880.0,
+   "total": 69,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.74,
+    "fire": 0.56
+   },
+   "minus": [],
+   "venue": "pre",
+   "nxt": 0.0008,
+   "rsi": 70.9,
+   "sigma5": 0.1156,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 8.0,
+   "absorb": 0.0,
+   "defend": 0.25
+  },
+  {
+   "code": "079940",
+   "name": "가비아",
+   "kind": "watch",
+   "close": 49900.0,
+   "total": 67,
+   "grade": "B",
+   "parts": {
+    "supply": 0.752,
+    "tight": 1.0,
+    "ichi": 0.8133333333333332,
+    "fire": 0.16
+   },
+   "minus": [],
+   "venue": "pre",
+   "nxt": 0.0,
+   "rsi": 66.4,
+   "sigma5": 0.0649,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.1,
+   "defend": 0.75
+  },
+  {
+   "code": "048410",
+   "name": "현대바이오",
+   "kind": "watch",
+   "close": 7390.0,
+   "total": 67,
+   "grade": "B",
+   "parts": {
+    "supply": 0.5,
+    "tight": 1.0,
+    "ichi": 0.6466666666666666,
+    "fire": 0.6
+   },
+   "minus": [],
+   "venue": "main",
+   "nxt": null,
+   "rsi": 62.6,
+   "sigma5": 0.1123,
+   "stages": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": false
+   },
+   "ichi": 7.0,
+   "absorb": 0.0,
+   "defend": 0.75
+  }
+ ]
+}
