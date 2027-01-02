@@ -1,223 +1,321 @@
 {
  "run": {
-  "date": "2026-12-24",
-  "ran_at": "2026-12-26 05:49",
-  "seed": 63789,
+  "date": "2026-12-30",
+  "ran_at": "2027-01-02 06:01",
+  "seed": 69362,
   "gens": 25,
   "pop": 64,
-  "evaluated": 2029,
+  "evaluated": 2210,
   "admitted": [],
-  "pbo": 0.04285714285714286,
-  "n_eff": 2724,
-  "sec": 371.0
+  "pbo": 0.14285714285714285,
+  "n_eff": 3254,
+  "sec": 320.5
  },
  "history": [
   {
    "gen": 0,
-   "best": 0.607,
-   "best_t": 0.23,
-   "median": -5.176,
+   "best": 1.147,
+   "best_t": 0.77,
+   "median": -6.133,
    "uniq": 64,
-   "label": "거래량 실린 상승↑ · 상위 5% · 20일 보유"
+   "label": "앞쪽 양운↓×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 1,
-   "best": 2.074,
-   "best_t": 1.94,
-   "median": -3.716,
-   "uniq": 63,
-   "label": "급등일 없음↓×2 + 거래 한산함↑×2 + 거래량 실린 상승↑ · 상위 15% · 20일 보유"
+   "best": 1.147,
+   "best_t": 0.77,
+   "median": -2.939,
+   "uniq": 62,
+   "label": "앞쪽 양운↓×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 2,
-   "best": 2.087,
-   "best_t": 1.95,
-   "median": -2.223,
-   "uniq": 63,
-   "label": "급등일 없음↓×2 + 거래 한산함↑×2 + 거래량 실린 상승↑ · 상위 20% · 20일 보유"
+   "best": 1.315,
+   "best_t": 1.06,
+   "median": -2.407,
+   "uniq": 61,
+   "label": "최근 5일 하락폭↑×3 + 이동평균 정배열↓×3 · 상위 5% · 10일 보유"
   },
   {
    "gen": 3,
-   "best": 2.619,
-   "best_t": 2.11,
-   "median": -1.555,
-   "uniq": 63,
-   "label": "급등일 없음↓×2 + 거래 한산함↑×2 + 거래량 실린 상승↓ · 상위 20% · 20일 보유"
+   "best": 1.315,
+   "best_t": 1.06,
+   "median": -2.244,
+   "uniq": 60,
+   "label": "최근 5일 하락폭↑×3 + 이동평균 정배열↓×3 · 상위 5% · 10일 보유"
   },
   {
    "gen": 4,
-   "best": 3.367,
-   "best_t": 2.86,
-   "median": -0.06,
-   "uniq": 58,
-   "label": "급등일 없음↓×2 + 거래 한산함↑×2 + 거래량 실린 상승↓ · 상위 10% · 20일 보유"
+   "best": 1.96,
+   "best_t": 1.82,
+   "median": -1.136,
+   "uniq": 59,
+   "label": "앞쪽 양운↓×2 + 최근 5일 하락폭↑×3 + 이동평균 정배열↓×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 5,
-   "best": 3.83,
-   "best_t": 3.08,
-   "median": -0.76,
-   "uniq": 60,
-   "label": "거래 한산함↑×2 · 상위 15% · 20일 보유"
+   "best": 2.177,
+   "best_t": 1.92,
+   "median": -1.006,
+   "uniq": 58,
+   "label": "20일선 위 거리↓×3 + 앞쪽 양운↓×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 6,
-   "best": 4.14,
-   "best_t": 3.51,
-   "median": -0.407,
-   "uniq": 62,
-   "label": "거래 한산함↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
+   "best": 2.707,
+   "best_t": 2.69,
+   "median": 0.321,
+   "uniq": 59,
+   "label": "앞쪽 양운↓×2 + 거래 한산함↑×2 + 최근 5일 하락폭↑×3 + 이동평균 정배열↓×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 7,
-   "best": 4.14,
-   "best_t": 3.51,
-   "median": -0.768,
-   "uniq": 60,
-   "label": "거래 한산함↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
+   "best": 3.341,
+   "best_t": 2.71,
+   "median": 0.676,
+   "uniq": 58,
+   "label": "거래 한산함↑×2 + 최근 5일 하락폭↑×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 8,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": 1.371,
-   "uniq": 56,
-   "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
+   "best": 3.341,
+   "best_t": 2.71,
+   "median": 0.81,
+   "uniq": 60,
+   "label": "거래 한산함↑×2 + 최근 5일 하락폭↑×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 9,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": 0.69,
-   "uniq": 58,
-   "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
+   "best": 4.197,
+   "best_t": 3.45,
+   "median": 1.278,
+   "uniq": 60,
+   "label": "거래 한산함↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 10,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": 0.234,
-   "uniq": 59,
-   "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
+   "best": 4.197,
+   "best_t": 3.45,
+   "median": 1.228,
+   "uniq": 58,
+   "label": "거래 한산함↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 11,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": -0.01,
-   "uniq": 54,
-   "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
+   "best": 4.197,
+   "best_t": 3.45,
+   "median": 1.341,
+   "uniq": 59,
+   "label": "거래 한산함↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 12,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": 1.149,
-   "uniq": 51,
-   "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
+   "best": 4.197,
+   "best_t": 3.45,
+   "median": 1.235,
+   "uniq": 58,
+   "label": "거래 한산함↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 13,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": -0.016,
-   "uniq": 56,
+   "best": 4.533,
+   "best_t": 3.78,
+   "median": 1.575,
+   "uniq": 57,
    "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
   },
   {
    "gen": 14,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": 1.174,
-   "uniq": 54,
+   "best": 4.533,
+   "best_t": 3.78,
+   "median": 1.527,
+   "uniq": 57,
    "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
   },
   {
    "gen": 15,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": 1.198,
-   "uniq": 58,
+   "best": 4.533,
+   "best_t": 3.78,
+   "median": 1.412,
+   "uniq": 54,
    "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
   },
   {
    "gen": 16,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": 1.266,
-   "uniq": 56,
+   "best": 4.533,
+   "best_t": 3.78,
+   "median": 0.556,
+   "uniq": 54,
    "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
   },
   {
    "gen": 17,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": 0.756,
-   "uniq": 55,
+   "best": 4.533,
+   "best_t": 3.78,
+   "median": 0.352,
+   "uniq": 54,
    "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
   },
   {
    "gen": 18,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": 1.488,
-   "uniq": 53,
-   "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
+   "best": 4.583,
+   "best_t": 3.95,
+   "median": 0.896,
+   "uniq": 58,
+   "label": "급등일 없음↓ + 거래 한산함↑×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 19,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": 0.99,
-   "uniq": 51,
-   "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
+   "best": 4.583,
+   "best_t": 3.95,
+   "median": 1.002,
+   "uniq": 57,
+   "label": "급등일 없음↓ + 거래 한산함↑×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 20,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": 1.894,
-   "uniq": 56,
-   "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
+   "best": 4.583,
+   "best_t": 3.95,
+   "median": 1.062,
+   "uniq": 58,
+   "label": "급등일 없음↓ + 거래 한산함↑×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 21,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": 1.682,
-   "uniq": 59,
-   "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
+   "best": 4.583,
+   "best_t": 3.95,
+   "median": 0.529,
+   "uniq": 58,
+   "label": "급등일 없음↓ + 거래 한산함↑×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 22,
-   "best": 4.437,
-   "best_t": 3.69,
-   "median": 0.567,
-   "uniq": 58,
-   "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
+   "best": 4.583,
+   "best_t": 3.95,
+   "median": 0.876,
+   "uniq": 57,
+   "label": "급등일 없음↓ + 거래 한산함↑×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 23,
-   "best": 4.508,
-   "best_t": 3.88,
-   "median": 1.565,
-   "uniq": 53,
-   "label": "거래 한산함↑×3 + 변동폭 수축↓ · 상위 5% · 20일 보유"
+   "best": 4.583,
+   "best_t": 3.95,
+   "median": 1.008,
+   "uniq": 56,
+   "label": "급등일 없음↓ + 거래 한산함↑×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 24,
-   "best": 4.508,
-   "best_t": 3.88,
-   "median": 1.253,
+   "best": 4.583,
+   "best_t": 3.95,
+   "median": 2.019,
    "uniq": 54,
-   "label": "거래 한산함↑×3 + 변동폭 수축↓ · 상위 5% · 20일 보유"
+   "label": "급등일 없음↓ + 거래 한산함↑×3 · 상위 5% · 20일 보유"
   }
  ],
  "court": {
   "rows": [
    {
-    "gid": "Gd18b6428fa",
-    "label": "거래 한산함↑×3 + 변동폭 수축↓ · 상위 5% · 20일 보유",
+    "gid": "Gc729221265",
+    "label": "조용한 흡수일↓×2 + 거래 한산함↑×3 + 가격폭 좁아짐↓×2 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "absorb",
+       -1,
+       2
+      ],
+      [
+       "illiq",
+       1,
+       3
+      ],
+      [
+       "range_comp",
+       -1,
+       2
+      ]
+     ],
+     "top_q": 0.05,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "mutant",
+     "gid": "Gc729221265",
+     "label": "조용한 흡수일↓×2 + 거래 한산함↑×3 + 가격폭 좁아짐↓×2 · 상위 5% · 20일 보유"
+    },
+    "fit": 3.485,
+    "explore_t": 2.97,
+    "explore_ann": 0.15312520566923118,
+    "court_days": 750,
+    "court_ann": 0.17276738109724388,
+    "court_t": 2.49,
+    "court_p": 0.006417940445169412,
+    "court_sr": 1.34,
+    "court_daily_mean": 0.0006910695243889755,
+    "court_daily_sd": 0.008128534359352617,
+    "dsr": 0.433,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "운 보정 점수 43% — 기준 90% 미달"
+    ],
+    "track": "전체 기간"
+   },
+   {
+    "gid": "Gb5b7192616",
+    "label": "조용한 흡수일↓×3 + 급등일 없음↓ + 거래 한산함↑×3 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "absorb",
+       -1,
+       3
+      ],
+      [
+       "anti_max",
+       -1,
+       1
+      ],
+      [
+       "illiq",
+       1,
+       3
+      ]
+     ],
+     "top_q": 0.05,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "mutant",
+     "gid": "Gb5b7192616",
+     "label": "조용한 흡수일↓×3 + 급등일 없음↓ + 거래 한산함↑×3 · 상위 5% · 20일 보유"
+    },
+    "fit": 3.497,
+    "explore_t": 2.99,
+    "explore_ann": 0.14475951266239884,
+    "court_days": 750,
+    "court_ann": 0.15531788208022443,
+    "court_t": 2.25,
+    "court_p": 0.012356323043860251,
+    "court_sr": 1.32,
+    "court_daily_mean": 0.0006212715283208977,
+    "court_daily_sd": 0.007429958790192202,
+    "dsr": 0.417,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "운 보정 점수 42% — 기준 90% 미달"
+    ],
+    "track": "전체 기간"
+   },
+   {
+    "gid": "Gfa68dfeb1b",
+    "label": "거래 한산함↑×3 + 가격폭 좁아짐↓×2 · 상위 5% · 20일 보유",
     "genome": {
      "genes": [
       [
@@ -226,9 +324,53 @@
        3
       ],
       [
-       "vcp",
+       "range_comp",
+       -1,
+       2
+      ]
+     ],
+     "top_q": 0.05,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "mutant",
+     "gid": "Gfa68dfeb1b",
+     "label": "거래 한산함↑×3 + 가격폭 좁아짐↓×2 · 상위 5% · 20일 보유"
+    },
+    "fit": 4.462,
+    "explore_t": 3.83,
+    "explore_ann": 0.18518232206900692,
+    "court_days": 750,
+    "court_ann": 0.1750417306823211,
+    "court_t": 2.45,
+    "court_p": 0.007200636666397808,
+    "court_sr": 1.31,
+    "court_daily_mean": 0.0007001669227292844,
+    "court_daily_sd": 0.008480527531549695,
+    "dsr": 0.406,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "운 보정 점수 41% — 기준 90% 미달"
+    ],
+    "track": "전체 기간"
+   },
+   {
+    "gid": "G5d1aa6dfcf",
+    "label": "급등일 없음↓ + 거래 한산함↑×3 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "anti_max",
        -1,
        1
+      ],
+      [
+       "illiq",
+       1,
+       3
       ]
      ],
      "top_q": 0.05,
@@ -236,26 +378,71 @@
      "exit": "time",
      "regime": "any",
      "origin": "child",
-     "gid": "Gd18b6428fa",
-     "label": "거래 한산함↑×3 + 변동폭 수축↓ · 상위 5% · 20일 보유"
+     "gid": "G5d1aa6dfcf",
+     "label": "급등일 없음↓ + 거래 한산함↑×3 · 상위 5% · 20일 보유"
     },
-    "fit": 4.508,
-    "explore_t": 3.88,
-    "explore_ann": 0.16724358012810633,
+    "fit": 4.583,
+    "explore_t": 3.95,
+    "explore_ann": 0.18856651794762028,
     "court_days": 750,
-    "court_ann": 0.15723430933077734,
-    "court_t": 2.64,
-    "court_p": 0.004163880002556297,
-    "court_sr": 1.54,
-    "court_daily_mean": 0.0006289372373231094,
-    "court_daily_sd": 0.006475210319758144,
-    "dsr": 0.579,
+    "court_ann": 0.15377713683872063,
+    "court_t": 2.02,
+    "court_p": 0.021911121752471674,
+    "court_sr": 1.24,
+    "court_daily_mean": 0.0006151085473548825,
+    "court_daily_sd": 0.007871061566654918,
+    "dsr": 0.36,
     "exposure": 1.0,
     "court_pass": false,
     "vault": null,
     "promote": false,
     "reasons": [
-     "운 보정 점수 58% — 기준 90% 미달"
+     "운 보정 점수 36% — 기준 90% 미달"
+    ],
+    "track": "전체 기간"
+   },
+   {
+    "gid": "G757fac2db7",
+    "label": "20일선 위 거리↓ + 거래 한산함↑×3 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "dist_ma20",
+       -1,
+       1
+      ],
+      [
+       "illiq",
+       1,
+       3
+      ]
+     ],
+     "top_q": 0.05,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "mutant",
+     "gid": "G757fac2db7",
+     "label": "20일선 위 거리↓ + 거래 한산함↑×3 · 상위 5% · 20일 보유"
+    },
+    "fit": 3.518,
+    "explore_t": 2.89,
+    "explore_ann": 0.1281586192549199,
+    "court_days": 750,
+    "court_ann": 0.12248403862212687,
+    "court_t": 1.88,
+    "court_p": 0.029793477310541605,
+    "court_sr": 1.14,
+    "court_daily_mean": 0.0004899361544885074,
+    "court_daily_sd": 0.006783187803947401,
+    "dsr": 0.302,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 1.88 — 기준 2.0 미달",
+     "운 보정 점수 30% — 기준 90% 미달"
     ],
     "track": "전체 기간"
    },
@@ -278,29 +465,507 @@
      "gid": "G44c87dec20",
      "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
     },
-    "fit": 4.437,
-    "explore_t": 3.69,
-    "explore_ann": 0.14399550968655078,
+    "fit": 4.533,
+    "explore_t": 3.78,
+    "explore_ann": 0.14287979331200182,
     "court_days": 750,
-    "court_ann": 0.10961705104749568,
-    "court_t": 2.31,
-    "court_p": 0.010454338981405242,
-    "court_sr": 1.33,
-    "court_daily_mean": 0.0004384682041899827,
-    "court_daily_sd": 0.005204143702494907,
-    "dsr": 0.438,
+    "court_ann": 0.09283234108844685,
+    "court_t": 1.88,
+    "court_p": 0.030381781309822053,
+    "court_sr": 1.12,
+    "court_daily_mean": 0.00037132936435378737,
+    "court_daily_sd": 0.005239794826728133,
+    "dsr": 0.289,
     "exposure": 1.0,
     "court_pass": false,
     "vault": null,
     "promote": false,
     "reasons": [
-     "운 보정 점수 44% — 기준 90% 미달"
+     "확신도 1.88 — 기준 2.0 미달",
+     "운 보정 점수 29% — 기준 90% 미달"
     ],
     "track": "전체 기간"
    },
    {
-    "gid": "G7bcdb45783",
-    "label": "주봉 구름 위↑ + 거래 한산함↑×2 + 최근 5일 하락폭↑ · 상위 10% · 20일 보유",
+    "gid": "Gce9267467a",
+    "label": "일목 판정 점수↑ + 거래 한산함↑×3 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "ichi_score",
+       1,
+       1
+      ],
+      [
+       "illiq",
+       1,
+       3
+      ]
+     ],
+     "top_q": 0.05,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "child",
+     "gid": "Gce9267467a",
+     "label": "일목 판정 점수↑ + 거래 한산함↑×3 · 상위 5% · 20일 보유"
+    },
+    "fit": 3.8,
+    "explore_t": 3.54,
+    "explore_ann": 0.15229328852864826,
+    "court_days": 750,
+    "court_ann": 0.10334686392970571,
+    "court_t": 1.63,
+    "court_p": 0.05104827842941051,
+    "court_sr": 1.07,
+    "court_daily_mean": 0.00041338745571882284,
+    "court_daily_sd": 0.006092056651780461,
+    "dsr": 0.26,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 1.63 — 기준 2.0 미달",
+     "운 보정 점수 26% — 기준 90% 미달"
+    ],
+    "track": "전체 기간"
+   },
+   {
+    "gid": "G891390125d",
+    "label": "급등일 없음↓ + 거래 한산함↑×2 + 최근 5일 하락폭↑×3 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "anti_max",
+       -1,
+       1
+      ],
+      [
+       "illiq",
+       1,
+       2
+      ],
+      [
+       "rev_5",
+       1,
+       3
+      ]
+     ],
+     "top_q": 0.05,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "child",
+     "gid": "G891390125d",
+     "label": "급등일 없음↓ + 거래 한산함↑×2 + 최근 5일 하락폭↑×3 · 상위 5% · 20일 보유"
+    },
+    "fit": 3.627,
+    "explore_t": 3.12,
+    "explore_ann": 0.12175796107330684,
+    "court_days": 750,
+    "court_ann": 0.10435338924163923,
+    "court_t": 1.86,
+    "court_p": 0.03116969431387695,
+    "court_sr": 1.01,
+    "court_daily_mean": 0.0004174135569665569,
+    "court_daily_sd": 0.00653066915391469,
+    "dsr": 0.228,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 1.86 — 기준 2.0 미달",
+     "운 보정 점수 23% — 기준 90% 미달"
+    ],
+    "track": "전체 기간"
+   },
+   {
+    "gid": "G93c7bde7cf",
+    "label": "급등일 없음↓ + 거래 한산함↑×3 + 가격폭 좁아짐↓×2 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "anti_max",
+       -1,
+       1
+      ],
+      [
+       "illiq",
+       1,
+       3
+      ],
+      [
+       "range_comp",
+       -1,
+       2
+      ]
+     ],
+     "top_q": 0.05,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "child",
+     "gid": "G93c7bde7cf",
+     "label": "급등일 없음↓ + 거래 한산함↑×3 + 가격폭 좁아짐↓×2 · 상위 5% · 20일 보유"
+    },
+    "fit": 4.12,
+    "explore_t": 3.61,
+    "explore_ann": 0.1735852535089538,
+    "court_days": 750,
+    "court_ann": 0.13527986782709758,
+    "court_t": 1.84,
+    "court_p": 0.03268890130733193,
+    "court_sr": 0.99,
+    "court_daily_mean": 0.0005411194713083904,
+    "court_daily_sd": 0.008684081649242238,
+    "dsr": 0.213,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 1.84 — 기준 2.0 미달",
+     "운 보정 점수 21% — 기준 90% 미달"
+    ],
+    "track": "전체 기간"
+   },
+   {
+    "gid": "Ga92c329d3b",
+    "label": "거래 한산함↑×2 + 거래량 실린 상승↑×2 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "illiq",
+       1,
+       2
+      ],
+      [
+       "obv_slope",
+       1,
+       2
+      ]
+     ],
+     "top_q": 0.05,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "child",
+     "gid": "Ga92c329d3b",
+     "label": "거래 한산함↑×2 + 거래량 실린 상승↑×2 · 상위 5% · 20일 보유"
+    },
+    "fit": 3.597,
+    "explore_t": 2.97,
+    "explore_ann": 0.1287878443198465,
+    "court_days": 750,
+    "court_ann": 0.0697358845312953,
+    "court_t": 1.21,
+    "court_p": 0.11406698318081543,
+    "court_sr": 0.68,
+    "court_daily_mean": 0.00027894353812518116,
+    "court_daily_sd": 0.006521025177192761,
+    "dsr": 0.09,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 1.21 — 기준 2.0 미달",
+     "운 보정 점수 9% — 기준 90% 미달",
+     "여러 후보 동시 검사 보정에서 탈락"
+    ],
+    "track": "전체 기간"
+   },
+   {
+    "gid": "G3a9a7ba453",
+    "label": "급등일 없음↓ + 주봉 구름 위↑×3 + 거래 한산함↑×3 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "anti_max",
+       -1,
+       1
+      ],
+      [
+       "ichi_week",
+       1,
+       3
+      ],
+      [
+       "illiq",
+       1,
+       3
+      ]
+     ],
+     "top_q": 0.05,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "mutant",
+     "gid": "G3a9a7ba453",
+     "label": "급등일 없음↓ + 주봉 구름 위↑×3 + 거래 한산함↑×3 · 상위 5% · 20일 보유"
+    },
+    "fit": 3.973,
+    "explore_t": 3.46,
+    "explore_ann": 0.18771667080885235,
+    "court_days": 750,
+    "court_ann": 0.0365809525978221,
+    "court_t": 0.52,
+    "court_p": 0.30243866402875197,
+    "court_sr": 0.32,
+    "court_daily_mean": 0.00014632381039128838,
+    "court_daily_sd": 0.007210406573697007,
+    "dsr": 0.026,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 0.52 — 기준 2.0 미달",
+     "운 보정 점수 3% — 기준 90% 미달",
+     "여러 후보 동시 검사 보정에서 탈락"
+    ],
+    "track": "전체 기간"
+   },
+   {
+    "gid": "G68c60aa3ac",
+    "label": "주봉 구름 위↑×3 + 거래 한산함↑×2 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "ichi_week",
+       1,
+       3
+      ],
+      [
+       "illiq",
+       1,
+       2
+      ]
+     ],
+     "top_q": 0.05,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "child",
+     "gid": "G68c60aa3ac",
+     "label": "주봉 구름 위↑×3 + 거래 한산함↑×2 · 상위 5% · 20일 보유"
+    },
+    "fit": 4.306,
+    "explore_t": 3.68,
+    "explore_ann": 0.17606327735991725,
+    "court_days": 750,
+    "court_ann": 0.015319867330732442,
+    "court_t": 0.23,
+    "court_p": 0.40832855727773043,
+    "court_sr": 0.14,
+    "court_daily_mean": 6.127946932292977e-05,
+    "court_daily_sd": 0.006770166118714296,
+    "dsr": 0.012,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 0.23 — 기준 2.0 미달",
+     "운 보정 점수 1% — 기준 90% 미달",
+     "여러 후보 동시 검사 보정에서 탈락"
+    ],
+    "track": "전체 기간"
+   },
+   {
+    "gid": "G29ca83573b",
+    "label": "거래 한산함↑×3 + 변동폭 수축↓×2 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "illiq",
+       1,
+       3
+      ],
+      [
+       "vcp",
+       -1,
+       2
+      ]
+     ],
+     "top_q": 0.05,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "mutant",
+     "gid": "G29ca83573b",
+     "label": "거래 한산함↑×3 + 변동폭 수축↓×2 · 상위 5% · 20일 보유"
+    },
+    "fit": 2.86,
+    "explore_t": 2.23,
+    "explore_ann": 0.18387714422124582,
+    "court_days": 280,
+    "court_ann": 0.3213388567641128,
+    "court_t": 2.6,
+    "court_p": 0.004663558434710113,
+    "court_sr": 2.64,
+    "court_daily_mean": 0.0012853554270564511,
+    "court_daily_sd": 0.007684172793557532,
+    "dsr": 0.433,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "운 보정 점수 43% — 기준 90% 미달"
+    ],
+    "track": "수급 기간"
+   },
+   {
+    "gid": "G832613d431",
+    "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 변동폭 수축↑ · 상위 15% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "illiq",
+       1,
+       3
+      ],
+      [
+       "mom_12_1",
+       1,
+       2
+      ],
+      [
+       "vcp",
+       1,
+       1
+      ]
+     ],
+     "top_q": 0.15,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "mutant",
+     "gid": "G832613d431",
+     "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 변동폭 수축↑ · 상위 15% · 20일 보유"
+    },
+    "fit": 3.101,
+    "explore_t": 2.59,
+    "explore_ann": 0.09857999107551582,
+    "court_days": 280,
+    "court_ann": 0.1511577834473116,
+    "court_t": 1.8,
+    "court_p": 0.035561643760588235,
+    "court_sr": 1.84,
+    "court_daily_mean": 0.0006046311337892464,
+    "court_daily_sd": 0.005194965884746372,
+    "dsr": 0.154,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 1.8 — 기준 2.0 미달",
+     "운 보정 점수 15% — 기준 90% 미달"
+    ],
+    "track": "수급 기간"
+   },
+   {
+    "gid": "G9a3619a459",
+    "label": "거래 한산함↑×3 + 1년 상승세↑×2 · 상위 10% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "illiq",
+       1,
+       3
+      ],
+      [
+       "mom_12_1",
+       1,
+       2
+      ]
+     ],
+     "top_q": 0.1,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "mutant",
+     "gid": "G9a3619a459",
+     "label": "거래 한산함↑×3 + 1년 상승세↑×2 · 상위 10% · 20일 보유"
+    },
+    "fit": 3.505,
+    "explore_t": 2.88,
+    "explore_ann": 0.13919263540828122,
+    "court_days": 280,
+    "court_ann": 0.161447378464474,
+    "court_t": 1.69,
+    "court_p": 0.04534550995588782,
+    "court_sr": 1.63,
+    "court_daily_mean": 0.0006457895138578959,
+    "court_daily_sd": 0.006280326669601011,
+    "dsr": 0.105,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 1.69 — 기준 2.0 미달",
+     "운 보정 점수 10% — 기준 90% 미달"
+    ],
+    "track": "수급 기간"
+   },
+   {
+    "gid": "Gf53e7e5a45",
+    "label": "외국인 연속 순매수↑ + 거래 한산함↑×3 + 1년 상승세↑×2 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "frgn_streak",
+       1,
+       1
+      ],
+      [
+       "illiq",
+       1,
+       3
+      ],
+      [
+       "mom_12_1",
+       1,
+       2
+      ]
+     ],
+     "top_q": 0.05,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "mutant",
+     "gid": "Gf53e7e5a45",
+     "label": "외국인 연속 순매수↑ + 거래 한산함↑×3 + 1년 상승세↑×2 · 상위 5% · 20일 보유"
+    },
+    "fit": 2.941,
+    "explore_t": 2.43,
+    "explore_ann": 0.1321987538688924,
+    "court_days": 280,
+    "court_ann": 0.18686521171405027,
+    "court_t": 1.47,
+    "court_p": 0.07113325553754035,
+    "court_sr": 1.63,
+    "court_daily_mean": 0.0007474608468562011,
+    "court_daily_sd": 0.007269607882086467,
+    "dsr": 0.103,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 1.47 — 기준 2.0 미달",
+     "운 보정 점수 10% — 기준 90% 미달"
+    ],
+    "track": "수급 기간"
+   },
+   {
+    "gid": "G8eb0d0312a",
+    "label": "주봉 구름 위↑ + 거래 한산함↑×2 + 1년 상승세↑ + 변동폭 수축↓ · 상위 15% · 20일 보유",
     "genome": {
      "genes": [
       [
@@ -314,52 +979,8 @@
        2
       ],
       [
-       "rev_5",
+       "mom_12_1",
        1,
-       1
-      ]
-     ],
-     "top_q": 0.1,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "mutant",
-     "gid": "G7bcdb45783",
-     "label": "주봉 구름 위↑ + 거래 한산함↑×2 + 최근 5일 하락폭↑ · 상위 10% · 20일 보유"
-    },
-    "fit": 3.823,
-    "explore_t": 3.31,
-    "explore_ann": 0.11173431339141067,
-    "court_days": 750,
-    "court_ann": 0.0851064152353846,
-    "court_t": 2.43,
-    "court_p": 0.007508745018441121,
-    "court_sr": 1.3,
-    "court_daily_mean": 0.0003404256609415384,
-    "court_daily_sd": 0.004141490679049373,
-    "dsr": 0.416,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "운 보정 점수 42% — 기준 90% 미달"
-    ],
-    "track": "전체 기간"
-   },
-   {
-    "gid": "Gdc62be8b42",
-    "label": "거래 한산함↑ + 주가 안정성↓ + 변동폭 수축↓ · 상위 10% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "illiq",
-       1,
-       1
-      ],
-      [
-       "low_vol",
-       -1,
        1
       ],
       [
@@ -368,856 +989,38 @@
        1
       ]
      ],
-     "top_q": 0.1,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "mutant",
-     "gid": "Gdc62be8b42",
-     "label": "거래 한산함↑ + 주가 안정성↓ + 변동폭 수축↓ · 상위 10% · 20일 보유"
-    },
-    "fit": 3.872,
-    "explore_t": 3.36,
-    "explore_ann": 0.1448091340108792,
-    "court_days": 750,
-    "court_ann": 0.13493377444301763,
-    "court_t": 2.23,
-    "court_p": 0.012972082433272858,
-    "court_sr": 1.23,
-    "court_daily_mean": 0.0005397350977720706,
-    "court_daily_sd": 0.006936794249640716,
-    "dsr": 0.369,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "운 보정 점수 37% — 기준 90% 미달"
-    ],
-    "track": "전체 기간"
-   },
-   {
-    "gid": "G94a511a72a",
-    "label": "거래 한산함↑×2 + 주가 안정성↓ · 상위 10% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "illiq",
-       1,
-       2
-      ],
-      [
-       "low_vol",
-       -1,
-       1
-      ]
-     ],
-     "top_q": 0.1,
+     "top_q": 0.15,
      "hold": 20,
      "exit": "time",
      "regime": "any",
      "origin": "child",
-     "gid": "G94a511a72a",
-     "label": "거래 한산함↑×2 + 주가 안정성↓ · 상위 10% · 20일 보유"
+     "gid": "G8eb0d0312a",
+     "label": "주봉 구름 위↑ + 거래 한산함↑×2 + 1년 상승세↑ + 변동폭 수축↓ · 상위 15% · 20일 보유"
     },
-    "fit": 4.018,
-    "explore_t": 3.39,
-    "explore_ann": 0.15307279727823736,
-    "court_days": 750,
-    "court_ann": 0.12517722648689864,
-    "court_t": 2.02,
-    "court_p": 0.021828611939665565,
-    "court_sr": 1.19,
-    "court_daily_mean": 0.0005007089059475945,
-    "court_daily_sd": 0.0066529868390937585,
-    "dsr": 0.343,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "운 보정 점수 34% — 기준 90% 미달"
-    ],
-    "track": "전체 기간"
-   },
-   {
-    "gid": "Gd2a4e8f8d9",
-    "label": "거래 한산함↑×3 + 거래량 급증↓ · 상위 5% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "illiq",
-       1,
-       3
-      ],
-      [
-       "vol_surge",
-       -1,
-       1
-      ]
-     ],
-     "top_q": 0.05,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "mutant",
-     "gid": "Gd2a4e8f8d9",
-     "label": "거래 한산함↑×3 + 거래량 급증↓ · 상위 5% · 20일 보유"
-    },
-    "fit": 3.696,
-    "explore_t": 3.07,
-    "explore_ann": 0.12851638154186848,
-    "court_days": 750,
-    "court_ann": 0.10007867493541753,
-    "court_t": 1.99,
-    "court_p": 0.023186248520957076,
-    "court_sr": 1.18,
-    "court_daily_mean": 0.00040031469974167013,
-    "court_daily_sd": 0.005384434174704763,
-    "dsr": 0.334,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "확신도 1.99 — 기준 2.0 미달",
-     "운 보정 점수 33% — 기준 90% 미달"
-    ],
-    "track": "전체 기간"
-   },
-   {
-    "gid": "G155af5defd",
-    "label": "거래 한산함↑×3 + 변동폭 수축↑ · 상위 10% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "illiq",
-       1,
-       3
-      ],
-      [
-       "vcp",
-       1,
-       1
-      ]
-     ],
-     "top_q": 0.1,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "mutant",
-     "gid": "G155af5defd",
-     "label": "거래 한산함↑×3 + 변동폭 수축↑ · 상위 10% · 20일 보유"
-    },
-    "fit": 3.686,
-    "explore_t": 3.06,
-    "explore_ann": 0.11523383747299215,
-    "court_days": 750,
-    "court_ann": 0.09365818200734323,
-    "court_t": 2.02,
-    "court_p": 0.021929645593023683,
-    "court_sr": 1.15,
-    "court_daily_mean": 0.0003746327280293729,
-    "court_daily_sd": 0.005132216337637442,
-    "dsr": 0.321,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "운 보정 점수 32% — 기준 90% 미달"
-    ],
-    "track": "전체 기간"
-   },
-   {
-    "gid": "Ge6c0e88ed8",
-    "label": "거래 한산함↑×3 + 가격폭 좁아짐↓×2 · 상위 10% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "illiq",
-       1,
-       3
-      ],
-      [
-       "range_comp",
-       -1,
-       2
-      ]
-     ],
-     "top_q": 0.1,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "mutant",
-     "gid": "Ge6c0e88ed8",
-     "label": "거래 한산함↑×3 + 가격폭 좁아짐↓×2 · 상위 10% · 20일 보유"
-    },
-    "fit": 3.93,
-    "explore_t": 3.3,
-    "explore_ann": 0.1508042681059799,
-    "court_days": 750,
-    "court_ann": 0.11993347150454514,
-    "court_t": 2.0,
-    "court_p": 0.02278583189593908,
-    "court_sr": 1.11,
-    "court_daily_mean": 0.00047973388601818057,
-    "court_daily_sd": 0.006813091738179804,
-    "dsr": 0.295,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "운 보정 점수 30% — 기준 90% 미달"
-    ],
-    "track": "전체 기간"
-   },
-   {
-    "gid": "G2062e6a4d5",
-    "label": "급등일 없음↓×2 + 거래 한산함↑×2 + 거래량 실린 상승↓ · 상위 5% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "anti_max",
-       -1,
-       2
-      ],
-      [
-       "illiq",
-       1,
-       2
-      ],
-      [
-       "obv_slope",
-       -1,
-       1
-      ]
-     ],
-     "top_q": 0.05,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "child",
-     "gid": "G2062e6a4d5",
-     "label": "급등일 없음↓×2 + 거래 한산함↑×2 + 거래량 실린 상승↓ · 상위 5% · 20일 보유"
-    },
-    "fit": 3.714,
-    "explore_t": 3.2,
-    "explore_ann": 0.16029737307857875,
-    "court_days": 750,
-    "court_ann": 0.11492716205044562,
-    "court_t": 1.85,
-    "court_p": 0.03203410810332452,
-    "court_sr": 1.02,
-    "court_daily_mean": 0.0004597086482017825,
-    "court_daily_sd": 0.007147499888810974,
-    "dsr": 0.241,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "확신도 1.85 — 기준 2.0 미달",
-     "운 보정 점수 24% — 기준 90% 미달"
-    ],
-    "track": "전체 기간"
-   },
-   {
-    "gid": "Gabb1f4ac79",
-    "label": "일목 판정 점수↑ + 거래 한산함↑×2 + 거래량 실린 상승↓ · 상위 10% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "ichi_score",
-       1,
-       1
-      ],
-      [
-       "illiq",
-       1,
-       2
-      ],
-      [
-       "obv_slope",
-       -1,
-       1
-      ]
-     ],
-     "top_q": 0.1,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "mutant",
-     "gid": "Gabb1f4ac79",
-     "label": "일목 판정 점수↑ + 거래 한산함↑×2 + 거래량 실린 상승↓ · 상위 10% · 20일 보유"
-    },
-    "fit": 3.674,
-    "explore_t": 3.16,
-    "explore_ann": 0.09602062130336272,
-    "court_days": 750,
-    "court_ann": 0.06328412732878982,
-    "court_t": 1.75,
-    "court_p": 0.040382674216787096,
-    "court_sr": 1.01,
-    "court_daily_mean": 0.00025313650931515927,
-    "court_daily_sd": 0.003961492922471111,
-    "dsr": 0.238,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "확신도 1.75 — 기준 2.0 미달",
-     "운 보정 점수 24% — 기준 90% 미달"
-    ],
-    "track": "전체 기간"
-   },
-   {
-    "gid": "G349a7b37ce",
-    "label": "거래 한산함↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "illiq",
-       1,
-       2
-      ],
-      [
-       "obv_slope",
-       1,
-       1
-      ]
-     ],
-     "top_q": 0.05,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "child",
-     "gid": "G349a7b37ce",
-     "label": "거래 한산함↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
-    },
-    "fit": 4.14,
-    "explore_t": 3.51,
-    "explore_ann": 0.15278614148011552,
-    "court_days": 750,
-    "court_ann": 0.09706217332883671,
-    "court_t": 1.88,
-    "court_p": 0.030158614179642274,
-    "court_sr": 0.96,
-    "court_daily_mean": 0.0003882486933153468,
-    "court_daily_sd": 0.006369606126921508,
-    "dsr": 0.211,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "확신도 1.88 — 기준 2.0 미달",
-     "운 보정 점수 21% — 기준 90% 미달"
-    ],
-    "track": "전체 기간"
-   },
-   {
-    "gid": "G3bb736c954",
-    "label": "거래 한산함↑×2 + 거래량 실린 상승↓ + 변동폭 수축↓×2 · 상위 10% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "illiq",
-       1,
-       2
-      ],
-      [
-       "obv_slope",
-       -1,
-       1
-      ],
-      [
-       "vcp",
-       -1,
-       2
-      ]
-     ],
-     "top_q": 0.1,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "child",
-     "gid": "G3bb736c954",
-     "label": "거래 한산함↑×2 + 거래량 실린 상승↓ + 변동폭 수축↓×2 · 상위 10% · 20일 보유"
-    },
-    "fit": 3.644,
-    "explore_t": 3.13,
-    "explore_ann": 0.09685866503051546,
-    "court_days": 750,
-    "court_ann": 0.05539836312720596,
-    "court_t": 1.55,
-    "court_p": 0.060223806578578176,
-    "court_sr": 0.87,
-    "court_daily_mean": 0.00022159345250882383,
-    "court_daily_sd": 0.004026794222794539,
-    "dsr": 0.169,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "확신도 1.55 — 기준 2.0 미달",
-     "운 보정 점수 17% — 기준 90% 미달"
-    ],
-    "track": "전체 기간"
-   },
-   {
-    "gid": "G2cbcf3c65b",
-    "label": "거래 한산함↑×3 + 변동폭 수축↓×2 · 상위 10% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "illiq",
-       1,
-       3
-      ],
-      [
-       "vcp",
-       -1,
-       2
-      ]
-     ],
-     "top_q": 0.1,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "mutant",
-     "gid": "G2cbcf3c65b",
-     "label": "거래 한산함↑×3 + 변동폭 수축↓×2 · 상위 10% · 20일 보유"
-    },
-    "fit": 3.234,
-    "explore_t": 2.6,
-    "explore_ann": 0.15955869706285583,
-    "court_days": 279,
-    "court_ann": 0.2357743334795671,
-    "court_t": 2.14,
-    "court_p": 0.016122053103879597,
-    "court_sr": 2.44,
-    "court_daily_mean": 0.0009430973339182684,
-    "court_daily_sd": 0.006105977675578263,
-    "dsr": 0.362,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "운 보정 점수 36% — 기준 90% 미달"
-    ],
-    "track": "수급 기간"
-   },
-   {
-    "gid": "Gfd12a57598",
-    "label": "거래 한산함↑×3 + 1년 상승세↑×3 + 이동평균 정배열↑ · 상위 5% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "illiq",
-       1,
-       3
-      ],
-      [
-       "mom_12_1",
-       1,
-       3
-      ],
-      [
-       "trend",
-       1,
-       1
-      ]
-     ],
-     "top_q": 0.05,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "mutant",
-     "gid": "Gfd12a57598",
-     "label": "거래 한산함↑×3 + 1년 상승세↑×3 + 이동평균 정배열↑ · 상위 5% · 20일 보유"
-    },
-    "fit": 3.447,
-    "explore_t": 2.94,
-    "explore_ann": 0.1932120490935278,
-    "court_days": 279,
-    "court_ann": 0.3248150954126832,
-    "court_t": 2.84,
-    "court_p": 0.002284845160604898,
-    "court_sr": 2.03,
-    "court_daily_mean": 0.001299260381650733,
-    "court_daily_sd": 0.010135159565903233,
-    "dsr": 0.207,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "운 보정 점수 21% — 기준 90% 미달"
-    ],
-    "track": "수급 기간"
-   },
-   {
-    "gid": "G2837cc10ad",
-    "label": "구름 위 거리↑ + 거래 한산함↑×3 + 1년 상승세↑×3 + 3개월 상승세↓ · 상위 5% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "ichi_cloud",
-       1,
-       1
-      ],
-      [
-       "illiq",
-       1,
-       3
-      ],
-      [
-       "mom_12_1",
-       1,
-       3
-      ],
-      [
-       "mom_3_1",
-       -1,
-       1
-      ]
-     ],
-     "top_q": 0.05,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "mutant",
-     "gid": "G2837cc10ad",
-     "label": "구름 위 거리↑ + 거래 한산함↑×3 + 1년 상승세↑×3 + 3개월 상승세↓ · 상위 5% · 20일 보유"
-    },
-    "fit": 4.165,
-    "explore_t": 3.77,
-    "explore_ann": 0.21831693596549842,
-    "court_days": 279,
-    "court_ann": 0.26451519506966453,
-    "court_t": 2.23,
-    "court_p": 0.012832024235302164,
-    "court_sr": 1.98,
-    "court_daily_mean": 0.001058060780278658,
-    "court_daily_sd": 0.00846062578251382,
-    "dsr": 0.197,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "운 보정 점수 20% — 기준 90% 미달"
-    ],
-    "track": "수급 기간"
-   },
-   {
-    "gid": "G77aff8a072",
-    "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "illiq",
-       1,
-       3
-      ],
-      [
-       "mom_12_1",
-       1,
-       2
-      ],
-      [
-       "obv_slope",
-       1,
-       1
-      ]
-     ],
-     "top_q": 0.05,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "child",
-     "gid": "G77aff8a072",
-     "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
-    },
-    "fit": 3.777,
-    "explore_t": 3.27,
-    "explore_ann": 0.17703216955330675,
-    "court_days": 279,
-    "court_ann": 0.25733957414191955,
-    "court_t": 2.23,
-    "court_p": 0.012946539799755019,
-    "court_sr": 1.97,
-    "court_daily_mean": 0.0010293582965676782,
-    "court_daily_sd": 0.008252740244882035,
-    "dsr": 0.195,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "운 보정 점수 20% — 기준 90% 미달"
-    ],
-    "track": "수급 기간"
-   },
-   {
-    "gid": "G8777fdc9d3",
-    "label": "구름 위 거리↑ + 거래 한산함↑×3 + 1년 상승세↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "ichi_cloud",
-       1,
-       1
-      ],
-      [
-       "illiq",
-       1,
-       3
-      ],
-      [
-       "mom_12_1",
-       1,
-       2
-      ],
-      [
-       "obv_slope",
-       1,
-       1
-      ]
-     ],
-     "top_q": 0.05,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "child",
-     "gid": "G8777fdc9d3",
-     "label": "구름 위 거리↑ + 거래 한산함↑×3 + 1년 상승세↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
-    },
-    "fit": 4.068,
-    "explore_t": 3.68,
-    "explore_ann": 0.27471148219623276,
-    "court_days": 279,
-    "court_ann": 0.2980641379399306,
-    "court_t": 2.37,
-    "court_p": 0.0088817391023841,
-    "court_sr": 1.97,
-    "court_daily_mean": 0.0011922565517597224,
-    "court_daily_sd": 0.00955636328812362,
-    "dsr": 0.194,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "운 보정 점수 19% — 기준 90% 미달"
-    ],
-    "track": "수급 기간"
-   },
-   {
-    "gid": "Ga60c2ee912",
-    "label": "거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "illiq",
-       1,
-       3
-      ],
-      [
-       "mom_12_1",
-       1,
-       3
-      ]
-     ],
-     "top_q": 0.05,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "mutant",
-     "gid": "Ga60c2ee912",
-     "label": "거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
-    },
-    "fit": 3.482,
-    "explore_t": 2.85,
-    "explore_ann": 0.15768938018986497,
-    "court_days": 279,
-    "court_ann": 0.2576061185284629,
-    "court_t": 2.11,
-    "court_p": 0.017216291366955017,
-    "court_sr": 1.92,
-    "court_daily_mean": 0.0010304244741138515,
-    "court_daily_sd": 0.008490200742385436,
-    "dsr": 0.18,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "운 보정 점수 18% — 기준 90% 미달"
-    ],
-    "track": "수급 기간"
-   },
-   {
-    "gid": "G20752b87a0",
-    "label": "급등일 없음↓ + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "anti_max",
-       -1,
-       1
-      ],
-      [
-       "illiq",
-       1,
-       3
-      ],
-      [
-       "mom_12_1",
-       1,
-       3
-      ]
-     ],
-     "top_q": 0.05,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "mutant",
-     "gid": "G20752b87a0",
-     "label": "급등일 없음↓ + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
-    },
-    "fit": 3.773,
-    "explore_t": 3.26,
-    "explore_ann": 0.24070097731100915,
-    "court_days": 279,
-    "court_ann": 0.2990990961906697,
-    "court_t": 2.51,
-    "court_p": 0.00600265354730678,
-    "court_sr": 1.87,
-    "court_daily_mean": 0.001196396384762679,
-    "court_daily_sd": 0.010126969916574254,
-    "dsr": 0.161,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "운 보정 점수 16% — 기준 90% 미달"
-    ],
-    "track": "수급 기간"
-   },
-   {
-    "gid": "G7a6e5883f7",
-    "label": "구름 위 거리↑ + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "ichi_cloud",
-       1,
-       1
-      ],
-      [
-       "illiq",
-       1,
-       3
-      ],
-      [
-       "mom_12_1",
-       1,
-       3
-      ]
-     ],
-     "top_q": 0.05,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "mutant",
-     "gid": "G7a6e5883f7",
-     "label": "구름 위 거리↑ + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
-    },
-    "fit": 3.558,
-    "explore_t": 3.05,
-    "explore_ann": 0.21957172077971193,
-    "court_days": 279,
-    "court_ann": 0.24950665239599093,
-    "court_t": 2.17,
-    "court_p": 0.015010753520552478,
+    "fit": 3.036,
+    "explore_t": 2.65,
+    "explore_ann": 0.12271634532424956,
+    "court_days": 280,
+    "court_ann": 0.15292798944725822,
+    "court_t": 1.71,
+    "court_p": 0.0439697086633839,
     "court_sr": 1.58,
-    "court_daily_mean": 0.0009980266095839638,
-    "court_daily_sd": 0.00996777718044382,
-    "dsr": 0.1,
+    "court_daily_mean": 0.0006117119577890329,
+    "court_daily_sd": 0.006138301003117684,
+    "dsr": 0.094,
     "exposure": 1.0,
     "court_pass": false,
     "vault": null,
     "promote": false,
     "reasons": [
-     "운 보정 점수 10% — 기준 90% 미달"
+     "확신도 1.71 — 기준 2.0 미달",
+     "운 보정 점수 9% — 기준 90% 미달"
     ],
     "track": "수급 기간"
    },
    {
-    "gid": "Ge72df3a97f",
-    "label": "고가 근처 마감↑ + 시가 갭 상승↓×3 + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유",
-    "genome": {
-     "genes": [
-      [
-       "close_loc",
-       1,
-       1
-      ],
-      [
-       "gap",
-       -1,
-       3
-      ],
-      [
-       "illiq",
-       1,
-       3
-      ],
-      [
-       "mom_12_1",
-       1,
-       3
-      ]
-     ],
-     "top_q": 0.05,
-     "hold": 20,
-     "exit": "time",
-     "regime": "any",
-     "origin": "child",
-     "gid": "Ge72df3a97f",
-     "label": "고가 근처 마감↑ + 시가 갭 상승↓×3 + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
-    },
-    "fit": 3.43,
-    "explore_t": 3.04,
-    "explore_ann": 0.15122776579523586,
-    "court_days": 279,
-    "court_ann": 0.13735862163859083,
-    "court_t": 1.53,
-    "court_p": 0.062795261494347,
-    "court_sr": 1.42,
-    "court_daily_mean": 0.0005494344865543633,
-    "court_daily_sd": 0.006137769236358106,
-    "dsr": 0.073,
-    "exposure": 1.0,
-    "court_pass": false,
-    "vault": null,
-    "promote": false,
-    "reasons": [
-     "확신도 1.53 — 기준 2.0 미달",
-     "운 보정 점수 7% — 기준 90% 미달"
-    ],
-    "track": "수급 기간"
-   },
-   {
-    "gid": "Ge630f65c01",
-    "label": "20일선 위 거리↑ + 시가 갭 상승↓×3 + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유",
+    "gid": "G76ba2db101",
+    "label": "20일선 위 거리↑ + 거래 한산함↑×3 + 1년 상승세↑×2 · 상위 10% · 20일 보유",
     "genome": {
      "genes": [
       [
@@ -1226,9 +1029,109 @@
        1
       ],
       [
-       "gap",
-       -1,
+       "illiq",
+       1,
        3
+      ],
+      [
+       "mom_12_1",
+       1,
+       2
+      ]
+     ],
+     "top_q": 0.1,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "mutant",
+     "gid": "G76ba2db101",
+     "label": "20일선 위 거리↑ + 거래 한산함↑×3 + 1년 상승세↑×2 · 상위 10% · 20일 보유"
+    },
+    "fit": 3.302,
+    "explore_t": 2.79,
+    "explore_ann": 0.15368008361886146,
+    "court_days": 280,
+    "court_ann": 0.16436648643573254,
+    "court_t": 1.78,
+    "court_p": 0.03779581260685794,
+    "court_sr": 1.55,
+    "court_daily_mean": 0.0006574659457429301,
+    "court_daily_sd": 0.006695517891313922,
+    "dsr": 0.092,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 1.78 — 기준 2.0 미달",
+     "운 보정 점수 9% — 기준 90% 미달"
+    ],
+    "track": "수급 기간"
+   },
+   {
+    "gid": "G4a61c1596a",
+    "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 변동폭 수축↓ · 상위 15% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "illiq",
+       1,
+       3
+      ],
+      [
+       "mom_12_1",
+       1,
+       2
+      ],
+      [
+       "vcp",
+       -1,
+       1
+      ]
+     ],
+     "top_q": 0.15,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "child",
+     "gid": "G4a61c1596a",
+     "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 변동폭 수축↓ · 상위 15% · 20일 보유"
+    },
+    "fit": 3.423,
+    "explore_t": 2.91,
+    "explore_ann": 0.12362398964145847,
+    "court_days": 280,
+    "court_ann": 0.14336160857324595,
+    "court_t": 1.73,
+    "court_p": 0.04196223825342904,
+    "court_sr": 1.53,
+    "court_daily_mean": 0.0005734464342929838,
+    "court_daily_sd": 0.005928718743492811,
+    "dsr": 0.087,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 1.73 — 기준 2.0 미달",
+     "운 보정 점수 9% — 기준 90% 미달"
+    ],
+    "track": "수급 기간"
+   },
+   {
+    "gid": "G1c0830ca56",
+    "label": "고가 근처 마감↑ + 주봉 구름 위↑ + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "close_loc",
+       1,
+       1
+      ],
+      [
+       "ichi_week",
+       1,
+       1
       ],
       [
        "illiq",
@@ -1246,94 +1149,184 @@
      "exit": "time",
      "regime": "any",
      "origin": "mutant",
-     "gid": "Ge630f65c01",
-     "label": "20일선 위 거리↑ + 시가 갭 상승↓×3 + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
+     "gid": "G1c0830ca56",
+     "label": "고가 근처 마감↑ + 주봉 구름 위↑ + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
     },
-    "fit": 3.433,
-    "explore_t": 3.04,
-    "explore_ann": 0.17278737641467976,
-    "court_days": 279,
-    "court_ann": 0.14825636937870657,
-    "court_t": 1.68,
-    "court_p": 0.04619915247421291,
-    "court_sr": 1.41,
-    "court_daily_mean": 0.0005930254775148262,
-    "court_daily_sd": 0.006630400965776427,
-    "dsr": 0.072,
+    "fit": 3.559,
+    "explore_t": 3.17,
+    "explore_ann": 0.1845751468260701,
+    "court_days": 280,
+    "court_ann": 0.1905812100075562,
+    "court_t": 1.55,
+    "court_p": 0.06064260196013849,
+    "court_sr": 1.5,
+    "court_daily_mean": 0.0007623248400302248,
+    "court_daily_sd": 0.008015020555958008,
+    "dsr": 0.083,
     "exposure": 1.0,
     "court_pass": false,
     "vault": null,
     "promote": false,
     "reasons": [
-     "확신도 1.68 — 기준 2.0 미달",
+     "확신도 1.55 — 기준 2.0 미달",
+     "운 보정 점수 8% — 기준 90% 미달"
+    ],
+    "track": "수급 기간"
+   },
+   {
+    "gid": "Gd33c58b555",
+    "label": "거래 한산함↑×3 + 변동폭 수축↑×3 · 상위 5% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "illiq",
+       1,
+       3
+      ],
+      [
+       "vcp",
+       1,
+       3
+      ]
+     ],
+     "top_q": 0.05,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "mutant",
+     "gid": "Gd33c58b555",
+     "label": "거래 한산함↑×3 + 변동폭 수축↑×3 · 상위 5% · 20일 보유"
+    },
+    "fit": 3.16,
+    "explore_t": 2.53,
+    "explore_ann": 0.16528811785557151,
+    "court_days": 280,
+    "court_ann": 0.14899326548527353,
+    "court_t": 1.37,
+    "court_p": 0.08597919170707802,
+    "court_sr": 1.48,
+    "court_daily_mean": 0.0005959730619410941,
+    "court_daily_sd": 0.006371512023911427,
+    "dsr": 0.08,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 1.37 — 기준 2.0 미달",
+     "운 보정 점수 8% — 기준 90% 미달"
+    ],
+    "track": "수급 기간"
+   },
+   {
+    "gid": "G57186e6fd1",
+    "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 52주 고점 근접도↑ · 상위 15% · 20일 보유",
+    "genome": {
+     "genes": [
+      [
+       "illiq",
+       1,
+       3
+      ],
+      [
+       "mom_12_1",
+       1,
+       2
+      ],
+      [
+       "pos_52w",
+       1,
+       1
+      ]
+     ],
+     "top_q": 0.15,
+     "hold": 20,
+     "exit": "time",
+     "regime": "any",
+     "origin": "mutant",
+     "gid": "G57186e6fd1",
+     "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 52주 고점 근접도↑ · 상위 15% · 20일 보유"
+    },
+    "fit": 3.125,
+    "explore_t": 2.62,
+    "explore_ann": 0.11018892946764822,
+    "court_days": 280,
+    "court_ann": 0.13481670244337557,
+    "court_t": 1.63,
+    "court_p": 0.051549490084919825,
+    "court_sr": 1.42,
+    "court_daily_mean": 0.0005392668097735023,
+    "court_daily_sd": 0.006019651824920535,
+    "dsr": 0.07,
+    "exposure": 1.0,
+    "court_pass": false,
+    "vault": null,
+    "promote": false,
+    "reasons": [
+     "확신도 1.63 — 기준 2.0 미달",
      "운 보정 점수 7% — 기준 90% 미달"
     ],
     "track": "수급 기간"
    },
    {
-    "gid": "G859b759db9",
-    "label": "시가 갭 상승↓×3 + 거래 한산함↑×3 + 1년 상승세↑×3 + 거래량 실린 상승↑ · 상위 5% · 20일 보유",
+    "gid": "G94f9dfb262",
+    "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×3 · 상위 5% · 20일 보유",
     "genome": {
      "genes": [
       [
-       "gap",
-       -1,
-       3
+       "close_loc",
+       1,
+       1
       ],
       [
        "illiq",
        1,
-       3
+       2
       ],
       [
        "mom_12_1",
        1,
        3
-      ],
-      [
-       "obv_slope",
-       1,
-       1
       ]
      ],
      "top_q": 0.05,
      "hold": 20,
      "exit": "time",
      "regime": "any",
-     "origin": "child",
-     "gid": "G859b759db9",
-     "label": "시가 갭 상승↓×3 + 거래 한산함↑×3 + 1년 상승세↑×3 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
+     "origin": "mutant",
+     "gid": "G94f9dfb262",
+     "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
     },
-    "fit": 3.279,
-    "explore_t": 2.89,
-    "explore_ann": 0.15595779279401437,
-    "court_days": 279,
-    "court_ann": 0.13228635032716227,
-    "court_t": 1.54,
-    "court_p": 0.06200443533629829,
+    "fit": 4.125,
+    "explore_t": 3.61,
+    "explore_ann": 0.2138617874986493,
+    "court_days": 280,
+    "court_ann": 0.17317504282928106,
+    "court_t": 1.45,
+    "court_p": 0.07303274130445414,
     "court_sr": 1.31,
-    "court_daily_mean": 0.000529145401308649,
-    "court_daily_sd": 0.006382905545611761,
-    "dsr": 0.058,
+    "court_daily_mean": 0.0006927001713171242,
+    "court_daily_sd": 0.008372214853338986,
+    "dsr": 0.055,
     "exposure": 1.0,
     "court_pass": false,
     "vault": null,
     "promote": false,
     "reasons": [
-     "확신도 1.54 — 기준 2.0 미달",
+     "확신도 1.45 — 기준 2.0 미달",
      "운 보정 점수 6% — 기준 90% 미달"
     ],
     "track": "수급 기간"
    },
    {
-    "gid": "G3e27f3ffe7",
-    "label": "시가 갭 상승↓×3 + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유",
+    "gid": "Gecadf08f1d",
+    "label": "주봉 구름 위↑ + 거래 한산함↑×3 + 1년 상승세↑×2 · 상위 15% · 20일 보유",
     "genome": {
      "genes": [
       [
-       "gap",
-       -1,
-       3
+       "ichi_week",
+       1,
+       1
       ],
       [
        "illiq",
@@ -1343,148 +1336,149 @@
       [
        "mom_12_1",
        1,
-       3
+       2
       ]
      ],
-     "top_q": 0.05,
+     "top_q": 0.15,
      "hold": 20,
      "exit": "time",
      "regime": "any",
      "origin": "child",
-     "gid": "G3e27f3ffe7",
-     "label": "시가 갭 상승↓×3 + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
+     "gid": "Gecadf08f1d",
+     "label": "주봉 구름 위↑ + 거래 한산함↑×3 + 1년 상승세↑×2 · 상위 15% · 20일 보유"
     },
-    "fit": 3.48,
-    "explore_t": 2.97,
-    "explore_ann": 0.1581130406648357,
-    "court_days": 279,
-    "court_ann": 0.12736504250445904,
-    "court_t": 1.39,
-    "court_p": 0.08242332339685443,
-    "court_sr": 1.26,
-    "court_daily_mean": 0.0005094601700178362,
-    "court_daily_sd": 0.006375563810769039,
-    "dsr": 0.052,
+    "fit": 3.416,
+    "explore_t": 2.91,
+    "explore_ann": 0.12308437134666861,
+    "court_days": 280,
+    "court_ann": 0.10863744761067863,
+    "court_t": 1.25,
+    "court_p": 0.10584788270250867,
+    "court_sr": 1.14,
+    "court_daily_mean": 0.00043454979044271454,
+    "court_daily_sd": 0.006012358040079571,
+    "dsr": 0.039,
     "exposure": 1.0,
     "court_pass": false,
     "vault": null,
     "promote": false,
     "reasons": [
-     "확신도 1.39 — 기준 2.0 미달",
-     "운 보정 점수 5% — 기준 90% 미달"
+     "확신도 1.25 — 기준 2.0 미달",
+     "운 보정 점수 4% — 기준 90% 미달",
+     "여러 후보 동시 검사 보정에서 탈락"
     ],
     "track": "수급 기간"
    }
   ],
   "batch_ok": true,
-  "n_eff_trials": 2724,
-  "n_raw_trials": 9400,
-  "sr0_ann": 1.42,
+  "n_eff_trials": 3254,
+  "n_raw_trials": 11729,
+  "sr0_ann": 1.44,
   "vault_peeks": 0,
   "vault_budget": 24,
   "windows": {
    "explore": [
-    "2015-10-26",
-    "2022-01-26"
+    "2015-10-29",
+    "2022-02-03"
    ],
    "court": [
-    "2022-01-27",
-    "2025-02-21"
+    "2022-02-04",
+    "2025-02-26"
    ],
    "vault": [
-    "2025-02-24",
-    "2026-12-24"
+    "2025-02-27",
+    "2026-12-30"
    ]
   },
   "windows_flow": {
    "explore": [
     "2023-06-21",
-    "2025-02-26"
+    "2025-02-28"
    ],
    "court": [
-    "2025-02-27",
-    "2026-04-20"
+    "2025-03-04",
+    "2026-04-23"
    ],
    "vault": [
-    "2026-04-21",
-    "2026-12-24"
+    "2026-04-24",
+    "2026-12-30"
    ]
   },
-  "pbo_flow": 0.14285714285714285,
+  "pbo_flow": 0.32857142857142857,
   "pbo": {
-   "pbo": 0.04285714285714286,
+   "pbo": 0.14285714285714285,
    "n": 70,
    "logits": [
-    0.882,
+    -0.049,
+    2.97,
+    0.049,
+    -0.147,
+    0.345,
+    2.97,
+    2.97,
+    0.345,
+    2.97,
+    2.539,
+    2.539,
+    2.97,
+    2.539,
+    2.539,
+    2.539,
+    2.97,
+    2.539,
+    -0.049,
+    2.97,
+    -1.974,
+    2.97,
+    2.97,
+    -1.58,
+    -2.225,
+    2.539,
+    2.97,
     3.689,
     2.97,
-    2.97,
-    2.97,
-    2.97,
-    2.97,
-    0.55,
-    2.97,
-    3.689,
-    3.689,
-    2.225,
-    2.97,
-    1.974,
-    2.225,
-    1.58,
-    -1.269,
-    0.882,
-    2.97,
-    -1.417,
-    2.97,
     2.539,
-    -1.764,
-    2.225,
-    2.225,
-    3.689,
-    3.689,
-    2.539,
-    0.767,
     2.97,
-    2.97,
-    2.97,
-    2.539,
-    2.539,
-    1.974,
-    2.225,
-    2.539,
-    0.657,
-    2.539,
-    2.539,
-    2.539,
-    1.974,
-    2.97,
-    3.689,
-    3.689,
-    1.974,
-    1.764,
-    1.269,
-    2.97,
-    2.539,
-    1.974,
-    2.97,
-    1.764,
-    1.58,
-    2.97,
-    2.539,
-    2.539,
-    2.539,
-    0.882,
-    3.689,
-    3.689,
-    2.97,
-    2.97,
-    2.539,
     2.97,
     2.539,
     2.225,
-    1.974,
+    2.539,
+    2.539,
+    0.147,
+    2.97,
+    2.97,
+    2.97,
+    2.97,
+    2.97,
+    2.97,
+    2.97,
     3.689,
-    2.97
+    2.97,
+    2.539,
+    -0.049,
+    0.049,
+    2.97,
+    2.97,
+    2.539,
+    2.539,
+    2.539,
+    2.225,
+    2.97,
+    2.225,
+    -0.245,
+    0.049,
+    2.539,
+    2.97,
+    2.97,
+    2.97,
+    2.539,
+    2.97,
+    2.97,
+    1.974,
+    -0.446,
+    -0.55,
+    2.97,
+    1.764
    ]
   }
  },
@@ -1494,51 +1488,47 @@
    60
   ],
   [
-   "vcp",
-   17
-  ],
-  [
    "mom_12_1",
-   17
-  ],
-  [
-   "obv_slope",
-   13
-  ],
-  [
-   "low_vol",
-   11
-  ],
-  [
-   "ichi_cloud",
-   7
+   20
   ],
   [
    "anti_max",
-   6
-  ],
-  [
-   "range_comp",
-   5
-  ],
-  [
-   "gap",
-   5
+   14
   ],
   [
    "ichi_week",
-   4
+   11
   ],
   [
-   "vol_surge",
-   3
+   "range_comp",
+   7
   ],
   [
-   "ichi_tk",
-   2
+   "vcp",
+   7
   ],
   [
    "close_loc",
+   6
+  ],
+  [
+   "rev_5",
+   6
+  ],
+  [
+   "ichi_score",
+   4
+  ],
+  [
+   "absorb",
+   3
+  ],
+  [
+   "trend",
+   3
+  ],
+  [
+   "obv_slope",
    2
   ],
   [
@@ -1546,23 +1536,23 @@
    2
   ],
   [
+   "ichi_future",
+   2
+  ],
+  [
    "mom_3_1",
-   1
-  ],
-  [
-   "rev_5",
-   1
-  ],
-  [
-   "ichi_score",
-   1
+   2
   ],
   [
    "pos_52w",
+   2
+  ],
+  [
+   "vol_surge",
    1
   ],
   [
-   "trend",
+   "ichi_cloud",
    1
   ]
  ],
@@ -1571,8 +1561,8 @@
    "feature": "illiq",
    "sign": 1,
    "hold": 20,
-   "t": 2.74,
-   "ann": 0.08285317837099668,
+   "t": 2.91,
+   "ann": 0.08557652511945382,
    "ko": "거래 한산함",
    "desc": "Amihud 비유동성 (|수익|/거래대금, 20일)",
    "ref": "Amihud (2002) JFM"
@@ -1581,8 +1571,8 @@
    "feature": "range_comp",
    "sign": -1,
    "hold": 20,
-   "t": 1.25,
-   "ann": 0.04494127915172646,
+   "t": 1.27,
+   "ann": 0.043869632433804956,
    "ko": "가격폭 좁아짐",
    "desc": "20일 고저폭/종가의 음수 (변동성 수축)",
    "ref": "Bollinger 수축 계열"
@@ -1591,28 +1581,18 @@
    "feature": "low_vol",
    "sign": -1,
    "hold": 20,
-   "t": 0.08,
-   "ann": 0.0028897710854690877,
+   "t": 0.11,
+   "ann": 0.0037620346160431263,
    "ko": "주가 안정성",
    "desc": "20일 변동성의 음수",
    "ref": "Ang, Hodrick, Xing & Zhang (2006) JF; Frazzini & Pedersen (2014) JFE"
   },
   {
-   "feature": "vcp",
-   "sign": -1,
-   "hold": 20,
-   "t": -0.01,
-   "ann": -0.00018197181160170388,
-   "ko": "변동폭 수축",
-   "desc": "52주 고점권 × ATR(10)/ATR(50) 수축",
-   "ref": "Minervini (2013) — ai-trade-desk 검증에선 탈락"
-  },
-  {
    "feature": "ichi_cloud",
    "sign": -1,
    "hold": 20,
-   "t": -0.07,
-   "ann": -0.0020651992432742525,
+   "t": -0.25,
+   "ann": -0.007554950120749911,
    "ko": "구름 위 거리",
    "desc": "구름 상단 대비 종가 거리",
    "ref": "일목균형표 구름대"
@@ -1621,98 +1601,108 @@
    "feature": "anti_max",
    "sign": -1,
    "hold": 20,
-   "t": -0.33,
-   "ann": -0.010545006393084796,
+   "t": -0.3,
+   "ann": -0.009653988471787051,
    "ko": "급등일 없음",
    "desc": "20일 중 최대 일간 수익의 음수 (복권주 회피)",
    "ref": "Bali, Cakici & Whitelaw (2011) JFE"
   },
   {
+   "feature": "vcp",
+   "sign": -1,
+   "hold": 20,
+   "t": -0.31,
+   "ann": -0.006967967287973175,
+   "ko": "변동폭 수축",
+   "desc": "52주 고점권 × ATR(10)/ATR(50) 수축",
+   "ref": "Minervini (2013) — ai-trade-desk 검증에선 탈락"
+  },
+  {
    "feature": "mom_3_1",
    "sign": -1,
    "hold": 20,
-   "t": -0.4,
-   "ann": -0.01145485574622977,
+   "t": -0.34,
+   "ann": -0.00968641609772772,
    "ko": "3개월 상승세",
    "desc": "60~5일 전 수익률",
    "ref": "Jegadeesh & Titman (1993)"
   },
   {
-   "feature": "ichi_tk",
-   "sign": -1,
-   "hold": 20,
-   "t": -0.51,
-   "ann": -0.012730325421705489,
-   "ko": "전환선 우위",
-   "desc": "전환선/기준선 − 1",
-   "ref": "일목균형표 전환·기준선"
-  },
-  {
-   "feature": "ichi_future",
-   "sign": -1,
-   "hold": 20,
-   "t": -0.56,
-   "ann": -0.015289132618532446,
-   "ko": "앞쪽 양운",
-   "desc": "앞쪽 구름 선행1/선행2 − 1 (양운 정도)",
-   "ref": "일목균형표 선행스팬"
-  },
-  {
    "feature": "trend",
    "sign": -1,
    "hold": 20,
-   "t": -0.58,
-   "ann": -0.017380162242102738,
+   "t": -0.53,
+   "ann": -0.015745049301494465,
    "ko": "이동평균 정배열",
    "desc": "20일선/60일선 − 1",
    "ref": "Brock, Lakonishok & LeBaron (1992) JF"
+  },
+  {
+   "feature": "ichi_tk",
+   "sign": -1,
+   "hold": 20,
+   "t": -0.57,
+   "ann": -0.014101070954301648,
+   "ko": "전환선 우위",
+   "desc": "전환선/기준선 − 1",
+   "ref": "일목균형표 전환·기준선"
   },
   {
    "feature": "mom_12_1",
    "sign": 1,
    "hold": 20,
    "t": -0.62,
-   "ann": -0.02378082339199623,
+   "ann": -0.02415582490492094,
    "ko": "1년 상승세",
    "desc": "250~21일 전 수익률",
    "ref": "Jegadeesh & Titman (1993) JF 48(1)"
   },
   {
+   "feature": "ichi_future",
+   "sign": -1,
+   "hold": 20,
+   "t": -0.64,
+   "ann": -0.017360091292299363,
+   "ko": "앞쪽 양운",
+   "desc": "앞쪽 구름 선행1/선행2 − 1 (양운 정도)",
+   "ref": "일목균형표 선행스팬"
+  },
+  {
    "feature": "dist_ma20",
    "sign": -1,
    "hold": 20,
-   "t": -0.71,
-   "ann": -0.016752648935257863,
+   "t": -0.77,
+   "ann": -0.018100813678538878,
    "ko": "20일선 위 거리",
    "desc": "종가/20일선 − 1",
    "ref": "—"
   },
   {
-   "feature": "rev_5",
-   "sign": 1,
-   "hold": 20,
-   "t": -0.96,
-   "ann": -0.015939331018297632,
-   "ko": "최근 5일 하락폭",
-   "desc": "최근 5일 수익률의 음수 (단기 반전)",
-   "ref": "Lehmann (1990) QJE; Jegadeesh (1990) JF"
-  },
-  {
    "feature": "pos_52w",
    "sign": 1,
    "hold": 20,
-   "t": -1.09,
-   "ann": -0.03646448807056525,
+   "t": -1.1,
+   "ann": -0.03659566013370134,
    "ko": "52주 고점 근접도",
    "desc": "52주 범위 내 위치",
    "ref": "George & Hwang (2004) JF"
   },
   {
+   "feature": "rev_5",
+   "sign": 1,
+   "hold": 20,
+   "t": -1.11,
+   "ann": -0.01823416852645905,
+   "ko": "최근 5일 하락폭",
+   "desc": "최근 5일 수익률의 음수 (단기 반전)",
+   "ref": "Lehmann (1990) QJE; Jegadeesh (1990) JF"
+  },
+  {
    "feature": "obv_slope",
    "sign": 1,
    "hold": 20,
-   "t": -1.84,
-   "ann": -0.03926430528896489,
+   "t": -1.87,
+   "ann": -0.039636164710449194,
    "ko": "거래량 실린 상승",
    "desc": "OBV 20일 변화 / 거래량 합",
    "ref": "Granville (1963)"
@@ -1721,8 +1711,8 @@
    "feature": "ichi_week",
    "sign": 1,
    "hold": 20,
-   "t": -1.88,
-   "ann": -0.049301322684737504,
+   "t": -2.0,
+   "ann": -0.05233194666028066,
    "ko": "주봉 구름 위",
    "desc": "주봉 구름 위 여부",
    "ref": "다중 시간대 확인"
@@ -1731,28 +1721,18 @@
    "feature": "vol_surge",
    "sign": -1,
    "hold": 20,
-   "t": -2.37,
-   "ann": -0.036865316510356363,
+   "t": -2.4,
+   "ann": -0.037233847622807806,
    "ko": "거래량 급증",
    "desc": "거래량 / 20일 평균",
    "ref": "Gervais, Kaniel & Mingelgrin (2001) JF"
   },
   {
-   "feature": "short_vol5",
-   "sign": -1,
-   "hold": 20,
-   "t": -2.46,
-   "ann": -0.12414558413602805,
-   "ko": "공매도 거래 비중",
-   "desc": "공매도 거래 비중 5일 평균",
-   "ref": "한국 일간 공매도 거래량 비율의 수익률 예측력 (KAIST 2021 석사논문)"
-  },
-  {
    "feature": "ichi_score",
    "sign": 1,
    "hold": 20,
-   "t": -2.47,
-   "ann": -0.06554775114568416,
+   "t": -2.45,
+   "ann": -0.06470838190488114,
    "ko": "일목 판정 점수",
    "desc": "일목 판정 점수 (9개 체크 합)",
    "ref": "Hosoda(1969) 일목균형표 + 블로그 체크리스트; Deng et al. (2021) IJFE"
@@ -1761,8 +1741,8 @@
    "feature": "defend",
    "sign": -1,
    "hold": 20,
-   "t": -2.53,
-   "ann": -0.06004850863773306,
+   "t": -2.48,
+   "ann": -0.05827783369695563,
    "ko": "하락장 저가 방어",
    "desc": "최근 10일 시장 하락일 중 전일 저가를 지킨 비율",
    "ref": "매집 구간 하방 방어 (2026-12-15 사전 등록)"
@@ -1771,8 +1751,8 @@
    "feature": "short_bal",
    "sign": -1,
    "hold": 20,
-   "t": -3.21,
-   "ann": -0.14868797535716566,
+   "t": -3.03,
+   "ann": -0.14213601548863286,
    "ko": "공매도 잔고 비중",
    "desc": "공매도 잔고 비중 (상장주식 대비 %)",
    "ref": "Rapach, Ringgenberg & Zhou (2016) JFE — 공매도는 정보거래자; KRX T+2 공시라 2일 늦춰 사용"
@@ -1781,18 +1761,18 @@
    "feature": "hyean",
    "sign": -1,
    "hold": 20,
-   "t": -3.69,
-   "ann": -0.06078264457473057,
+   "t": -3.72,
+   "ann": -0.06000957715483536,
    "ko": "혜안 단계 수",
    "desc": "혜안 깔때기 통과 단계 수 (수급·응축·일목·점화)",
    "ref": "본 시스템 혜안 엔진"
   },
   {
    "feature": "close_loc",
-   "sign": -1,
+   "sign": 1,
    "hold": 20,
-   "t": -4.01,
-   "ann": -0.05736511324849021,
+   "t": -4.08,
+   "ann": -0.06243197427004032,
    "ko": "고가 근처 마감",
    "desc": "5일 평균 종가 위치 (고가 근처 마감 = 매집)",
    "ref": "Williams %R 계열"
@@ -1801,8 +1781,8 @@
    "feature": "absorb",
    "sign": -1,
    "hold": 20,
-   "t": -4.76,
-   "ann": -0.046761645459582814,
+   "t": -4.36,
+   "ann": -0.042908844464213725,
    "ko": "조용한 흡수일",
    "desc": "최근 10일 중 '거래량 1.2배↑ + 등락 ±1% 이내' 흡수일 비율",
    "ref": "Collin-Dufresne & Fos (2015) JF — 정보거래자는 유동성 좋은 날 지정가로 조용히 매집"
@@ -1811,8 +1791,8 @@
    "feature": "gap",
    "sign": 1,
    "hold": 20,
-   "t": -4.79,
-   "ann": -0.06275012830464008,
+   "t": -4.84,
+   "ann": -0.06379033257337198,
    "ko": "시가 갭 상승",
    "desc": "오늘 시가 갭 (시가/전일종가 − 1)",
    "ref": "—"
@@ -1821,203 +1801,203 @@
  "history_flow": [
   {
    "gen": 0,
-   "best": 2.199,
-   "best_t": 1.82,
-   "median": -3.936,
+   "best": -0.069,
+   "best_t": -0.07,
+   "median": -3.903,
    "uniq": 64,
-   "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
+   "label": "거래 한산함↑×2 · 상위 10% · 5일 보유"
   },
   {
    "gen": 1,
-   "best": 2.199,
-   "best_t": 1.82,
-   "median": -3.172,
-   "uniq": 61,
-   "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
+   "best": 0.731,
+   "best_t": 0.36,
+   "median": -2.788,
+   "uniq": 63,
+   "label": "변동폭 수축↓ · 상위 5% · 20일 보유"
   },
   {
    "gen": 2,
-   "best": 2.199,
-   "best_t": 1.82,
-   "median": -1.233,
+   "best": 2.205,
+   "best_t": 1.83,
+   "median": -2.124,
    "uniq": 63,
-   "label": "거래 한산함↑×2 · 상위 10% · 20일 보유"
+   "label": "거래 한산함↑×2 · 상위 5% · 10일 보유"
   },
   {
    "gen": 3,
-   "best": 3.093,
-   "best_t": 2.72,
-   "median": -0.096,
-   "uniq": 57,
-   "label": "거래 한산함↑×3 · 상위 5% · 20일 보유"
+   "best": 2.703,
+   "best_t": 2.07,
+   "median": -1.057,
+   "uniq": 61,
+   "label": "거래 한산함↑×3 + 변동폭 수축↓ · 상위 5% · 20일 보유"
   },
   {
    "gen": 4,
-   "best": 3.093,
-   "best_t": 2.72,
-   "median": 0.317,
-   "uniq": 59,
-   "label": "거래 한산함↑×3 · 상위 5% · 20일 보유"
+   "best": 2.703,
+   "best_t": 2.07,
+   "median": -0.551,
+   "uniq": 62,
+   "label": "거래 한산함↑×3 + 변동폭 수축↓ · 상위 5% · 20일 보유"
   },
   {
    "gen": 5,
-   "best": 3.128,
-   "best_t": 2.5,
-   "median": 0.126,
+   "best": 2.756,
+   "best_t": 2.25,
+   "median": 0.177,
    "uniq": 60,
-   "label": "거래 한산함↑×3 + 변동폭 수축↓×2 · 상위 5% · 20일 보유"
+   "label": "주봉 구름 위↑ + 거래 한산함↑×2 + 변동폭 수축↓ · 상위 5% · 20일 보유"
   },
   {
    "gen": 6,
-   "best": 3.48,
-   "best_t": 2.97,
-   "median": 0.584,
-   "uniq": 62,
-   "label": "시가 갭 상승↓×3 + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
+   "best": 2.756,
+   "best_t": 2.25,
+   "median": 0.342,
+   "uniq": 56,
+   "label": "주봉 구름 위↑ + 거래 한산함↑×2 + 변동폭 수축↓ · 상위 5% · 20일 보유"
   },
   {
    "gen": 7,
-   "best": 3.48,
-   "best_t": 2.97,
-   "median": 1.249,
-   "uniq": 57,
-   "label": "시가 갭 상승↓×3 + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
+   "best": 2.908,
+   "best_t": 2.4,
+   "median": 0.398,
+   "uniq": 58,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×2 · 상위 15% · 20일 보유"
   },
   {
    "gen": 8,
-   "best": 3.482,
-   "best_t": 2.85,
-   "median": 0.688,
-   "uniq": 59,
-   "label": "거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
+   "best": 3.423,
+   "best_t": 2.91,
+   "median": 0.871,
+   "uniq": 60,
+   "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 변동폭 수축↓ · 상위 15% · 20일 보유"
   },
   {
    "gen": 9,
-   "best": 3.482,
-   "best_t": 2.85,
-   "median": 1.125,
-   "uniq": 53,
-   "label": "거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
+   "best": 3.423,
+   "best_t": 2.91,
+   "median": 0.257,
+   "uniq": 59,
+   "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 변동폭 수축↓ · 상위 15% · 20일 보유"
   },
   {
    "gen": 10,
-   "best": 3.482,
-   "best_t": 2.85,
-   "median": 1.154,
-   "uniq": 53,
-   "label": "거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
+   "best": 3.987,
+   "best_t": 3.48,
+   "median": 0.851,
+   "uniq": 63,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 11,
-   "best": 3.773,
-   "best_t": 3.26,
-   "median": 2.006,
-   "uniq": 50,
-   "label": "급등일 없음↓ + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
+   "best": 3.987,
+   "best_t": 3.48,
+   "median": 0.731,
+   "uniq": 64,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 12,
-   "best": 3.773,
-   "best_t": 3.26,
-   "median": 1.102,
-   "uniq": 54,
-   "label": "급등일 없음↓ + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
+   "best": 3.987,
+   "best_t": 3.48,
+   "median": 0.985,
+   "uniq": 63,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 13,
-   "best": 3.773,
-   "best_t": 3.26,
-   "median": 0.411,
-   "uniq": 60,
-   "label": "급등일 없음↓ + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
+   "best": 3.987,
+   "best_t": 3.48,
+   "median": 0.731,
+   "uniq": 62,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 14,
-   "best": 3.773,
-   "best_t": 3.26,
-   "median": 0.681,
-   "uniq": 60,
-   "label": "급등일 없음↓ + 거래 한산함↑×3 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
+   "best": 3.987,
+   "best_t": 3.48,
+   "median": 1.249,
+   "uniq": 62,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 15,
-   "best": 3.777,
-   "best_t": 3.27,
-   "median": 1.24,
-   "uniq": 56,
-   "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
+   "best": 3.987,
+   "best_t": 3.48,
+   "median": 0.468,
+   "uniq": 63,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 16,
-   "best": 3.777,
-   "best_t": 3.27,
-   "median": 0.493,
-   "uniq": 57,
-   "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
+   "best": 3.987,
+   "best_t": 3.48,
+   "median": 0.886,
+   "uniq": 60,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 17,
-   "best": 3.777,
-   "best_t": 3.27,
-   "median": 1.393,
-   "uniq": 53,
-   "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
+   "best": 3.987,
+   "best_t": 3.48,
+   "median": 1.127,
+   "uniq": 58,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 18,
-   "best": 3.777,
-   "best_t": 3.27,
-   "median": 0.694,
-   "uniq": 54,
-   "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
+   "best": 3.987,
+   "best_t": 3.48,
+   "median": 0.796,
+   "uniq": 61,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 19,
-   "best": 3.777,
-   "best_t": 3.27,
-   "median": 1.196,
-   "uniq": 53,
-   "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
+   "best": 3.987,
+   "best_t": 3.48,
+   "median": 1.023,
+   "uniq": 58,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×2 · 상위 5% · 20일 보유"
   },
   {
    "gen": 20,
-   "best": 3.777,
-   "best_t": 3.27,
-   "median": 0.917,
-   "uniq": 56,
-   "label": "거래 한산함↑×3 + 1년 상승세↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
+   "best": 4.125,
+   "best_t": 3.61,
+   "median": 0.249,
+   "uniq": 64,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 21,
-   "best": 4.068,
-   "best_t": 3.68,
-   "median": 1.05,
-   "uniq": 53,
-   "label": "구름 위 거리↑ + 거래 한산함↑×3 + 1년 상승세↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
+   "best": 4.125,
+   "best_t": 3.61,
+   "median": 0.72,
+   "uniq": 61,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 22,
-   "best": 4.068,
-   "best_t": 3.68,
-   "median": 0.745,
-   "uniq": 58,
-   "label": "구름 위 거리↑ + 거래 한산함↑×3 + 1년 상승세↑×2 + 거래량 실린 상승↑ · 상위 5% · 20일 보유"
+   "best": 4.125,
+   "best_t": 3.61,
+   "median": 0.328,
+   "uniq": 60,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 23,
-   "best": 4.165,
-   "best_t": 3.77,
-   "median": 0.749,
-   "uniq": 58,
-   "label": "구름 위 거리↑ + 거래 한산함↑×3 + 1년 상승세↑×3 + 3개월 상승세↓ · 상위 5% · 20일 보유"
+   "best": 4.125,
+   "best_t": 3.61,
+   "median": 0.739,
+   "uniq": 61,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
   },
   {
    "gen": 24,
-   "best": 4.165,
-   "best_t": 3.77,
-   "median": 1.168,
-   "uniq": 56,
-   "label": "구름 위 거리↑ + 거래 한산함↑×3 + 1년 상승세↑×3 + 3개월 상승세↓ · 상위 5% · 20일 보유"
+   "best": 4.125,
+   "best_t": 3.61,
+   "median": 1.311,
+   "uniq": 57,
+   "label": "고가 근처 마감↑ + 거래 한산함↑×2 + 1년 상승세↑×3 · 상위 5% · 20일 보유"
   }
  ],
  "runs": [
@@ -2080,6 +2060,18 @@
    "pbo": 0.04285714285714286,
    "n_eff": 2724,
    "sec": 371.0
+  },
+  {
+   "date": "2026-12-30",
+   "ran_at": "2027-01-02 06:01",
+   "seed": 69362,
+   "gens": 25,
+   "pop": 64,
+   "evaluated": 2210,
+   "admitted": [],
+   "pbo": 0.14285714285714285,
+   "n_eff": 3254,
+   "sec": 320.5
   }
  ],
  "source": "naver"
